@@ -1,991 +1,131 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="fr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="X-Content-Type-Options" content="nosniff">
-<meta http-equiv="X-Frame-Options" content="DENY">
-<meta name="referrer" content="strict-origin-when-cross-origin">
-<title>Rayan Mouzaine &bull; Bruce AI Portfolio</title>
-<link rel="icon" type="image/png" href="assets/orayzis-symbol-clean.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,600;1,400&display=swap" rel="stylesheet">
+<title>Bruce · Assistant personnel · Rayan Mouzaine</title>
+<meta name="description" content="Bruce réunit météo, cours, planning et e-mails en un briefing sur iPhone. Projet étudiant Python de Rayan Mouzaine.">
+<meta name="theme-color" content="#171e19">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Plus+Jakarta+Sans:wght@400;600&display=swap" rel="stylesheet">
 <style>
-:root {
-  --navy: #171e19;
-  --sage: #b7c6c2;
-  --white: #ffffff;
-  --taupe: #9f8d8b;
-  --beige: #d7c5b2;
-  --cyan: #d5f4f9;
-  --soft-blue: #bbe2f5;
-  --charcoal: #302b2f;
-  
-  --font-display: 'Anton', sans-serif;
-  --font-body: 'Plus Jakarta Sans', sans-serif;
-}
-
-* { box-sizing: border-box; margin: 0; padding: 0; }
-html { scroll-behavior: smooth; background-color: var(--navy); color: var(--white); cursor: crosshair; }
-[hidden] { display: none !important; }
-
-body {
-  font-family: var(--font-body);
-  font-size: 16px;
-  line-height: 1.6;
-  -webkit-font-smoothing: antialiased;
-  overflow-x: hidden;
-  background-color: var(--navy);
-}
-
-::selection { background: var(--sage); color: var(--navy); }
-
-/* Typography Utility */
-.font-anton { font-family: var(--font-display); text-transform: uppercase; letter-spacing: -0.02em; }
-.text-outline { -webkit-text-stroke: 1px var(--sage); color: transparent; }
-.tracking-widest { letter-spacing: 0.15em; }
-
-/* Navigation - Mix Blend Mode */
-.nav-fixed {
-  position: fixed;
-  top: 0; left: 0; width: 100%;
-  padding: 32px 48px;
-  z-index: 1000;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  mix-blend-mode: difference;
-  color: var(--white);
-  pointer-events: none; /* Let clicks pass through empty space */
-}
-.nav-brand {
-  font-family: var(--font-display);
-  font-size: 24px;
-  letter-spacing: 0.1em;
-  text-decoration: none;
-  color: var(--white);
-  pointer-events: auto;
-}
-.nav-links {
-  display: flex;
-  gap: 32px;
-  align-items: center;
-  pointer-events: auto;
-}
-.nav-link {
-  font-size: 12px;
-  text-transform: uppercase;
-  letter-spacing: 0.15em;
-  text-decoration: none;
-  color: var(--white);
-  font-weight: 600;
-  transition: opacity 0.3s ease;
-}
-.nav-link:hover { opacity: 0.6; }
-.nav-btn {
-  font-size: 12px;
-  text-transform: uppercase;
-  letter-spacing: 0.15em;
-  font-weight: 600;
-  padding: 10px 24px;
-  border: 1px solid var(--white);
-  border-radius: 999px;
-  color: var(--white);
-  text-decoration: none;
-  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-}
-.nav-btn:hover { background: var(--white); color: #000; }
-
-/* =========================================================
-   HERO SCROLL SECTION (VIDEO SCRUBBING)
-   ========================================================= */
-.track { position: relative; width: 100%; background: var(--navy); }
-.scene { position: sticky; top: 0; left: 0; width: 100vw; height: 100vh; overflow: hidden; z-index: 1; }
-.hero-video { width: 100%; height: 100%; object-fit: cover; display: block; }
-.scene-overlay {
-  position: absolute; inset: 0;
-  background: var(--navy);
-  opacity: 0.85; /* Assombrit la vidéo pour le style editorial */
-  z-index: 2;
-}
-
-/* Floating Ambient Orbs */
-@keyframes float {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-20px); }
-}
-.orb {
-  position: absolute;
-  width: 384px; height: 384px;
-  border-radius: 50%;
-  filter: blur(120px);
-  opacity: 0.2;
-  animation: float 6s ease-in-out infinite;
-  z-index: 3;
-}
-.orb-sage { background-color: var(--sage); top: 15%; left: 15%; }
-.orb-blue { background-color: var(--soft-blue); bottom: 15%; right: 15%; animation-delay: 3s; }
-
-.content {
-  position: absolute; top: 0; left: 0; width: 100%; height: 100%;
-  z-index: 4; pointer-events: none;
-  display: flex; flex-direction: column; justify-content: center; align-items: center;
-  padding: 0 48px;
-}
-
-.hero-title-group { text-align: center; }
-.hero-line {
-  font-family: var(--font-display);
-  font-size: 16vw;
-  line-height: 0.85;
-  margin: 0;
-}
-
-.hero-bottom-row {
-  position: absolute;
-  bottom: 48px; left: 48px; right: 48px;
-  display: flex; justify-content: space-between; align-items: flex-end;
-}
-.hero-desc {
-  max-width: 320px;
-  font-size: 12px;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
-  color: var(--taupe);
-  font-weight: 600;
-}
-.bouncing-arrow {
-  width: 48px; height: 48px;
-  border: 1px solid var(--sage);
-  border-radius: 50%;
-  display: flex; align-items: center; justify-content: center;
-  animation: bounce 2s infinite;
-  color: var(--sage);
-}
-@keyframes bounce {
-  0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
-  40% { transform: translateY(-8px); }
-  60% { transform: translateY(-4px); }
-}
-
-/* =========================================================
-   PORTFOLIO MASONRY GRID (FEATURES)
-   ========================================================= */
-.portfolio-section {
-  background: var(--white);
-  color: var(--navy);
-  padding: 120px 48px;
-  position: relative;
-  z-index: 10;
-}
-.portfolio-header {
-  font-family: var(--font-display);
-  font-size: clamp(60px, 9vw, 120px);
-  line-height: 1;
-  margin-bottom: 80px;
-}
-.masonry-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 32px;
-}
-.masonry-item {
-  position: relative;
-  background: #f4f4f4;
-  aspect-ratio: 4/5;
-  overflow: hidden;
-  border: 1px solid rgba(23, 30, 25, 0.1);
-  display: flex; flex-direction: column; justify-content: space-between;
-  padding: 40px;
-  cursor: pointer;
-}
-.masonry-item:nth-child(even) { margin-top: 64px; }
-.masonry-item-bg {
-  position: absolute; inset: 0;
-  background: var(--navy); opacity: 0.03;
-  transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
-  z-index: 0;
-}
-.masonry-item:hover .masonry-item-bg { transform: scale(1.1); }
-.masonry-content { position: relative; z-index: 1; pointer-events: none; }
-.masonry-title { font-family: var(--font-display); font-size: 32px; margin-bottom: 16px; line-height: 1.1; }
-.masonry-desc { font-size: 15px; color: var(--charcoal); font-weight: 400; max-width: 80%; }
-
-/* Hover Reveal Viewport */
-.hover-reveal-overlay {
-  position: absolute; inset: 0;
-  background: rgba(23, 30, 25, 0.6);
-  opacity: 0;
-  transition: opacity 0.5s cubic-bezier(0.16, 1, 0.3, 1);
-  display: flex; align-items: center; justify-content: center;
-  z-index: 5;
-}
-.masonry-item:hover .hover-reveal-overlay { opacity: 1; }
-.hover-reveal-badge {
-  width: 96px; height: 96px;
-  background: var(--white);
-  border-radius: 50%;
-  display: flex; align-items: center; justify-content: center;
-  font-family: var(--font-display);
-  font-size: 14px; letter-spacing: 0.15em; color: var(--navy);
-  transform: scale(0.8);
-  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
-}
-.masonry-item:hover .hover-reveal-badge { transform: scale(1); }
-
-/* =========================================================
-   CAPABILITIES / ARCHITECTURE SECTION
-   ========================================================= */
-.capabilities-section {
-  background: #fafafa;
-  color: var(--navy);
-  padding: 140px 48px;
-  border-top: 1px solid rgba(23, 30, 25, 0.1);
-}
-.cap-grid {
-  display: grid;
-  grid-template-columns: repeat(12, 1fr);
-  gap: 32px;
-}
-.cap-left { grid-column: span 4; }
-.cap-right { grid-column: span 8; }
-
-.cap-label {
-  font-size: 12px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--taupe); font-weight: 600; margin-bottom: 40px;
-}
-.cap-list { list-style: none; display: flex; flex-direction: column; gap: 24px; }
-.cap-item {
-  display: flex; align-items: center; gap: 16px; font-weight: 600; font-size: 15px;
-}
-.cap-line {
-  width: 40px; height: 1px; background: var(--taupe);
-  transition: width 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-}
-.cap-item:hover .cap-line { width: 64px; background: var(--navy); }
-
-.cap-heading {
-  font-family: var(--font-display);
-  font-size: clamp(40px, 6vw, 80px);
-  line-height: 1.1;
-  color: var(--navy);
-  font-weight: 400; /* As requested, light-weight look on Anton is impossible, but we use it normally */
-}
-.cap-heading i {
-  font-family: var(--font-body);
-  font-style: italic;
-  font-weight: 300;
-  color: var(--taupe);
-  text-transform: none;
-  letter-spacing: normal;
-}
-
-/* =========================================================
-   INTERACTIVE CONSOLE (CHARCOAL SECTION)
-   ========================================================= */
-.console-section {
-  background: var(--charcoal);
-  color: var(--white);
-  padding: 140px 48px;
-  position: relative;
-  overflow: hidden;
-}
-/* Decorative background mark */
-.console-bg-mark {
-  position: absolute;
-  top: 50%; left: 50%;
-  transform: translate(-50%, -50%);
-  font-family: var(--font-display);
-  font-size: 30rem;
-  color: var(--navy);
-  opacity: 0.3;
-  pointer-events: none;
-  line-height: 0;
-}
-
-.console-container { position: relative; z-index: 10; max-width: 1200px; margin: 0 auto; }
-.console-title {
-  font-family: var(--font-display);
-  font-size: clamp(40px, 5vw, 72px);
-  margin-bottom: 48px;
-  text-align: center;
-}
-
-/* Audio Player Bar - Editorial Brutalist Style */
-.audio-bar {
-  border: 1px solid var(--taupe);
-  background: rgba(23, 30, 25, 0.4);
-  backdrop-filter: blur(10px);
-  padding: 24px;
-  margin-bottom: 64px;
-  display: flex;
-  align-items: center;
-  gap: 32px;
-  transition: border-color 0.3s ease;
-}
-.audio-bar.is-playing { border-color: var(--sage); }
-
-.audio-trigger-btn {
-  width: 64px; height: 64px;
-  border-radius: 50%;
-  background: var(--sage);
-  color: var(--navy);
-  border: none;
-  display: flex; align-items: center; justify-content: center;
-  cursor: pointer;
-  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-}
-.audio-trigger-btn:hover { transform: scale(1.1); background: var(--white); }
-.audio-trigger-btn svg { width: 24px; height: 24px; fill: currentColor; }
-
-.audio-track-info { flex-grow: 1; }
-.audio-identity { font-family: var(--font-display); font-size: 20px; letter-spacing: 0.05em; display: flex; align-items: center; gap: 12px; }
-.live-led { width: 8px; height: 8px; border-radius: 50%; background: var(--taupe); }
-.is-playing .live-led { background: var(--sage); box-shadow: 0 0 10px var(--sage); animation: blink 1s infinite; }
-@keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
-.audio-status-text { font-size: 12px; color: var(--taupe); text-transform: uppercase; letter-spacing: 0.1em; margin-top: 4px; }
-
-/* Dashboard Grids */
-.console-grid {
-  display: grid;
-  grid-template-columns: 350px 1fr;
-  gap: 48px;
-  align-items: start;
-}
-.cadran-wrapper {
-  border: 1px solid var(--taupe);
-  padding: 40px 24px;
-  background: rgba(23, 30, 25, 0.2);
-  text-align: center;
-}
-#cadran { width: 100%; max-width: 280px; margin: 0 auto; display: block; }
-.piste { fill: none; stroke: rgba(255,255,255,0.05); stroke-width: 14; }
-.graduation { stroke: var(--taupe); stroke-width: 1; opacity: 0.2; }
-.heure-cadran { font-size: 12px; fill: var(--taupe); text-anchor: middle; dominant-baseline: middle; font-family: var(--font-body); }
-.arc { fill: none; stroke-width: 14; stroke-linecap: round; stroke-dasharray: 100; stroke-dashoffset: 100; animation: tracer 1s ease-out forwards; }
-@keyframes tracer { to { stroke-dashoffset: 0; } }
-.centre-jour { font-size: 24px; font-family: var(--font-display); fill: var(--white); text-anchor: middle; letter-spacing: 0.05em; }
-
-.cadran-legend-row {
-  display: flex; justify-content: center; gap: 16px; margin-top: 32px;
-  font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--taupe);
-}
-.leg-item { display: inline-flex; align-items: center; gap: 6px; }
-.leg-dot { width: 8px; height: 8px; border-radius: 50%; }
-
-.metrics-panel {
-  border: 1px solid var(--taupe);
-  background: rgba(23, 30, 25, 0.2);
-  padding: 32px;
-}
-.panel-header {
-  display: flex; justify-content: space-between; align-items: center;
-  border-bottom: 1px solid rgba(255,255,255,0.1);
-  padding-bottom: 16px; margin-bottom: 24px;
-}
-.metrics-quad {
-  display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; margin-bottom: 24px;
-}
-.quad-cell {
-  border: 1px solid rgba(255,255,255,0.1);
-  padding: 20px;
-}
-.quad-label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--taupe); margin-bottom: 8px; }
-.quad-val { font-size: 16px; color: var(--white); font-weight: 600; }
-
-.alert-strip {
-  border: 1px solid rgba(255,255,255,0.1);
-  padding: 16px 20px;
-  font-size: 14px;
-}
-.alert-strip.ok { border-color: var(--sage); color: var(--sage); }
-.alert-strip.warning { border-color: var(--beige); color: var(--beige); }
-
-/* Switch Controls */
-.console-controls { display: flex; gap: 16px; justify-content: center; margin-bottom: 48px; }
-.pill-btn-console {
-  background: transparent; border: 1px solid var(--taupe); color: var(--taupe);
-  padding: 8px 24px; border-radius: 999px; font-size: 11px; text-transform: uppercase; letter-spacing: 0.15em; font-weight: 600;
-  cursor: pointer; transition: all 0.3s ease;
-}
-.pill-btn-console[aria-pressed="true"] {
-  background: var(--white); color: var(--navy); border-color: var(--white);
-}
-
-/* =========================================================
-   FOOTER (MASSIVE ANTON)
-   ========================================================= */
-.footer-section {
-  background: var(--navy);
-  color: var(--white);
-  padding: 120px 48px 32px;
-  display: flex; flex-direction: column; justify-content: space-between;
-}
-.footer-massive {
-  font-family: var(--font-display);
-  font-size: clamp(60px, 12vw, 200px);
-  line-height: 0.9;
-  margin-bottom: 40px;
-}
-.footer-email {
-  font-family: var(--font-body);
-  font-size: clamp(24px, 4vw, 48px);
-  color: var(--sage);
-  text-decoration: underline;
-  text-underline-offset: 8px;
-  font-weight: 300;
-  transition: color 0.3s ease;
-  display: inline-block;
-  margin-bottom: 80px;
-  pointer-events: auto;
-}
-.footer-email:hover { color: var(--white); }
-
-/* Integrer le formulaire discrètement dans le footer editorial */
-.footer-form-grid {
-  display: grid; grid-template-columns: 1fr 1fr; gap: 32px; max-width: 800px; margin-bottom: 120px;
-}
-.f-input, .f-textarea {
-  width: 100%; background: transparent; border: none; border-bottom: 1px solid var(--taupe);
-  padding: 16px 0; color: var(--white); font-family: var(--font-body); font-size: 15px; outline: none;
-  transition: border-color 0.3s ease;
-}
-.f-input:focus, .f-textarea:focus { border-color: var(--sage); }
-.f-textarea { resize: vertical; min-height: 40px; }
-.f-btn {
-  background: var(--sage); color: var(--navy); border: none; padding: 12px 32px;
-  font-family: var(--font-body); font-size: 12px; text-transform: uppercase; letter-spacing: 0.15em; font-weight: 600;
-  cursor: pointer; transition: background 0.3s ease; margin-top: 16px;
-}
-.f-btn:hover { background: var(--white); }
-.form-status { font-size: 13px; margin-top: 12px; color: var(--sage); }
-
-.footer-bottom {
-  border-top: 1px solid rgba(255, 255, 255, 0.1);
-  padding-top: 32px;
-  display: flex; justify-content: space-between;
-  font-size: 12px; text-transform: uppercase; letter-spacing: 0.15em; color: var(--taupe);
-}
-.footer-bottom a { color: var(--taupe); text-decoration: none; pointer-events: auto; }
-.footer-bottom a:hover { color: var(--white); }
-
-@media (max-width: 900px) {
-  .nav-fixed { padding: 24px; }
-  .nav-links { display: none; }
-  .hero-bottom-row { left: 24px; right: 24px; bottom: 24px; flex-direction: column; align-items: flex-start; gap: 24px; }
-  .portfolio-section, .capabilities-section, .console-section, .footer-section { padding: 80px 24px; }
-  .masonry-grid, .cap-grid, .console-grid, .footer-form-grid { grid-template-columns: 1fr; }
-  .cap-left, .cap-right { grid-column: span 1; }
-  .masonry-item:nth-child(even) { margin-top: 0; }
-  .bouncing-arrow { align-self: flex-end; }
-}
+:root{--bg:#171e19;--card:#1f2822;--line:#354038;--txt:#fff;--sage:#b7c6c2;--gold:#f2c14e}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{background:var(--bg);color:var(--txt);font:16px/1.65 'Plus Jakarta Sans',system-ui,sans-serif}
+.w{max-width:1040px;margin:auto;padding:0 20px}
+a{color:inherit}
+nav{position:sticky;top:0;z-index:2;background:rgba(23,30,25,.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .w{display:flex;justify-content:space-between;align-items:center;min-height:64px;gap:12px}
+nav a{text-decoration:none;font-size:14px;padding:10px 6px}
+.logo{font:24px Anton,sans-serif;letter-spacing:.1em}
+h1,h2{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;line-height:1.08}
+h1{font-size:clamp(40px,11vw,112px)}
+h1 span{color:var(--sage);display:block}
+h2{font-size:clamp(30px,6vw,56px);margin-bottom:24px}
+h3{font-size:18px;margin-bottom:6px}
+header{padding:clamp(56px,12vw,140px) 0 72px;background:radial-gradient(600px 400px at 80% 10%,rgba(242,193,78,.14),transparent)}
+.lead{font-size:clamp(17px,2.4vw,21px);color:var(--sage);max-width:620px;margin:24px 0 32px}
+.btn{display:inline-block;min-height:48px;padding:12px 24px;border-radius:99px;border:1px solid var(--sage);background:none;color:var(--txt);font:inherit;font-weight:600;font-size:15px;text-decoration:none;cursor:pointer;margin:0 8px 8px 0}
+.btn.go,.btn[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#111}
+section{padding:72px 0;border-top:1px solid var(--line)}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));list-style:none}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px}
+.card p{color:var(--sage)}
+.num{font:32px Anton,sans-serif;color:var(--gold)}
+.phone{max-width:420px;margin:24px auto 0;background:#0b0d10;border:1px solid var(--line);border-radius:36px;padding:20px}
+.notif{background:var(--card);border-radius:18px;padding:16px;white-space:pre-line}
+.phone .btn{width:100%;margin:16px 0 0}
+footer{border-top:1px solid var(--line);padding:32px 0;color:var(--sage);font-size:14px}
+@media(max-width:520px){nav .opt{display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
 
-<!-- FIXED NAV -->
-<nav class="nav-fixed">
-  <a href="#" class="nav-brand">BRUCE.</a>
-  <div class="nav-links">
-    <a href="#portfolio" class="nav-link">Projet</a>
-    <a href="#simulation" class="nav-link">Console</a>
-    <a href="https://github.com/Orayzis" target="_blank" class="nav-btn">Code Source</a>
+<nav><div class="w">
+  <a href="#" class="logo">BRUCE.</a>
+  <div><a class="opt" href="#fonctionnement">Fonctionnement</a><a href="#demo">Démo</a><a class="opt" href="#technique">Technique</a><a href="https://github.com/RMouzaine/Bruce">Code</a></div>
+</div></nav>
+
+<header><div class="w">
+  <h1>Ma journée, <span>briefée avant le départ.</span></h1>
+  <p class="lead">Bruce est mon assistant personnel : météo, cours, planning de travail, coaching et e-mails réunis en une notification à 7 h, ou lus à voix haute quand je le demande.</p>
+  <a class="btn go" href="#demo">Voir la démo</a>
+  <a class="btn" href="https://github.com/RMouzaine/Bruce">Code source</a>
+</div></header>
+
+<main>
+<section id="fonctionnement"><div class="w">
+  <h2>Comment ça marche</h2>
+  <ol class="grid">
+    <li class="card"><div class="num">01</div><h3>Le Raccourci iOS appelle Bruce</h3><p>Automatiquement à 7 h, ou d'un toucher sur l'écran d'accueil.</p></li>
+    <li class="card"><div class="num">02</div><h3>Le serveur rassemble tout</h3><p>Calendrier iCal, planning Google Sheets, météo d'Orléans et règles de coaching.</p></li>
+    <li class="card"><div class="num">03</div><h3>Il repère les conflits</h3><p>Chevauchement, ou 25 minutes de battement au plus entre deux engagements : Bruce le signale.</p></li>
+    <li class="card"><div class="num">04</div><h3>Le résultat arrive</h3><p>Notification courte, débriefing vocal, ou page « Ma journée » détaillée.</p></li>
+  </ol>
+</div></section>
+
+<section id="demo"><div class="w">
+  <h2>La démo</h2>
+  <p>Choisissez un jour. Les données ci-dessous sont <strong>fictives</strong> : mon agenda réel reste privé.</p>
+  <p style="margin-top:20px" id="jours"></p>
+  <div class="phone">
+    <div class="notif" aria-live="polite"><strong>🦇 Bruce</strong>
+<span id="notif"></span></div>
+    <button class="btn go" id="parler">▶︎ Écouter le débriefing</button>
   </div>
-</nav>
+</div></section>
 
-<!-- HERO SCRUBBER -->
-<div class="track" id="trackScroll">
-  <div class="scene">
-    <!-- INSÉREZ ICI LA VIDÉO DE VOTRE APPLICATION/TÉLÉPHONE -->
-    <video id="heroVideo" class="hero-video" playsinline muted preload="auto" poster="assets/placeholder-phone.jpg">
-      <source src="assets/votre-video-telephone.mp4" type="video/mp4">
-    </video>
-    <div class="scene-overlay"></div>
-    <!-- Ambient Orbs -->
-    <div class="orb orb-sage"></div>
-    <div class="orb orb-blue"></div>
+<section id="technique"><div class="w">
+  <h2>Sous le capot</h2>
+  <div class="grid">
+    <div class="card"><h3>Python &amp; Flask</h3><p>Une API hébergée sur Render, déployée à chaque commit.</p></div>
+    <div class="card"><h3>Accès protégé</h3><p>Les données personnelles exigent une clé secrète. Les requêtes sont limitées en fréquence.</p></div>
+    <div class="card"><h3>Météo avec secours</h3><p>Open-Meteo d'abord ; MET Norway prend le relais quand le quota est atteint.</p></div>
+    <div class="card"><h3>E-mails en lecture seule</h3><p>La boîte est ouverte en lecture seule et les messages promotionnels sont écartés.</p></div>
   </div>
+</div></section>
 
-  <div class="content">
-    <div class="hero-title-group">
-      <h1 class="hero-line">L'INTELLIGENCE</h1>
-      <h1 class="hero-line text-outline">QUI ORGANISE</h1>
-      <h1 class="hero-line">MON QUOTIDIEN.</h1>
-    </div>
-    <div class="hero-bottom-row">
-      <div class="hero-desc">Projet Étudiant &bull; Rayan Mouzaine<br>Développement Python &amp; Intégration d'API.</div>
-      <div class="bouncing-arrow">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M19 12l-7 7-7-7"/></svg>
-      </div>
-    </div>
-  </div>
-</div>
+<section id="contact"><div class="w">
+  <h2>Me contacter</h2>
+  <p style="margin-bottom:20px">Projet étudiant : développement Python et intégration d'API. Une question, une alternance ?</p>
+  <a class="btn go" href="mailto:rayanmouzaine@gmail.com?subject=Bruce">rayanmouzaine@gmail.com</a>
+</div></section>
+</main>
 
-<!-- PORTFOLIO MASONRY (FEATURES) -->
-<section id="portfolio" class="portfolio-section">
-  <h2 class="portfolio-header">SELECTED<br>FEATURES</h2>
-  <div class="masonry-grid">
-    
-    <!-- Feature 1 -->
-    <div class="masonry-item">
-      <div class="masonry-item-bg"></div>
-      <div class="masonry-content">
-        <div class="masonry-title">BRIEFING VOCAL<br>AUTOMATISÉ</div>
-        <div class="masonry-desc">Fini d'ouvrir cinq applications au réveil. Mon script Python synthétise mes agendas (IUT, travail, coaching) en un rapport audio matinal.</div>
-      </div>
-      <div class="hover-reveal-overlay">
-        <div class="hover-reveal-badge">VIEW</div>
-      </div>
-    </div>
-
-    <!-- Feature 2 -->
-    <div class="masonry-item">
-      <div class="masonry-item-bg"></div>
-      <div class="masonry-content">
-        <div class="masonry-title">MOTEUR<br>D'ANTICIPATION</div>
-        <div class="masonry-desc">Détection algorithmique des conflits temporels. Le backend repère immédiatement les chevauchements entre mes différents engagements.</div>
-      </div>
-      <div class="hover-reveal-overlay">
-        <div class="hover-reveal-badge">VIEW</div>
-      </div>
-    </div>
-
-    <!-- Feature 3 -->
-    <div class="masonry-item">
-      <div class="masonry-item-bg"></div>
-      <div class="masonry-content">
-        <div class="masonry-title">CONFIDENTIALITÉ &bull;<br>LECTURE FURTIVE</div>
-        <div class="masonry-desc">Scan sécurisé de ma boîte de réception. Le script extrait les e-mails urgents de manière furtive, sans déclencher l'accusé de lecture.</div>
-      </div>
-      <div class="hover-reveal-overlay">
-        <div class="hover-reveal-badge">VIEW</div>
-      </div>
-    </div>
-
-    <!-- Feature 4 -->
-    <div class="masonry-item">
-      <div class="masonry-item-bg"></div>
-      <div class="masonry-content">
-        <div class="masonry-title">RÉSOLUTION<br>DES TRAJETS</div>
-        <div class="masonry-desc">Le système calcule mathématiquement les battements logistiques et génère des avertissements si le temps de transit est inférieur à 25 minutes.</div>
-      </div>
-      <div class="hover-reveal-overlay">
-        <div class="hover-reveal-badge">VIEW</div>
-      </div>
-    </div>
-
-  </div>
-</section>
-
-<!-- CAPABILITIES / ARCHITECTURE -->
-<section class="capabilities-section">
-  <div class="cap-grid">
-    <div class="cap-left">
-      <div class="cap-label">Architecture</div>
-      <ul class="cap-list">
-        <li class="cap-item"><div class="cap-line"></div>Backend Python / Flask</li>
-        <li class="cap-item"><div class="cap-line"></div>Déploiement Cloud Asynchrone</li>
-        <li class="cap-item"><div class="cap-line"></div>Rate Limiting &amp; Jetons API</li>
-        <li class="cap-item"><div class="cap-line"></div>Base de données SQLite (WAL)</li>
-      </ul>
-    </div>
-    <div class="cap-right">
-      <h2 class="cap-heading">
-        Projet conçu pour répondre à un défi <i>personnel concret</i> : synchroniser un emploi du temps universitaire, un poste en entreprise et des engagements sportifs.
-      </h2>
-    </div>
-  </div>
-</section>
-
-<!-- INTERACTIVE CONSOLE (TESTIMONIAL STYLE AREA) -->
-<section id="simulation" class="console-section">
-  <div class="console-bg-mark">&rdquo;</div>
-  <div class="console-container">
-    <h2 class="console-title font-anton">CONSOLE INTERACTIVE</h2>
-    
-    <div class="console-controls">
-      <button type="button" class="pill-btn-console" data-vue="matin" aria-pressed="true">Journée (24h)</button>
-      <button type="button" class="pill-btn-console" data-vue="emails" aria-pressed="false">E-mails</button>
-      <span style="color:var(--taupe);">|</span>
-      <div id="joursGroup" style="display:flex; gap:8px;">
-        <button type="button" class="pill-btn-console" data-jour="lundi" aria-pressed="true">Lun</button>
-        <button type="button" class="pill-btn-console" data-jour="mercredi" aria-pressed="false">Mer</button>
-        <button type="button" class="pill-btn-console" data-jour="jeudi" aria-pressed="false">Jeu</button>
-        <button type="button" class="pill-btn-console" data-jour="samedi" aria-pressed="false">Sam</button>
-      </div>
-    </div>
-
-    <div class="audio-bar" id="audioBar">
-      <button type="button" class="audio-trigger-btn" id="btnAudioTrigger">
-        <svg id="iconPlay" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
-        <svg id="iconPause" viewBox="0 0 24 24" style="display:none;"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
-      </button>
-      <div class="audio-track-info">
-        <div class="audio-identity">
-          <span class="live-led"></span>
-          Simulation Vocale Bruce
-        </div>
-        <div class="audio-status-text" id="audioStatus">Prêt &bull; Cliquez sur lecture pour tester</div>
-      </div>
-    </div>
-
-    <!-- Workspace -->
-    <div id="vueMatinContent" class="console-grid">
-      <div class="cadran-wrapper">
-        <svg id="cadran" viewBox="-10 -10 420 420"></svg>
-        <div class="cadran-legend-row">
-          <span class="leg-item"><span class="leg-dot" style="background:var(--sage)"></span>IUT</span>
-          <span class="leg-item"><span class="leg-dot" style="background:var(--taupe)"></span>Auchan</span>
-          <span class="leg-item"><span class="leg-dot" style="background:var(--cyan)"></span>Coaching</span>
-        </div>
-      </div>
-
-      <div class="metrics-panel">
-        <div class="panel-header">
-          <span class="label-caps" style="color:var(--sage)">Extraction Logistique</span>
-          <span id="badgeJour" class="label-caps font-display">Lundi</span>
-        </div>
-        <div class="metrics-quad">
-          <div class="quad-cell">
-            <div class="quad-label">Météo Locale</div>
-            <div class="quad-val" id="valMeteo">--</div>
-          </div>
-          <div class="quad-cell">
-            <div class="quad-label">Cours IUT</div>
-            <div class="quad-val" id="valCours">--</div>
-          </div>
-          <div class="quad-cell">
-            <div class="quad-label">Shift Auchan</div>
-            <div class="quad-val" id="valTravail">--</div>
-          </div>
-          <div class="quad-cell">
-            <div class="quad-label">Activité</div>
-            <div class="quad-val" id="valActivite">--</div>
-          </div>
-        </div>
-        <div id="boxConflits" class="alert-strip ok">
-          <div id="texteConflits">Algorithme d'analyse temporelle au vert.</div>
-        </div>
-      </div>
-    </div>
-
-    <!-- Email View -->
-    <div id="vueEmailsContent" class="metrics-panel" hidden>
-      <div class="panel-header">
-        <span class="label-caps" style="color:var(--sage)">Analyse IMAP</span>
-        <span class="label-caps">Module d'extraction furtive</span>
-      </div>
-      <div id="listeEmailsDetails" style="display:flex; flex-direction:column; gap:16px;"></div>
-    </div>
-  </div>
-</section>
-
-<!-- MASSIVE FOOTER -->
-<footer class="footer-section">
-  <div>
-    <h2 class="footer-massive">ME CONTACTER</h2>
-    <a href="mailto:rayanmouzaine@gmail.com" class="footer-email">rayanmouzaine@gmail.com</a>
-    
-    <form id="secureContactForm" class="footer-form-grid" novalidate autocomplete="off">
-      <input type="text" id="contactNom" class="f-input" placeholder="Votre nom" required>
-      <input type="email" id="contactEmail" class="f-input" placeholder="Adresse e-mail" required>
-      <div style="grid-column: 1 / -1;">
-        <textarea id="contactMessage" class="f-textarea" placeholder="Votre message..." required></textarea>
-        <button type="submit" class="f-btn" id="btnSubmitContact">Envoyer le message</button>
-        <div class="form-status" id="formStatus"></div>
-      </div>
-    </form>
-  </div>
-  
-  <div class="footer-bottom">
-    <div>&copy; 2026 RAYAN MOUZAINE &bull; PROJET ÉTUDIANT</div>
-    <div style="display:flex; gap:24px;">
-      <a href="https://github.com/Orayzis" target="_blank">GITHUB</a>
-    </div>
-  </div>
-</footer>
+<footer><div class="w">© 2026 Rayan Mouzaine · Bruce · <a href="https://github.com/RMouzaine/Bruce">GitHub</a></div></footer>
 
 <script>
-// --- DONNÉES DE SIMULATION ---
+// Fictional data: never put the real schedule in this public file.
 const JOURS = {
-  lundi: {
-    nom: "Lundi",
-    cours: [{ titre: "IUT - Base de données", d: "08:30", f: "12:30" }],
-    travail: "Repos",
-    activite: { texte: "Coaching U10 (18:30 à 19:45)", d: "18:30", f: "19:45" },
-    meteo: { code: 61, temp: 9 }
-  },
-  mercredi: {
-    nom: "Mercredi",
-    cours: [{ titre: "IUT - Dév Web", d: "09:00", f: "12:00" }],
-    travail: "Repos",
-    activite: { texte: "Coaching U10 (18:30 à 19:45)", d: "18:30", f: "19:45" },
-    meteo: { code: 3, temp: 14 }
-  },
-  jeudi: {
-    nom: "Jeudi",
-    cours: [{ titre: "IUT - Architecture", d: "14:00", f: "16:00" }],
-    travail: "Auchan Drive (18:00 à 21:00)",
-    activite: null,
-    meteo: { code: 0, temp: 22 }
-  },
-  samedi: {
-    nom: "Samedi",
-    cours: [],
-    travail: "Auchan Drive (18:00 à 21:00)",
-    activite: { texte: "Match de Football (14:00 à 16:00)", d: "14:00", f: "16:00" },
-    meteo: { code: 0, temp: 24 }
-  }
+  Lundi:  {meteo:"Pluie, 9 degrés. Prenez une veste imperméable.", cours:"Bases de données (08h30-12h30)", drive:"Repos", coaching:"U10 de 18h30 à 19h45", match:"Pas de match"},
+  Jeudi:  {meteo:"Ciel dégagé, 22 degrés.", cours:"Architecture (14h00-17h45)", drive:"18:00 → 21:00", coaching:"Pas de coaching", match:"Pas de match",
+           alerte:"Vigilance : seulement 15 minutes entre les cours et le Drive."},
+  Samedi: {meteo:"Ciel nuageux, 14 degrés.", cours:"Aucun cours", drive:"10:00 → 13:00", coaching:"Pas de coaching", match:"Match aujourd'hui"}
 };
+let jour = "Lundi";
+const $ = id => document.getElementById(id);
 
-const extraireMinutes = str => { 
-  if(!str) return null; 
-  const [h, m] = str.split(':').map(Number); 
-  return h * 60 + m; 
+function afficher() {
+  const j = JOURS[jour];
+  $("notif").textContent = `📚 ${j.cours}\n🚗 Drive : ${j.drive}\n📋 ${j.coaching}\n🏆 ${j.match}` + (j.alerte ? `\n⚠️ ${j.alerte}` : "");
+  for (const b of $("jours").children) b.setAttribute("aria-pressed", b.textContent === jour);
+}
+for (const nom in JOURS) {
+  const b = document.createElement("button");
+  b.className = "btn"; b.type = "button"; b.textContent = nom;
+  b.onclick = () => { window.speechSynthesis?.cancel(); jour = nom; afficher(); };
+  $("jours").appendChild(b);
+}
+if (window.speechSynthesis) $("parler").onclick = () => {
+  if (speechSynthesis.speaking) return speechSynthesis.cancel();
+  const j = JOURS[jour];
+  const u = new SpeechSynthesisUtterance(`Voici le débriefing, Sir. ${j.meteo} Cours : ${j.cours}. Drive : ${j.drive.replace("→","à")}. ${j.coaching}. ${j.match}. ${j.alerte || ""}`);
+  u.lang = "fr-FR"; u.pitch = 0.8;
+  speechSynthesis.speak(u);
 };
-const hhmm = s => s.replace(":", "h");
-
-function analyserConflits(j) {
-  let blocks = [];
-  j.cours.forEach(c => blocks.push({ s: extraireMinutes(c.d), e: extraireMinutes(c.f), nom: "Cours IUT" }));
-  if (j.travail && j.travail !== "Repos") {
-    let m = j.travail.match(/(\d{2}:\d{2}) à (\d{2}:\d{2})/);
-    if (m) blocks.push({ s: extraireMinutes(m[1]), e: extraireMinutes(m[2]), nom: "Shift Auchan" });
-  }
-  if (j.activite) blocks.push({ s: extraireMinutes(j.activite.d), e: extraireMinutes(j.activite.f), nom: "Activité Sportive" });
-
-  blocks.sort((a, b) => a.s - b.s);
-  let avertissements = [];
-  for (let i = 0; i < blocks.length - 1; i++) {
-    let diff = blocks[i+1].s - blocks[i].e;
-    if (diff < 0) {
-      avertissements.push(`Chevauchement critique : <strong>${blocks[i].nom}</strong> empiète sur <strong>${blocks[i+1].nom}</strong>.`);
-    } else if (diff <= 25) {
-      avertissements.push(`Temps de trajet court : seulement <strong>${diff} minutes</strong> entre <strong>${blocks[i].nom}</strong> et <strong>${blocks[i+1].nom}</strong>.`);
-    }
-  }
-  return avertissements;
-}
-
-// --- LOGIQUE VIDEO SCRUBBING ---
-const trackScroll = document.getElementById("trackScroll");
-const heroVideo = document.getElementById("heroVideo");
-
-const DURATION = 5.04;
-let curTime = 0;
-let isSeeking = false;
-let end = 2500;
-let knee = 0.7;
-
-function updateMetrics() {
-  const vh = window.innerHeight;
-  if (!trackScroll) return;
-  // Fallback end calc since layout changed
-  end = vh * 2.4; 
-  trackScroll.style.height = `${end + vh}px`;
-  knee = 0.9;
-}
-window.addEventListener("resize", updateMetrics);
-window.addEventListener("load", updateMetrics);
-setTimeout(updateMetrics, 100);
-
-if (heroVideo) heroVideo.addEventListener("seeked", () => { isSeeking = false; });
-
-function onFrame() {
-  const scrollY = window.pageYOffset;
-  const trackTop = trackScroll ? trackScroll.offsetTop : 0;
-  const p = Math.max(0, Math.min(1, (scrollY - trackTop) / (end || 1)));
-  
-  let clipProgress = (p < knee) ? (p / (knee || 1)) * 0.46 : 0.46 + ((p - knee) / (1 - knee || 1)) * 0.54;
-  const targetTime = clipProgress * (DURATION - 1/48);
-  curTime += (targetTime - curTime) * 0.22;
-  
-  if (heroVideo && heroVideo.readyState >= 1 && !isSeeking) {
-    if (Math.abs(heroVideo.currentTime - curTime) > (1 / 60)) {
-      isSeeking = true;
-      heroVideo.currentTime = curTime;
-    }
-  }
-  requestAnimationFrame(onFrame);
-}
-requestAnimationFrame(onFrame);
-
-// --- 24H CADRAN SVG DRAWING ---
-const point = (r, m) => { const a = (m / 1440) * 2 * Math.PI - Math.PI / 2; return [200 + r * Math.cos(a), 200 + r * Math.sin(a)]; };
-const arc = (r, d, f) => { const [x1, y1] = point(r, d), [x2, y2] = point(r, f); return `M${x1.toFixed(2)} ${y1.toFixed(2)} A${r} ${r} 0 ${f - d > 720 ? 1 : 0} 1 ${x2.toFixed(2)} ${y2.toFixed(2)}`; };
-const RAYONS = { cours: 158, travail: 136, activite: 114 };
-// Colors mapping to var(--sage), var(--taupe), var(--cyan)
-const arcColors = { cours: "#b7c6c2", travail: "#9f8d8b", activite: "#d5f4f9" };
-
-function dessinerCadran(j) {
-  const arcs = j.cours.map(c => ({ type: "cours", d: extraireMinutes(c.d), f: extraireMinutes(c.f), color: arcColors.cours }));
-  if (j.travail !== "Repos") { 
-    const m = j.travail.match(/(\d{2}:\d{2}) à (\d{2}:\d{2})/); 
-    if (m) arcs.push({ type: "travail", d: extraireMinutes(m[1]), f: extraireMinutes(m[2]), color: arcColors.travail }); 
-  }
-  if (j.activite) arcs.push({ type: "activite", d: extraireMinutes(j.activite.d), f: extraireMinutes(j.activite.f), color: arcColors.activite });
-
-  let g = ``;
-  Object.values(RAYONS).forEach(r => g += `<circle class="piste" cx="200" cy="200" r="${r}"/>`);
-  for (let h = 0; h < 24; h++) { 
-    const [x1, y1] = point(176, h * 60), [x2, y2] = point(h % 6 === 0 ? 188 : 182, h * 60); 
-    g += `<line class="graduation" x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}"/>`; 
-  }
-  [0, 6, 12, 18].forEach(h => { 
-    const [x, y] = point(200, h * 60); 
-    g += `<text class="heure-cadran" x="${x.toFixed(1)}" y="${y.toFixed(1)}">${h}h</text>`; 
-  });
-  arcs.forEach((a, i) => g += `<path class="arc" stroke="${a.color}" pathLength="100" d="${arc(RAYONS[a.type], a.d, a.f)}" style="animation-delay:${(i * 0.12).toFixed(2)}s"/>`);
-  g += `<text class="centre-jour" x="200" y="208">${j.nom}</text>`;
-  document.getElementById("cadran").innerHTML = g;
-}
-
-// --- CONSOLE INTERACTIVE (AUDIO ENGINE) ---
-let vue = "matin", jour = "lundi";
-
-function genererTexteBriefing() {
-  if (vue === "matin") {
-    const j = JOURS[jour];
-    let t = `Salutations, Monsieur. Voici le briefing de votre ${j.nom}. `;
-    if (j.meteo.code === 61) {
-      t += "Alerte météorologique : pluie battante avec 9 degrés. Prévoyez vos équipements. ";
-    } else if (j.meteo.code === 0) {
-      t += `Ciel totalement dégagé avec ${j.meteo.temp} degrés. Conditions optimales. `;
-    } else {
-      t += `Temps modéré avec ${j.meteo.temp} degrés. `;
-    }
-
-    if (j.cours.length) {
-      t += `Obligation principale de ${hhmm(j.cours[0].d)} à ${hhmm(j.cours[0].f)}. `;
-    } else {
-      t += "Aucune obligation académique sur votre agenda. ";
-    }
-
-    if (j.travail !== "Repos") {
-      t += `Shift Auchan prévu de ${j.travail}. `;
-    } else {
-      t += "Vous êtes en repos professionnel. ";
-    }
-
-    if (j.activite) {
-      t += `Activité annexe : ${j.activite.texte}. `;
-    }
-
-    const conflits = analyserConflits(j);
-    if (conflits.length > 0) {
-      t += "Vigilance logistique requise : " + conflits.map(c => c.replace(/<[^>]*>/g, "")).join(" ") + " ";
-    } else {
-      t += "Tous vos indicateurs de transit sont au vert. ";
-    }
-
-    t += "Passez une excellente journée.";
-    return t;
-  } else {
-    return "Voici le point sur vos e-mails. Les correspondances importantes demandent votre attention aujourd'hui, le reste a été traité de manière furtive.";
-  }
-}
-
-function afficherConsole() {
-  arreterAudio();
-  const estMatin = vue === "matin";
-  document.getElementById("vueMatinContent").hidden = !estMatin;
-  document.getElementById("vueEmailsContent").hidden = estMatin;
-  document.getElementById("joursGroup").style.display = estMatin ? "flex" : "none";
-  document.getElementById("audioStatus").innerHTML = estMatin ? `Prêt &bull; Briefing du ${JOURS[jour].nom}` : "Prêt &bull; Simulation de Lecture Furtive";
-
-  if (estMatin) {
-    const j = JOURS[jour];
-    dessinerCadran(j);
-    document.getElementById("badgeJour").textContent = j.nom;
-    document.getElementById("valMeteo").textContent = `${j.meteo.temp}°C`;
-    document.getElementById("valCours").textContent = j.cours.length ? j.cours.map(c => `${c.titre} (${hhmm(c.d)}-${hhmm(c.f)})`).join(" / ") : "Aucun cours";
-    document.getElementById("valTravail").textContent = j.travail;
-    document.getElementById("valActivite").textContent = j.activite ? j.activite.texte : "Repos";
-
-    const conflits = analyserConflits(j);
-    const box = document.getElementById("boxConflits");
-    if (conflits.length > 0) {
-      box.className = "alert-strip warning";
-      document.getElementById("texteConflits").innerHTML = conflits.join("<br>");
-    } else {
-      box.className = "alert-strip ok";
-      document.getElementById("texteConflits").innerHTML = "<strong>Trajets fluides :</strong> aucun chevauchement logistique détecté.";
-    }
-  } else {
-    document.getElementById("listeEmailsDetails").innerHTML = `
-      <div style="padding:16px; border-left:3px solid var(--sage); border-radius:4px; background:rgba(255,255,255,0.05);">
-        <div style="font-weight:600; font-size:15px; color:var(--white);">Offre d'alternance Sopra Steria</div>
-        <div style="font-size:12px; color:var(--taupe); text-transform:uppercase; letter-spacing:0.1em; margin-top:4px;">Priorité Haute &bull; Conservé non-lu</div>
-      </div>
-      <div style="padding:16px; border-left:3px solid var(--taupe); border-radius:4px; background:rgba(255,255,255,0.05);">
-        <div style="font-weight:600; font-size:15px; color:var(--white);">Réunion de projet IUT Orléans</div>
-        <div style="font-size:12px; color:var(--taupe); text-transform:uppercase; letter-spacing:0.1em; margin-top:4px;">Académique &bull; Archivé</div>
-      </div>
-    `;
-  }
-  document.querySelectorAll("[data-vue]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.vue === vue)));
-  document.querySelectorAll("[data-jour]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.jour === jour)));
-}
-
-const btnAudioTrigger = document.getElementById("btnAudioTrigger");
-const iconPlay = document.getElementById("iconPlay");
-const iconPause = document.getElementById("iconPause");
-const audioBar = document.getElementById("audioBar");
-const audioStatus = document.getElementById("audioStatus");
-const synthese = window.speechSynthesis;
-
-function arreterAudio() {
-  if (synthese) synthese.cancel();
-  audioBar.classList.remove("is-playing");
-  iconPlay.style.display = "block";
-  iconPause.style.display = "none";
-}
-
-if (synthese) {
-  btnAudioTrigger.addEventListener("click", () => {
-    if (audioBar.classList.contains("is-playing")) {
-      arreterAudio();
-      audioStatus.innerHTML = "Interrompu &bull; Cliquer pour réécouter";
-      return;
-    }
-
-    synthese.cancel();
-    const texte = genererTexteBriefing();
-    const u = new SpeechSynthesisUtterance(texte);
-    u.lang = "fr-FR";
-    
-    const voix = synthese.getVoices().find(v => v.lang && v.lang.toLowerCase().startsWith("fr"));
-    if (voix) u.voice = voix;
-
-    u.onstart = () => {
-      audioBar.classList.add("is-playing");
-      iconPlay.style.display = "none";
-      iconPause.style.display = "block";
-      audioStatus.innerHTML = "<span style='color:var(--sage);'>Énonciation en cours...</span>";
-    };
-
-    u.onend = u.onerror = () => {
-      audioBar.classList.remove("is-playing");
-      iconPlay.style.display = "block";
-      iconPause.style.display = "none";
-      audioStatus.innerHTML = "Terminé &bull; Prêt pour réécoute";
-    };
-
-    synthese.speak(u);
-  });
-}
-
-document.querySelectorAll("[data-vue]").forEach(b => b.addEventListener("click", () => { vue = b.dataset.vue; afficherConsole(); }));
-document.querySelectorAll("[data-jour]").forEach(b => b.addEventListener("click", () => { jour = b.dataset.jour; afficherConsole(); }));
-afficherConsole();
-
-// --- CONTACT FORM ---
-document.getElementById("secureContactForm").addEventListener("submit", (e) => {
-  e.preventDefault();
-  const formStatus = document.getElementById("formStatus");
-  formStatus.textContent = "Message crypté et envoyé avec succès. Je vous répondrai rapidement.";
-  e.target.reset();
-});
+else $("parler").hidden = true;
+afficher();
 </script>
 </body>
 </html>
