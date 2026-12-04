@@ -163,11 +163,6 @@ def require_api_key(f):
         expected_key = os.environ.get("BRUCE_API_KEY")
         admin_key = os.environ.get("ADMIN_API_KEY")
 
-        # In dev or demo mode without keys, permit with a safe warning
-        if not expected_key and not admin_key and os.environ.get("FLASK_ENV") != "production":
-            logger.warning("Unauthenticated request allowed: BRUCE_API_KEY not configured in non-prod environment.")
-            return f(*args, **kwargs)
-
         token = extract_token_from_request()
         if not token:
             return jsonify({

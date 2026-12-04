@@ -19,6 +19,7 @@ import requests
 from icalendar import Calendar
 from flask import Flask, jsonify, request, make_response
 import imaplib
+import html
 import email
 from email.header import decode_header
 
@@ -133,6 +134,11 @@ def extraire_temps(horaire_str: str):
     return None, None
 
 
+def texte_vocal(texte: str, max_length: int) -> str:
+    # Read aloud and shown in a notification: HTML entities would be spoken literally.
+    return html.unescape(sanitize_text(texte, 10_000))[:max_length]
+
+
 def obtenir_meteo_et_conseil() -> str:
     """
     Retrieves weather forecast from Open-Meteo with network timeout bounds and standard User-Agent.
@@ -206,7 +212,10 @@ def obtenir_cours_du_jour() -> str:
                 debut = dtstart.dt
                 date_evenement = debut.astimezone(fuseau).date() if hasattr(debut, 'astimezone') else (debut.date() if hasattr(debut, 'date') else debut)
                 if date_evenement == aujourd_hui:
-                    titre = sanitize_text(str(composant.get('summary', 'Événement')).split('\n')[0].strip(), max_length=60)
+                    titre = texte_vocal(str(composant.get('summary', 'Événement')).split('\n')[0].strip(), 60)
+                    if not isinstance(debut, datetime):  # all-day event: a date has no time
+                        cours_liste.append(f"{titre} (toute la journée)")
+                        continue
                     heure_debut = debut.astimezone(fuseau).strftime("%Hh%M")
                     dtend = composant.get('dtend')
                     fin = dtend.dt.astimezone(fuseau).strftime("%Hh%M") if dtend else "inconnue"
@@ -354,8 +363,8 @@ def obtenir_derniers_mails() -> str:
                             exp_nom = "Expéditeur non décodable"
                         
                     # Strict sanitization against injection
-                    sujet_clean = sanitize_text(sujet, 80)
-                    exp_clean = sanitize_text(exp_nom, 50)
+                    sujet_clean = texte_vocal(sujet, 80)
+                    exp_clean = texte_vocal(exp_nom, 50)
                     
                     sujet_lower = sujet_clean.lower()
                     exp_lower = exp_clean.lower()
