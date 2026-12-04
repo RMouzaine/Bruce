@@ -11,62 +11,109 @@
 <title>Bruce · Ma journée</title>
 <link href="https://fonts.googleapis.com/css2?family=Anton&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#07080a;--card:#111317;--line:#23262d;--txt:#f1f2f4;--mut:#8a919c;--gold:#f2c14e;--red:#ff6b6b}
+:root{--bg:#050608;--card:rgba(18,20,26,.82);--line:#242832;--txt:#eef0f3;--mut:#858d9a;--gold:#f2c14e;--red:#ff6b6b}
 *{box-sizing:border-box;margin:0;padding:0}
-body{background:radial-gradient(420px 260px at 50% -40px,rgba(242,193,78,.22),transparent) var(--bg);color:var(--txt);font:16px/1.45 -apple-system,BlinkMacSystemFont,sans-serif;max-width:520px;margin:auto;min-height:100svh;padding:calc(18px + env(safe-area-inset-top)) 16px calc(28px + env(safe-area-inset-bottom))}
-header{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:14px}
-h1{font:400 30px/1.1 Anton,Impact,sans-serif;text-transform:uppercase}
-header small{display:block;color:var(--gold);letter-spacing:.3em;font-size:11px}
-#temp{font:400 40px/1 Anton,Impact,sans-serif;color:var(--gold);text-align:right}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--txt);font:16px/1.5 -apple-system,BlinkMacSystemFont,sans-serif;overflow-x:clip}
+/* Searchlight and drifting fog, behind everything */
+body::before,body::after{content:"";position:fixed;pointer-events:none;z-index:-1;border-radius:50%}
+body::before{width:140vw;height:140vw;max-width:760px;max-height:760px;left:50%;top:-45vw;translate:-50% 0;background:radial-gradient(circle,rgba(242,193,78,.2),transparent 62%);animation:phare 7s ease-in-out infinite alternate}
+body::after{width:180vw;height:60vh;left:-40vw;bottom:-22vh;background:radial-gradient(ellipse,rgba(96,112,140,.22),transparent 65%);animation:brume 14s ease-in-out infinite alternate}
+@keyframes phare{from{transform:translateX(-9vw)}to{transform:translateX(9vw);opacity:.65}}
+@keyframes brume{to{transform:translateX(30vw)}}
+#progres{position:fixed;top:0;left:0;height:3px;width:100%;background:var(--gold);transform:scaleX(0);transform-origin:left;z-index:5}
+.w{max-width:520px;margin:auto;padding:0 18px}
 .mut{color:var(--mut);font-size:13px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 16px;margin-bottom:10px;animation:monte .45s both}
-@keyframes monte{from{opacity:0;transform:translateY(14px)}}
-#prochain{border-color:var(--gold)}
-#prochain strong{display:block;font:400 24px/1.2 Anton,Impact,sans-serif}
-#alertes{border-color:var(--red);color:var(--red);font-size:14px}
+.anton,h1,h2{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;line-height:1.1}
+.accueil{min-height:100svh;display:flex;flex-direction:column;justify-content:center;text-align:center;gap:16px;position:relative;padding-top:env(safe-area-inset-top)}
+.signe{color:var(--gold);letter-spacing:.5em;font-size:12px}
+h1{font-size:clamp(40px,13vw,68px)}
+#temp{font:400 clamp(76px,26vw,132px)/1 Anton,Impact,sans-serif;color:var(--gold);text-shadow:0 0 40px rgba(242,193,78,.35)}
+.bas{position:absolute;bottom:calc(20px + env(safe-area-inset-bottom));left:0;right:0;font-size:11px;letter-spacing:.3em;color:var(--mut);animation:rebond 1.8s infinite}
+@keyframes rebond{50%{transform:translateY(7px)}}
+section{padding:56px 0 8px}
+h2{font-size:30px;margin-bottom:4px}
+h2+.mut{margin-bottom:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:10px}
+#prochain{border-color:var(--gold);box-shadow:0 0 34px rgba(242,193,78,.14)}
+#prochain strong{display:block;font:400 24px/1.25 Anton,Impact,sans-serif}
+#alertes{border-color:var(--red);color:var(--red);font-size:14px;text-align:left}
 ol{list-style:none}
-ol li{display:grid;grid-template-columns:52px 1fr;gap:12px;padding:10px 0}
-ol li time{color:var(--mut);font-size:13px;text-align:right}
-ol li div{border-left:3px solid var(--gold);padding-left:10px}
+ol li{position:relative;padding:0 0 14px 26px}
+ol li::before{content:"";position:absolute;left:5px;top:22px;bottom:-22px;width:2px;background:var(--line)}
+ol li:last-child::before{display:none}
+ol li::after{content:"";position:absolute;left:0;top:20px;width:12px;height:12px;border-radius:50%;background:var(--gold);box-shadow:0 0 12px var(--gold)}
 ol li.passe{opacity:.4}
-.notes{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
-.notes span{border:1px solid var(--line);border-radius:99px;padding:4px 10px;font-size:12px;color:var(--mut)}
-#heures{display:flex;gap:6px;overflow-x:auto;margin-top:8px}
-#heures div{flex:0 0 46px;text-align:center;font-size:12px;color:var(--mut)}
-#heures b{display:block;color:var(--txt);font-size:15px}
-blockquote{font-style:italic;color:var(--mut);font-size:14px;text-align:center;margin:14px 8px}
-button{font:inherit;font-weight:600;font-size:16px;min-height:48px;width:100%;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--txt);cursor:pointer}
+ol li.passe::after{background:var(--mut);box-shadow:none}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:10px;min-height:52px;align-items:center}
+summary::-webkit-details-marker{display:none}
+summary time{color:var(--gold);font:400 20px Anton,Impact,sans-serif}
+details p{margin-top:8px;color:var(--mut);font-size:14px}
+.notes{display:flex;flex-wrap:wrap;gap:6px}
+.notes span{border:1px solid var(--line);border-radius:99px;padding:5px 11px;font-size:12px;color:var(--mut)}
+#heures{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;scroll-snap-type:x mandatory}
+#heures button{flex:0 0 58px;width:58px;scroll-snap-align:start;background:var(--card);font-size:13px;padding:8px 0;font-weight:400;color:var(--mut)}
+#heures button b{display:block;color:var(--txt);font-size:17px}
+#heures button[aria-pressed=true]{border-color:var(--gold)}
+#detail{margin-top:10px}
+blockquote{font:italic 20px/1.5 Georgia,serif;text-align:center;padding:56px 8px 36px;color:#c9ced6}
+button{font:inherit;font-weight:600;font-size:16px;min-height:50px;width:100%;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--txt);cursor:pointer;margin-bottom:10px}
 button.or{background:var(--gold);border-color:var(--gold);color:#111}
-.duo{display:grid;grid-template-columns:2fr 1fr;gap:8px;margin-bottom:10px}
 .lien{border:0;background:none;color:var(--mut);font-weight:400;font-size:13px}
 input{width:100%;min-height:48px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--txt);padding:0 12px;font-size:16px;margin:8px 0 12px}
+footer{padding-bottom:calc(32px + env(safe-area-inset-bottom))}
+.vu{animation:surgit .7s both}
+@keyframes surgit{from{opacity:0;transform:translateY(36px);filter:blur(6px)}}
 [hidden]{display:none!important}
-@media(prefers-reduced-motion:reduce){.card{animation:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important}}
 </style>
 </head>
 <body>
-<header>
-  <div><small>🦇 BRUCE</small><h1 id="date"></h1></div>
-  <div><div id="temp"></div><div class="mut" id="ciel"></div></div>
+<div id="progres"></div>
+
+<header class="w accueil">
+  <div class="signe">🦇 BRUCE</div>
+  <h1 id="date"></h1>
+  <div id="temp"></div>
+  <div id="ciel" class="mut"></div>
+  <p id="etat" class="mut" role="status">Connexion…</p>
+  <form id="login" class="card" hidden>
+    <label for="cle">Clé d'accès</label>
+    <input id="cle" type="password" autocomplete="current-password" required>
+    <button class="or">Entrer</button>
+  </form>
+  <div class="vue" hidden>
+    <div class="card" id="prochain"><span class="mut" id="quand"></span><strong id="quoi"></strong></div>
+    <div class="card" id="alertes" hidden></div>
+    <button class="or" id="parler">▶︎ Écouter le débriefing</button>
+  </div>
+  <div class="bas vue" hidden>FAITES DÉFILER ↓</div>
 </header>
-<p id="etat" class="mut" role="status" style="margin-bottom:10px">Connexion…</p>
 
-<form id="login" class="card" hidden>
-  <label for="cle">Clé d'accès</label>
-  <input id="cle" type="password" autocomplete="current-password" required>
-  <button class="or">Entrer</button>
-</form>
-
-<main id="vue" hidden>
-  <div class="card" id="prochain"><span class="mut" id="quand"></span><strong id="quoi"></strong></div>
-  <div class="card" id="alertes" hidden></div>
-  <div class="card"><ol id="agenda"></ol><div class="notes" id="notes"></div></div>
-  <div class="card"><div id="mesures" class="mut"></div><div id="heures"></div></div>
+<main class="w vue" hidden>
+  <section>
+    <h2>La mission</h2>
+    <p class="mut">Votre programme, heure par heure. Touchez un bloc pour le détail.</p>
+    <ol id="agenda"></ol>
+    <div class="notes" id="notes"></div>
+  </section>
+  <section>
+    <h2>Le ciel</h2>
+    <p class="mut" id="mesures"></p>
+    <div id="heures"></div>
+    <p class="card" id="detail" aria-live="polite"></p>
+  </section>
+  <section>
+    <h2>Les messages</h2>
+    <p class="mut">Rien n'est lu tant que vous ne le demandez pas.</p>
+    <button id="voirMails">✉️ Analyser mes e-mails</button>
+    <div class="card" id="mails" hidden></div>
+  </section>
   <blockquote id="citation"></blockquote>
-  <div class="duo"><button id="parler" class="or">▶︎ Débriefing</button><button id="voirMails">✉️ Mails</button></div>
-  <div class="card" id="mails" hidden></div>
-  <button id="actualiser">Actualiser</button>
-  <button id="oublier" class="lien">Oublier la clé sur cet appareil</button>
+  <footer>
+    <button id="actualiser">Actualiser</button>
+    <button id="oublier" class="lien">Oublier la clé sur cet appareil</button>
+  </footer>
 </main>
 
 <script>
@@ -78,7 +125,7 @@ const meteoTel = {"X-Temp": encodeURIComponent(frag.get("t") || ""), "X-Ciel": e
 history.replaceState(null, "", location.pathname);
 let phrase = "";
 
-$("date").textContent = new Date().toLocaleDateString("fr-FR", {weekday:"short", day:"numeric", month:"short"});
+$("date").textContent = new Date().toLocaleDateString("fr-FR", {weekday:"long", day:"numeric", month:"long"});
 
 function ajouter(parent, balise, texte) {
   const el = document.createElement(balise);
@@ -87,9 +134,10 @@ function ajouter(parent, balise, texte) {
   return el;
 }
 const nb = x => x.toLocaleString("fr-FR", {maximumFractionDigits: 1});
+const montrer = oui => document.querySelectorAll(".vue").forEach(el => el.hidden = !oui);
 const hm = m => `${Math.floor(m / 60)}h${String(m % 60).padStart(2, "0")}`;
 
-function demanderCle(message) { $("vue").hidden = true; $("login").hidden = false; $("etat").textContent = message; }
+function demanderCle(message) { montrer(false); $("etat").hidden = false; $("login").hidden = false; $("etat").textContent = message; }
 
 async function appeler(route) {
   const r = await fetch(route, {headers: {"X-API-KEY": localStorage.getItem("bruce_cle") || "", ...meteoTel}, cache: "no-store"});
@@ -108,14 +156,21 @@ function afficherMeteo(m, tel) {
   const t = tel ?? h?.temp;
   $("temp").textContent = t == null ? "—" : nb(t) + "°";
   $("ciel").textContent = tel != null ? (frag.get("c") || "Apple Météo") : h ? ciel(h.symbole)[1] : "";
-  if (!h) { $("mesures").textContent = "Prévisions indisponibles."; return; }
+  if (!h) { $("mesures").textContent = "Prévisions indisponibles."; $("detail").textContent = "—"; return; }
   const pluie = m.heures.find(x => x.pluie_mm > 0);
   $("mesures").textContent = (pluie ? `☔ Pluie vers ${pluie.heure}` : "Pas de pluie sur 12 h") + ` · vent ${h.vent_kmh} km/h · prévisions MET Norway`;
-  for (const x of m.heures) {
-    const c = ajouter($("heures"), "div", x.heure);
-    ajouter(c, "b", ciel(x.symbole)[0]);
-    ajouter(c, "b", nb(x.temp) + "°");
-  }
+  const choisir = (x, b) => {
+    for (const autre of $("heures").children) autre.setAttribute("aria-pressed", String(autre === b));
+    $("detail").textContent = `${x.heure} · ${ciel(x.symbole)[1]}, ${nb(x.temp)}° · pluie ${nb(x.pluie_mm)} mm · vent ${x.vent_kmh} km/h · humidité ${x.humidite} %`;
+  };
+  m.heures.forEach((x, i) => {
+    const b = ajouter($("heures"), "button", x.heure);
+    b.type = "button";
+    ajouter(b, "b", ciel(x.symbole)[0]);
+    ajouter(b, "b", nb(x.temp) + "°");
+    b.onclick = () => choisir(x, b);
+    if (!i) choisir(x, b);
+  });
 }
 
 function afficherAgenda(agenda) {
@@ -124,15 +179,31 @@ function afficherAgenda(agenda) {
   for (const e of agenda) {
     const li = ajouter($("agenda"), "li", "");
     if (e.fin < maintenant) li.className = "passe";
-    ajouter(li, "time", hm(e.debut));
-    const bloc = ajouter(li, "div", `${e.icone} ${e.titre}`);
-    ajouter(bloc, "div", "jusqu'à " + hm(e.fin)).className = "mut";
+    const bloc = ajouter(li, "details", "");
+    bloc.className = "card";
+    const titre = ajouter(bloc, "summary", "");
+    ajouter(titre, "span", `${e.icone} ${e.titre}`);
+    ajouter(titre, "time", hm(e.debut));
+    const duree = e.fin - e.debut;
+    ajouter(bloc, "p", `De ${hm(e.debut)} à ${hm(e.fin)} · durée ${duree >= 60 ? hm(duree) : duree + " min"}${e.fin < maintenant ? " · terminé" : ""}`);
   }
+  if (!agenda.length) ajouter($("agenda"), "li", "Aucun engagement horaire aujourd'hui.");
   const suivant = agenda.find(e => e.fin >= maintenant);
   const dans = suivant ? suivant.debut - maintenant : 0;
   $("quand").textContent = !suivant ? "Plus rien au programme" : dans <= 0 ? "En cours" : `Prochain · dans ${dans >= 60 ? hm(dans) : dans + " min"}`;
   $("quoi").textContent = suivant ? `${suivant.icone} ${suivant.titre} · ${hm(suivant.debut)}` : "La soirée est à vous, Sir.";
 }
+
+// Sections surface as they scroll into view; without the observer they are simply visible
+function reveler() {
+  if (!("IntersectionObserver" in window)) return;
+  const guet = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("vu"); guet.unobserve(e.target); } }), {threshold: .1});
+  document.querySelectorAll("main section, blockquote").forEach(el => guet.observe(el));
+}
+addEventListener("scroll", () => {
+  const max = document.documentElement.scrollHeight - innerHeight;
+  $("progres").style.transform = `scaleX(${max > 0 ? scrollY / max : 0})`;
+}, {passive: true});
 
 async function charger() {
   if (!localStorage.getItem("bruce_cle")) return demanderCle("Entrez votre clé pour continuer.");
@@ -151,11 +222,12 @@ async function charger() {
     $("notes").textContent = "";
     j.notes.forEach(n => ajouter($("notes"), "span", n));
     $("citation").textContent = "« " + j.citation + " »";
-    $("vue").hidden = false;
+    montrer(true);
     $("etat").hidden = true;
+    reveler();
   } catch (e) {
     $("etat").textContent = "Impossible de charger : " + e.message;
-    $("vue").hidden = false;
+    montrer(true);
   }
 }
 
