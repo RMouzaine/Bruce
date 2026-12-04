@@ -17,7 +17,7 @@ from datetime import datetime
 import pytz
 import requests
 from icalendar import Calendar
-from flask import Flask, jsonify, request, make_response
+from flask import Flask, jsonify, request, make_response, send_from_directory
 import imaplib
 import html
 import email
@@ -147,6 +147,36 @@ def meteo_secours():
         if mot in symbole:
             return data["instant"]["details"]["air_temperature"], code
     return data["instant"]["details"]["air_temperature"], -1
+
+
+def meteo_detaillee():
+    """
+    Current conditions and next 12 hours for the day view (MET Norway). None if unavailable.
+    """
+    try:
+        reponse = requests.get(
+            "https://api.met.no/weatherapi/locationforecast/2.0/compact?lat=47.90&lon=1.90",
+            headers={'User-Agent': 'BruceAssistant/1.2'}, timeout=8.0)
+        reponse.raise_for_status()
+        fuseau = pytz.timezone('Europe/Paris')
+        heures = []
+        for point in reponse.json()["properties"]["timeseries"][:12]:
+            data = point["data"]
+            suivant = data.get("next_1_hours", {})
+            details = data["instant"]["details"]
+            quand = datetime.fromisoformat(point["time"].replace("Z", "+00:00")).astimezone(fuseau)
+            heures.append({
+                "heure": quand.strftime("%Hh"),
+                "temp": details["air_temperature"],
+                "symbole": suivant.get("summary", {}).get("symbol_code", ""),
+                "pluie_mm": suivant.get("details", {}).get("precipitation_amount", 0),
+                "vent_kmh": round(details.get("wind_speed", 0) * 3.6),
+                "humidite": round(details.get("relative_humidity", 0)),
+            })
+        return {"ville": "Orléans", "heures": heures}
+    except Exception as e:
+        logger.warning(f"Erreur météo détaillée: {e}")
+        return None
 
 
 def obtenir_meteo_et_conseil() -> str:
@@ -534,12 +564,9 @@ def contact_form():
 # ------------------------------------------------------------------------------
 # Protected Core Routes (Requiring Authentication & Rate Limiting)
 # ------------------------------------------------------------------------------
-@app.route('/rapport/matin', methods=['GET'])
-@require_api_key
-@rate_limit(max_requests=15, window_seconds=60)
-def route_matin():
+def construire_matin() -> dict:
     """
-    Morning briefing route protected by API Key authentication and rate limiting.
+    Builds today's briefing, shared by the notification route and the day view.
     """
     titre_choisi = random.choice(TITRES)
     accroche = random.choice(ACCROCHES)
@@ -627,12 +654,48 @@ def route_matin():
     
     phrase_vocale = f"{intro_vocale} {meteo_conseil} {transition} {phrase_programme} {citation} {conclusion}"
     
-    return jsonify({
+    return {
         "status": "success",
         "sous_titre": titre_complet,
         "corps": corps,
-        "phrase_vocale": phrase_vocale
-    })
+        "phrase_vocale": phrase_vocale,
+        "cours": cours_str,
+        "drive": drive_str,
+        "coaching": coaching,
+        "match": match,
+        "alertes": avertissements,
+        "citation": citation
+    }
+
+
+@app.route('/rapport/matin', methods=['GET'])
+@require_api_key
+@rate_limit(max_requests=15, window_seconds=60)
+def route_matin():
+    """
+    Morning briefing route protected by API Key authentication and rate limiting.
+    """
+    journee = construire_matin()
+    return jsonify({k: journee[k] for k in ("status", "sous_titre", "corps", "phrase_vocale")})
+
+
+@app.route('/rapport/journee', methods=['GET'])
+@require_api_key
+@rate_limit(max_requests=15, window_seconds=60)
+def route_journee():
+    """
+    Structured data for the day view.
+    """
+    return jsonify({**construire_matin(), "meteo": meteo_detaillee()})
+
+
+@app.route('/journee', methods=['GET'])
+@rate_limit(max_requests=30, window_seconds=60)
+def page_journee():
+    """
+    Day view shell. Holds no data: the page asks /rapport/journee with the key.
+    """
+    return send_from_directory(app.root_path, "journee.html")
 
 
 @app.route('/rapport/emails', methods=['GET'])
