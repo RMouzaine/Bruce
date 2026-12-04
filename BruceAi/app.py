@@ -550,13 +550,13 @@ def route_matin():
     coaching = "U10 de 18h30 à 19h45" if jour_py in (0, 2) else "Pas de coaching aujourd'hui"
     match = "Match aujourd'hui" if jour_py == 5 else "Pas de match aujourd'hui"
     
-    # Structure textuelle exacte imposée
+    # Notification text: one emoji per line so it scans at a glance on the lock screen
+    cours_notif = cours_str.replace(" / ", "\n📚 ")
     corps = (
-        "Consultons votre agenda du jour :\n"
-        f"Cours : {cours_str}\n"
-        f"Drive : {drive_str}\n"
-        f"Coaching : {coaching}\n"
-        f"Match : {match}"
+        f"📚 {cours_notif}\n"
+        f"🚗 Drive : {drive_str.replace(' à ', ' → ')}\n"
+        f"🏀 {coaching if 'Pas de' in coaching else 'Coaching ' + coaching}\n"
+        f"🏆 {match}"
     )
     
     citation = random.choice(CITATIONS_MOTIVANTES)
