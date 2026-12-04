@@ -234,14 +234,24 @@ async function charger() {
 $("login").addEventListener("submit", e => { e.preventDefault(); localStorage.setItem("bruce_cle", $("cle").value.trim()); $("cle").value = ""; charger(); });
 $("actualiser").onclick = charger;
 $("oublier").onclick = () => { localStorage.removeItem("bruce_cle"); $("etat").hidden = false; demanderCle("Clé oubliée."); };
-$("parler").onclick = () => {
-  if (speechSynthesis.speaking) return speechSynthesis.cancel();
-  const u = new SpeechSynthesisUtterance(phrase); u.lang = "fr-FR"; u.pitch = 0.8; speechSynthesis.speak(u);
-};
+function dire(texte) {
+  if (!window.speechSynthesis) return;
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(texte); u.lang = "fr-FR"; u.pitch = 0.8; speechSynthesis.speak(u);
+}
+$("parler").onclick = () => window.speechSynthesis?.speaking ? speechSynthesis.cancel() : dire(phrase);
 $("voirMails").onclick = async () => {
+  if (window.speechSynthesis?.speaking) return speechSynthesis.cancel();   // second tap stops Bruce
+  // Must run before any await: iOS only unlocks speech inside the tap itself
+  dire("Analyse de votre messagerie en cours, Sir.");
   $("mails").hidden = false; $("mails").textContent = "Analyse en cours…";
-  try { const m = await appeler("/rapport/emails"); if (m) $("mails").textContent = m.phrase_vocale; }
-  catch (e) { $("mails").textContent = "Impossible de charger : " + e.message; }
+  try {
+    const m = await appeler("/rapport/emails");
+    if (m) { $("mails").textContent = m.phrase_vocale; dire(m.phrase_vocale); }
+  } catch (e) {
+    $("mails").textContent = "Impossible de charger : " + e.message;
+    dire("Je n'ai pas pu analyser votre messagerie, Sir.");
+  }
 };
 charger();
 </script>
