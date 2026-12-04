@@ -74,12 +74,12 @@ except Exception as e:
 # ------------------------------------------------------------------------------
 # Constant Pools & Configurable Environment Variables
 # ------------------------------------------------------------------------------
-TITRES = ["Monsieur", "Sir", "Excellence", "Boss", "Patron", "Mentor"]
+TITRES = ["Sir"]
 ACCROCHES = [
-    "Salutations distinguées,",
-    "Les systèmes sont opérationnels,",
-    "Rapport de situation prêt,",
-    "À vos ordres,"
+    "Voici le débriefing,",
+    "La ville dort encore,",
+    "Rapport de la nuit,",
+    "Système en ligne,"
 ]
 
 CITATIONS_MOTIVANTES = [
@@ -95,18 +95,10 @@ CITATIONS_MOTIVANTES = [
 ]
 
 TRANSITIONS_PROGRAMME = [
-    "Voici le programme de votre journée :",
-    "Passons maintenant en revue votre emploi du temps :",
-    "Voici ce qui vous attend pour les prochaines heures :",
-    "Consultons votre agenda du jour :",
-    "Je vous présente votre feuille de route :",
-    "Voici le détail de vos engagements d'aujourd'hui :"
-]
-
-ANNONCES_MAILS = [
-    "Pour information, le compte-rendu de vos e-mails vous sera communiqué à 10 heures, {titre}.",
-    "Je vous rappelle que votre briefing e-mails arrivera à 10 heures, {titre}.",
-    "Le résumé complet de votre boîte de réception sera prêt pour 10 heures, {titre}."
+    "Voici la mission du jour.",
+    "Vos objectifs sont les suivants.",
+    "Voici le terrain.",
+    "J'ai passé votre journée au crible."
 ]
 
 # Sensitive external feed URLs loaded strictly from environment variables
@@ -537,7 +529,7 @@ def route_matin():
     accroche = random.choice(ACCROCHES)
     titre_complet = f"{accroche} {titre_choisi}."
     
-    intro_vocale = f"{titre_complet} Je suis Bruce, votre assistant personnel développé par Orayzis."
+    intro_vocale = f"{titre_complet} Ici Bruce."
     
     cours_str = obtenir_cours_du_jour()
     drive_str = obtenir_horaires_drive()
@@ -555,7 +547,7 @@ def route_matin():
     corps = (
         f"📚 {cours_notif}\n"
         f"🚗 Drive : {drive_str.replace(' à ', ' → ')}\n"
-        f"🏀 {coaching if 'Pas de' in coaching else 'Coaching ' + coaching}\n"
+        f"📋 {coaching if 'Pas de' in coaching else 'Coaching ' + coaching}\n"
         f"🏆 {match}"
     )
     
@@ -609,17 +601,15 @@ def route_matin():
     if phrase_conflits:
         phrase_programme += f" {phrase_conflits}"
         
-    annonce_mails = random.choice(ANNONCES_MAILS).format(titre=titre_choisi)
-    
     conclusions_matin = [
-        "Passez une excellente journée.",
-        "Que votre journée soit des plus productives.",
-        "Bon courage pour vos objectifs du jour.",
-        "Je reste en veille active. Excellente journée à vous."
+        "La mission commence, Sir.",
+        "Restez vigilant, Sir.",
+        "Je veille. À vous de jouer, Sir.",
+        "Terminé, Sir."
     ]
     conclusion = random.choice(conclusions_matin)
     
-    phrase_vocale = f"{intro_vocale} {meteo_conseil} {transition} {phrase_programme} {annonce_mails} {citation} {conclusion}"
+    phrase_vocale = f"{intro_vocale} {meteo_conseil} {transition} {phrase_programme} {citation} {conclusion}"
     
     return jsonify({
         "status": "success",
@@ -636,19 +626,17 @@ def route_emails():
     """
     Email audit route protected by API Key authentication and rate limiting.
     """
-    titres_jarvis = ["Monsieur", "Sir", "Boss"]
+    titres_jarvis = ["Sir"]
     titre_choisi = random.choice(titres_jarvis)
     
     intros_mails = [
-        f"Salutations, {titre_choisi}. J'ai procédé à l'analyse de votre boîte de réception pour ces dernières heures. ",
-        f"Bonjour, {titre_choisi}. Voici la synthèse de vos correspondances récentes. ",
-        f"À vos ordres, {titre_choisi}. Je viens de terminer l'évaluation et le tri de vos messages entrants. "
+        f"Voici le débriefing des communications, {titre_choisi}. ",
+        f"J'ai passé votre boîte de réception au crible, {titre_choisi}. "
     ]
     
     conclusions_mails = [
-        f" C'est tout pour le moment. Je reste à votre entière disposition, {titre_choisi}.",
-        f" Fin du rapport de communication. Je poursuis ma veille en arrière-plan, {titre_choisi}.",
-        f" Vos systèmes de communication sont à jour. Excellente continuation, {titre_choisi}."
+        f" Fin de transmission, {titre_choisi}.",
+        f" Je reste dans l'ombre et je veille, {titre_choisi}."
     ]
     
     intro = random.choice(intros_mails)
