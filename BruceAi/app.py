@@ -131,6 +131,24 @@ def texte_vocal(texte: str, max_length: int) -> str:
     return html.unescape(sanitize_text(texte, 10_000))[:max_length]
 
 
+def meteo_secours():
+    """
+    MET Norway backup: Open-Meteo's daily quota is shared by IP and gets exhausted on Render.
+    Returns (temperature, WMO weather code).
+    """
+    reponse = requests.get(
+        "https://api.met.no/weatherapi/locationforecast/2.0/compact?lat=47.90&lon=1.90",
+        headers={'User-Agent': 'BruceAssistant/1.2'}, timeout=8.0)
+    reponse.raise_for_status()
+    data = reponse.json()["properties"]["timeseries"][0]["data"]
+    symbole = data["next_1_hours"]["summary"]["symbol_code"]
+    for mot, code in (("thunder", 95), ("snow", 71), ("sleet", 71), ("rain", 61), ("fog", 45),
+                      ("clearsky", 0), ("fair", 1), ("cloudy", 3)):
+        if mot in symbole:
+            return data["instant"]["details"]["air_temperature"], code
+    return data["instant"]["details"]["air_temperature"], -1
+
+
 def obtenir_meteo_et_conseil() -> str:
     """
     Retrieves weather forecast from Open-Meteo with network timeout bounds and standard User-Agent.
@@ -147,15 +165,13 @@ def obtenir_meteo_et_conseil() -> str:
         
         reponse = requests.get(url_meteo, headers=headers, timeout=8.0)
         
-        if reponse.status_code != 200:
-            logger.error(f"Erreur API Météo - Code {reponse.status_code} : {reponse.text}")
-            return "Météo locale actuellement indisponible. "
-            
-        data = reponse.json()
-        current = data.get("current", {})
-        
-        temp = current.get("temperature_2m", 0)
-        code = current.get("weather_code", 0)
+        if reponse.status_code == 200:
+            current = reponse.json().get("current", {})
+            temp = current.get("temperature_2m", 0)
+            code = current.get("weather_code", 0)
+        else:
+            logger.warning(f"Open-Meteo indisponible (code {reponse.status_code}), secours MET Norway")
+            temp, code = meteo_secours()
         
         if code in [0, 1]: condition = "Le ciel est dégagé"
         elif code in [2, 3]: condition = "Le ciel est nuageux"
