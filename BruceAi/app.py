@@ -20,6 +20,7 @@ from icalendar import Calendar
 from flask import Flask, jsonify, request, make_response, send_from_directory
 import imaplib
 import html
+from urllib.parse import unquote
 import email
 from email.header import decode_header
 
@@ -75,12 +76,6 @@ except Exception as e:
 # Constant Pools & Configurable Environment Variables
 # ------------------------------------------------------------------------------
 TITRES = ["Sir"]
-ACCROCHES = [
-    "Voici le débriefing,",
-    "La ville dort encore,",
-    "Rapport de la nuit,",
-    "Système en ligne,"
-]
 
 CITATIONS_MOTIVANTES = [
     "Allah n'impose à aucune âme une charge supérieure à sa capacité.",
@@ -92,13 +87,6 @@ CITATIONS_MOTIVANTES = [
     "Il n'y a pas d'ascenseur pour la réussite, il faut prendre l'escalier.",
     "Tu veux mourir là ou t’as envie, ou tu veux mourir là ou t’as vécu ?.",
     "J'ai promis d'être le premier, quitte à tricher pour gagner."
-]
-
-TRANSITIONS_PROGRAMME = [
-    "Voici la mission du jour.",
-    "Vos objectifs sont les suivants.",
-    "Voici le terrain.",
-    "J'ai passé votre journée au crible."
 ]
 
 # Sensitive external feed URLs loaded strictly from environment variables
@@ -179,7 +167,33 @@ def meteo_detaillee():
         return None
 
 
-def obtenir_meteo_et_conseil() -> str:
+def nombre_fr(valeur) -> str:
+    # "5.6" is read aloud as "5 6" by the iPhone voice; "5,6" is read correctly.
+    texte = f"{float(valeur):.1f}"
+    return (texte[:-2] if texte.endswith(".0") else texte).replace(".", ",")
+
+
+def heure_fr(minutes: int) -> str:
+    h, m = divmod(minutes, 60)
+    return f"{h} h {m:02d}" if m else f"{h} h"
+
+
+def meteo_telephone(entetes):
+    """
+    Apple Weather values sent by the iOS Shortcut (X-Temp, X-Ciel). Untrusted: the temperature is
+    range-checked and the condition is mapped to our own wording, never spoken as received.
+    """
+    trouve = re.search(r"-?\d+(?:[.,]\d+)?", unquote(entetes.get("X-Temp", ""))[:20])
+    if not trouve or not -50 <= float(trouve.group().replace(",", ".")) <= 60:
+        return None
+    ciel = unquote(entetes.get("X-Ciel", ""))[:60].lower()
+    code = next((c for mot, c in (("orage", 95), ("neige", 71), ("pluie", 61), ("pluv", 61), ("averse", 61),
+                                  ("bruine", 61), ("brouillard", 45), ("brume", 45), ("couvert", 3),
+                                  ("nuag", 3), ("ensoleill", 0), ("clair", 0), ("dégag", 0)) if mot in ciel), -1)
+    return float(trouve.group().replace(",", ".")), code
+
+
+def obtenir_meteo_et_conseil(mesure=None) -> str:
     """
     Retrieves weather forecast from Open-Meteo with network timeout bounds and standard User-Agent.
     """
@@ -193,9 +207,11 @@ def obtenir_meteo_et_conseil() -> str:
             'Accept': 'application/json'
         }
         
-        reponse = requests.get(url_meteo, headers=headers, timeout=8.0)
+        reponse = None if mesure else requests.get(url_meteo, headers=headers, timeout=8.0)
         
-        if reponse.status_code == 200:
+        if mesure:
+            temp, code = mesure
+        elif reponse.status_code == 200:
             current = reponse.json().get("current", {})
             temp = current.get("temperature_2m", 0)
             code = current.get("weather_code", 0)
@@ -211,7 +227,7 @@ def obtenir_meteo_et_conseil() -> str:
         elif code in [95, 96, 99]: condition = "Il y a de l'orage"
         else: condition = "Le temps est mitigé"
 
-        conseil = f"{condition} sur Orléans avec {temp} degrés. "
+        conseil = f"{condition} sur Orléans, {nombre_fr(temp)} degrés. "
         if "pleut" in condition or "orage" in condition:
             conseil += "Je vous recommande de prendre une veste imperméable. "
         elif temp < 10:
@@ -564,19 +580,18 @@ def contact_form():
 # ------------------------------------------------------------------------------
 # Protected Core Routes (Requiring Authentication & Rate Limiting)
 # ------------------------------------------------------------------------------
-def construire_matin() -> dict:
+def construire_matin(mesure=None) -> dict:
     """
     Builds today's briefing, shared by the notification route and the day view.
     """
     titre_choisi = random.choice(TITRES)
-    accroche = random.choice(ACCROCHES)
-    titre_complet = f"{accroche} {titre_choisi}."
+    titre_complet = f"Voici le débriefing, {titre_choisi}."
     
-    intro_vocale = f"{titre_complet} Ici Bruce."
+    intro_vocale = f"Ici Bruce. Voici le débriefing, {titre_choisi}."
     
     cours_str = obtenir_cours_du_jour()
     drive_str = obtenir_horaires_drive()
-    meteo_conseil = obtenir_meteo_et_conseil()
+    meteo_conseil = obtenir_meteo_et_conseil(mesure)
     
     fuseau = pytz.timezone('Europe/Paris')
     jour_py = datetime.now(fuseau).weekday()
@@ -595,34 +610,29 @@ def construire_matin() -> dict:
     )
     
     citation = random.choice(CITATIONS_MOTIVANTES)
-    transition = random.choice(TRANSITIONS_PROGRAMME)
     
-    # Formulation vocale ajustée
-    cours_vocal = "Aucun cours au programme aujourd'hui." if "Aucun" in cours_str else f"Côté cours, vous avez : {cours_str}."
-    drive_vocal = "Vous êtes en repos pour le Drive." if "Repos" in drive_str else f"Pour le Drive, vous êtes prévu de {drive_str}."
-    coaching_vocal = "Aucun coaching de prévu." if "Pas de" in coaching else f"Vous avez une séance de coaching : {coaching}."
-    match_vocal = "Aucun match au programme aujourd'hui." if "Pas de" in match else "C'est un jour de match."
-    
-    phrase_programme = f"{cours_vocal} {drive_vocal} {coaching_vocal} {match_vocal}"
-
     # Conflict detection algorithm
     blocks = []
+    agenda = []
     if "Aucun" not in cours_str and "indisponible" not in cours_str:
         cours_liste = cours_str.split(" / ")
         for c in cours_liste:
             s, e = extraire_temps(c)
             if s and e:
                 blocks.append((s, e, "vos cours"))
+                agenda.append((s, e, "📚", c.rsplit(" (", 1)[0]))
                 
     if "Repos" not in drive_str and "non synchronisées" not in drive_str:
         s, e = extraire_temps(drive_str)
         if s and e:
             blocks.append((s, e, "le Drive"))
+            agenda.append((s, e, "🚗", "Drive"))
             
     if "Pas de" not in coaching:
         s, e = extraire_temps(coaching)
         if s and e:
             blocks.append((s, e, "le coaching"))
+            agenda.append((s, e, "📋", "Coaching U10"))
             
     blocks.sort(key=lambda x: x[0])
     
@@ -640,10 +650,29 @@ def construire_matin() -> dict:
             elif diff <= 25:
                 avertissements.append(f"Vigilance de transit requise : vous n'aurez que {diff} minutes de battement entre {nom_actuel} et {nom_suivant}.")
                 
-    phrase_conflits = " ".join(avertissements)
-    if phrase_conflits:
-        phrase_programme += f" {phrase_conflits}"
-        
+    # Spoken schedule: chronological, then what is absent, then alerts and match
+    agenda.sort()
+    programme = [f"De {heure_fr(d)} à {heure_fr(f)} : {titre}." for d, f, _, titre in agenda]
+    notes = []
+    types = {icone for _, _, icone, _ in agenda}
+    if "📚" not in types:
+        if "Aucun" in cours_str:
+            notes.append("Aucun cours aujourd'hui.")
+        elif "indisponible" in cours_str or "non configuré" in cours_str:
+            notes.append("L'agenda des cours est indisponible.")
+        else:
+            notes.append(f"Côté cours : {cours_str}.")
+    if "🚗" not in types:
+        if "Repos" in drive_str:
+            notes.append("Repos pour le Drive.")
+        elif "non " in drive_str:
+            notes.append("Le planning du Drive est indisponible.")
+        else:
+            notes.append(f"Drive : {drive_str}.")
+    if "📋" not in types:
+        notes.append("Pas de coaching.")
+    match_vocal = "Aucun match au programme." if "Pas de" in match else "C'est un jour de match."
+    
     conclusions_matin = [
         "La mission commence, Sir.",
         "Restez vigilant, Sir.",
@@ -652,7 +681,8 @@ def construire_matin() -> dict:
     ]
     conclusion = random.choice(conclusions_matin)
     
-    phrase_vocale = f"{intro_vocale} {meteo_conseil} {transition} {phrase_programme} {citation} {conclusion}"
+    parties = [intro_vocale, meteo_conseil, *programme, *notes, *avertissements, match_vocal, citation, conclusion]
+    phrase_vocale = " ".join(p.strip() for p in parties if p)
     
     return {
         "status": "success",
@@ -664,7 +694,9 @@ def construire_matin() -> dict:
         "coaching": coaching,
         "match": match,
         "alertes": avertissements,
-        "citation": citation
+        "citation": citation,
+        "agenda": [{"debut": d, "fin": f, "icone": i, "titre": t} for d, f, i, t in agenda],
+        "notes": notes + [match_vocal]
     }
 
 
@@ -675,7 +707,7 @@ def route_matin():
     """
     Morning briefing route protected by API Key authentication and rate limiting.
     """
-    journee = construire_matin()
+    journee = construire_matin(meteo_telephone(request.headers))
     return jsonify({k: journee[k] for k in ("status", "sous_titre", "corps", "phrase_vocale")})
 
 
@@ -686,7 +718,9 @@ def route_journee():
     """
     Structured data for the day view.
     """
-    return jsonify({**construire_matin(), "meteo": meteo_detaillee()})
+    mesure = meteo_telephone(request.headers)
+    return jsonify({**construire_matin(mesure), "meteo": meteo_detaillee(),
+                    "telephone": mesure[0] if mesure else None})
 
 
 @app.route('/journee', methods=['GET'])

@@ -6,72 +6,79 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Bruce">
-<meta name="theme-color" content="#0b0d10">
+<meta name="theme-color" content="#07080a">
 <meta name="robots" content="noindex">
 <title>Bruce · Ma journée</title>
+<link href="https://fonts.googleapis.com/css2?family=Anton&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#0b0d10;--card:#14181d;--line:#262c34;--txt:#eef1f4;--mut:#8b96a3;--gold:#f2c14e;--red:#ff6b6b}
+:root{--bg:#07080a;--card:#111317;--line:#23262d;--txt:#f1f2f4;--mut:#8a919c;--gold:#f2c14e;--red:#ff6b6b}
 *{box-sizing:border-box;margin:0;padding:0}
-body{background:var(--bg);color:var(--txt);font:16px/1.5 -apple-system,BlinkMacSystemFont,sans-serif;padding:calc(20px + env(safe-area-inset-top)) 16px calc(32px + env(safe-area-inset-bottom));max-width:560px;margin:auto}
-header small{color:var(--gold);letter-spacing:.2em;text-transform:uppercase;font-size:12px}
-h1{font-size:28px;line-height:1.2;margin:4px 0 20px;text-transform:capitalize}
-h2{font-size:12px;letter-spacing:.15em;text-transform:uppercase;color:var(--mut);margin-bottom:10px}
-section{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:12px}
-.big{font-size:52px;font-weight:700;line-height:1}
-.mut{color:var(--mut);font-size:14px}
-.heures{display:flex;gap:8px;overflow-x:auto;margin-top:14px;padding-bottom:4px}
-.heures div{flex:0 0 58px;text-align:center;border:1px solid var(--line);border-radius:12px;padding:8px 0;font-size:13px}
-.heures b{display:block;font-size:16px}
-li{list-style:none;padding:8px 0;border-top:1px solid var(--line)}
-li:first-child{border:0}
-.alerte{border-color:var(--red);color:var(--red)}
-button{width:100%;min-height:48px;border:1px solid var(--gold);border-radius:14px;background:none;color:var(--gold);font:inherit;font-weight:600;font-size:16px;margin-bottom:10px;cursor:pointer}
-button.plein{background:var(--gold);color:#111}
+body{background:radial-gradient(420px 260px at 50% -40px,rgba(242,193,78,.22),transparent) var(--bg);color:var(--txt);font:16px/1.45 -apple-system,BlinkMacSystemFont,sans-serif;max-width:520px;margin:auto;min-height:100svh;padding:calc(18px + env(safe-area-inset-top)) 16px calc(28px + env(safe-area-inset-bottom))}
+header{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:14px}
+h1{font:400 30px/1.1 Anton,Impact,sans-serif;text-transform:uppercase}
+header small{display:block;color:var(--gold);letter-spacing:.3em;font-size:11px}
+#temp{font:400 40px/1 Anton,Impact,sans-serif;color:var(--gold);text-align:right}
+.mut{color:var(--mut);font-size:13px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 16px;margin-bottom:10px;animation:monte .45s both}
+@keyframes monte{from{opacity:0;transform:translateY(14px)}}
+#prochain{border-color:var(--gold)}
+#prochain strong{display:block;font:400 24px/1.2 Anton,Impact,sans-serif}
+#alertes{border-color:var(--red);color:var(--red);font-size:14px}
+ol{list-style:none}
+ol li{display:grid;grid-template-columns:52px 1fr;gap:12px;padding:10px 0}
+ol li time{color:var(--mut);font-size:13px;text-align:right}
+ol li div{border-left:3px solid var(--gold);padding-left:10px}
+ol li.passe{opacity:.4}
+.notes{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.notes span{border:1px solid var(--line);border-radius:99px;padding:4px 10px;font-size:12px;color:var(--mut)}
+#heures{display:flex;gap:6px;overflow-x:auto;margin-top:8px}
+#heures div{flex:0 0 46px;text-align:center;font-size:12px;color:var(--mut)}
+#heures b{display:block;color:var(--txt);font-size:15px}
+blockquote{font-style:italic;color:var(--mut);font-size:14px;text-align:center;margin:14px 8px}
+button{font:inherit;font-weight:600;font-size:16px;min-height:48px;width:100%;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--txt);cursor:pointer}
+button.or{background:var(--gold);border-color:var(--gold);color:#111}
+.duo{display:grid;grid-template-columns:2fr 1fr;gap:8px;margin-bottom:10px}
+.lien{border:0;background:none;color:var(--mut);font-weight:400;font-size:13px}
 input{width:100%;min-height:48px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--txt);padding:0 12px;font-size:16px;margin:8px 0 12px}
 [hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){.card{animation:none}}
 </style>
 </head>
 <body>
-<header><small>Bruce</small><h1 id="date"></h1></header>
-<p id="etat" class="mut" role="status">Connexion au serveur…</p>
+<header>
+  <div><small>🦇 BRUCE</small><h1 id="date"></h1></div>
+  <div><div id="temp"></div><div class="mut" id="ciel"></div></div>
+</header>
+<p id="etat" class="mut" role="status" style="margin-bottom:10px">Connexion…</p>
 
-<form id="login" hidden>
-  <section>
-    <label for="cle">Clé d'accès</label>
-    <input id="cle" type="password" autocomplete="current-password" required>
-    <button class="plein">Entrer</button>
-  </section>
+<form id="login" class="card" hidden>
+  <label for="cle">Clé d'accès</label>
+  <input id="cle" type="password" autocomplete="current-password" required>
+  <button class="or">Entrer</button>
 </form>
 
 <main id="vue" hidden>
-  <section id="alertes" class="alerte" hidden></section>
-  <section>
-    <h2>Météo · Orléans</h2>
-    <div class="big" id="temp"></div>
-    <p id="ciel"></p><p class="mut" id="mesures"></p><p id="conseil"></p>
-    <div class="heures" id="heures"></div>
-    <p class="mut">Source : MET Norway</p>
-  </section>
-  <section><h2>📚 Cours</h2><ul id="cours"></ul></section>
-  <section><h2>🚗 Drive</h2><p id="drive"></p></section>
-  <section><h2>📋 Coaching</h2><p id="coaching"></p></section>
-  <section><h2>🏆 Match</h2><p id="match"></p></section>
-  <section><h2>Le mot du jour</h2><p id="citation"></p></section>
-  <button id="parler" class="plein">▶︎ Écouter le débriefing</button>
-  <button id="voirMails">Analyser mes e-mails</button>
-  <section id="mails" hidden></section>
+  <div class="card" id="prochain"><span class="mut" id="quand"></span><strong id="quoi"></strong></div>
+  <div class="card" id="alertes" hidden></div>
+  <div class="card"><ol id="agenda"></ol><div class="notes" id="notes"></div></div>
+  <div class="card"><div id="mesures" class="mut"></div><div id="heures"></div></div>
+  <blockquote id="citation"></blockquote>
+  <div class="duo"><button id="parler" class="or">▶︎ Débriefing</button><button id="voirMails">✉️ Mails</button></div>
+  <div class="card" id="mails" hidden></div>
   <button id="actualiser">Actualiser</button>
-  <button id="oublier">Oublier la clé sur cet appareil</button>
+  <button id="oublier" class="lien">Oublier la clé sur cet appareil</button>
 </main>
 
 <script>
 const $ = id => document.getElementById(id);
-// The key travels in the URL fragment: browsers never send it to the server, so it stays out of its logs.
-const recue = new URLSearchParams(location.hash.slice(1)).get("k");
-if (recue) { localStorage.setItem("bruce_cle", recue.trim()); history.replaceState(null, "", location.pathname); }
+// Everything after # stays on the phone: browsers never send it, so the key stays out of server logs.
+const frag = new URLSearchParams(location.hash.slice(1));
+if (frag.get("k")) localStorage.setItem("bruce_cle", frag.get("k").trim());
+const meteoTel = {"X-Temp": encodeURIComponent(frag.get("t") || ""), "X-Ciel": encodeURIComponent(frag.get("c") || "")};
+history.replaceState(null, "", location.pathname);
 let phrase = "";
 
-$("date").textContent = new Date().toLocaleDateString("fr-FR", {weekday:"long", day:"numeric", month:"long"});
+$("date").textContent = new Date().toLocaleDateString("fr-FR", {weekday:"short", day:"numeric", month:"short"});
 
 function ajouter(parent, balise, texte) {
   const el = document.createElement(balise);
@@ -79,15 +86,15 @@ function ajouter(parent, balise, texte) {
   parent.appendChild(el);
   return el;
 }
+const nb = x => x.toLocaleString("fr-FR", {maximumFractionDigits: 1});
+const hm = m => `${Math.floor(m / 60)}h${String(m % 60).padStart(2, "0")}`;
 
-function demanderCle(message) {
-  $("vue").hidden = true; $("login").hidden = false; $("etat").textContent = message;
-}
+function demanderCle(message) { $("vue").hidden = true; $("login").hidden = false; $("etat").textContent = message; }
 
 async function appeler(route) {
-  const r = await fetch(route, {headers: {"X-API-KEY": localStorage.getItem("bruce_cle") || ""}, cache: "no-store"});
+  const r = await fetch(route, {headers: {"X-API-KEY": localStorage.getItem("bruce_cle") || "", ...meteoTel}, cache: "no-store"});
   if (r.status === 401 || r.status === 403) { localStorage.removeItem("bruce_cle"); demanderCle("Clé refusée ou absente."); return null; }
-  if (!r.ok) throw new Error(r.status === 429 ? "Trop de demandes, patientez une minute." : "Erreur serveur " + r.status);
+  if (!r.ok) throw new Error(r.status === 429 ? "trop de demandes, patientez une minute." : "erreur serveur " + r.status);
   return r.json();
 }
 
@@ -95,43 +102,57 @@ const ciel = s => s.includes("thunder") ? ["⛈️","Orage"] : /snow|sleet/.test
   : s.includes("fog") ? ["🌫️","Brouillard"] : s.includes("partlycloudy") ? ["⛅","Éclaircies"] : s.includes("cloudy") ? ["☁️","Nuageux"]
   : /clearsky|fair/.test(s) ? [s.includes("night") ? "🌙" : "☀️","Dégagé"] : ["🌡️","Variable"];
 
-function afficherMeteo(m) {
+function afficherMeteo(m, tel) {
   $("heures").textContent = "";
-  if (!m || !m.heures.length) { $("temp").textContent = "—"; $("ciel").textContent = "Météo indisponible."; $("mesures").textContent = $("conseil").textContent = ""; return; }
-  const h = m.heures[0], temps = m.heures.map(x => x.temp);
-  $("temp").textContent = Math.round(h.temp) + "°";
-  $("ciel").textContent = ciel(h.symbole).join(" ");
-  $("mesures").textContent = `Sur 12 h : ${Math.round(Math.min(...temps))}° à ${Math.round(Math.max(...temps))}° · vent ${h.vent_kmh} km/h · humidité ${h.humidite} %`;
+  const h = m?.heures?.[0];
+  const t = tel ?? h?.temp;
+  $("temp").textContent = t == null ? "—" : nb(t) + "°";
+  $("ciel").textContent = tel != null ? (frag.get("c") || "Apple Météo") : h ? ciel(h.symbole)[1] : "";
+  if (!h) { $("mesures").textContent = "Prévisions indisponibles."; return; }
   const pluie = m.heures.find(x => x.pluie_mm > 0);
-  $("conseil").textContent = (pluie ? `Pluie prévue vers ${pluie.heure}, prenez une veste imperméable. ` : "Pas de pluie prévue sur 12 h. ")
-    + (Math.min(...temps) < 10 ? "Couvrez-vous bien, Sir." : Math.max(...temps) > 22 ? "Pensez à vous hydrater, Sir." : "");
+  $("mesures").textContent = (pluie ? `☔ Pluie vers ${pluie.heure}` : "Pas de pluie sur 12 h") + ` · vent ${h.vent_kmh} km/h · prévisions MET Norway`;
   for (const x of m.heures) {
     const c = ajouter($("heures"), "div", x.heure);
     ajouter(c, "b", ciel(x.symbole)[0]);
-    ajouter(c, "b", Math.round(x.temp) + "°");
+    ajouter(c, "b", nb(x.temp) + "°");
   }
+}
+
+function afficherAgenda(agenda) {
+  const d = new Date(), maintenant = d.getHours() * 60 + d.getMinutes();
+  $("agenda").textContent = "";
+  for (const e of agenda) {
+    const li = ajouter($("agenda"), "li", "");
+    if (e.fin < maintenant) li.className = "passe";
+    ajouter(li, "time", hm(e.debut));
+    const bloc = ajouter(li, "div", `${e.icone} ${e.titre}`);
+    ajouter(bloc, "div", "jusqu'à " + hm(e.fin)).className = "mut";
+  }
+  const suivant = agenda.find(e => e.fin >= maintenant);
+  const dans = suivant ? suivant.debut - maintenant : 0;
+  $("quand").textContent = !suivant ? "Plus rien au programme" : dans <= 0 ? "En cours" : `Prochain · dans ${dans >= 60 ? hm(dans) : dans + " min"}`;
+  $("quoi").textContent = suivant ? `${suivant.icone} ${suivant.titre} · ${hm(suivant.debut)}` : "La soirée est à vous, Sir.";
 }
 
 async function charger() {
   if (!localStorage.getItem("bruce_cle")) return demanderCle("Entrez votre clé pour continuer.");
   $("login").hidden = true;
+  $("etat").hidden = false;
   $("etat").textContent = "Chargement… (jusqu'à une minute si le serveur dormait)";
   try {
     const j = await appeler("/rapport/journee");
     if (!j) return;
     phrase = j.phrase_vocale;
+    afficherAgenda(j.agenda);
+    afficherMeteo(j.meteo, j.telephone);
     $("alertes").hidden = !j.alertes.length;
     $("alertes").textContent = "";
     j.alertes.forEach(a => ajouter($("alertes"), "p", "⚠️ " + a));
-    $("cours").textContent = "";
-    j.cours.split(" / ").forEach(c => ajouter($("cours"), "li", c));
-    $("drive").textContent = j.drive;
-    $("coaching").textContent = j.coaching;
-    $("match").textContent = j.match;
-    $("citation").textContent = j.citation;
-    afficherMeteo(j.meteo);
+    $("notes").textContent = "";
+    j.notes.forEach(n => ajouter($("notes"), "span", n));
+    $("citation").textContent = "« " + j.citation + " »";
     $("vue").hidden = false;
-    $("etat").textContent = "Mis à jour à " + new Date().toLocaleTimeString("fr-FR", {hour:"2-digit", minute:"2-digit"});
+    $("etat").hidden = true;
   } catch (e) {
     $("etat").textContent = "Impossible de charger : " + e.message;
     $("vue").hidden = false;
@@ -140,7 +161,7 @@ async function charger() {
 
 $("login").addEventListener("submit", e => { e.preventDefault(); localStorage.setItem("bruce_cle", $("cle").value.trim()); $("cle").value = ""; charger(); });
 $("actualiser").onclick = charger;
-$("oublier").onclick = () => { localStorage.removeItem("bruce_cle"); demanderCle("Clé oubliée."); };
+$("oublier").onclick = () => { localStorage.removeItem("bruce_cle"); $("etat").hidden = false; demanderCle("Clé oubliée."); };
 $("parler").onclick = () => {
   if (speechSynthesis.speaking) return speechSynthesis.cancel();
   const u = new SpeechSynthesisUtterance(phrase); u.lang = "fr-FR"; u.pitch = 0.8; speechSynthesis.speak(u);
