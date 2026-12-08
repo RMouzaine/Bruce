@@ -59,7 +59,7 @@ li.passe{opacity:.4}
 #heures button{flex:0 0 56px;border:1px solid var(--line);border-radius:14px;background:var(--card);padding:8px 0;font-size:13px;color:var(--mut)}
 #heures button b{display:block;color:var(--txt);font-size:17px}
 #heures button[aria-pressed=true]{border-color:var(--accent)}
-#cerveau{display:block;width:100%;max-width:56vh;margin:auto;aspect-ratio:1;touch-action:pan-y;cursor:grab}
+#cerveau{display:block;width:100%;height:58vh;margin:auto;border-radius:18px;touch-action:pan-y;cursor:grab}
 blockquote{font:italic 17px/1.5 Georgia,serif;text-align:center;color:#aeb4bf;margin:20px 6px 8px}
 nav{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);background:rgba(5,5,24,.96);padding-bottom:env(safe-area-inset-bottom)}
 nav button{border:0;background:none;color:var(--mut);min-height:60px;font-size:11px;letter-spacing:.08em;text-transform:uppercase}
@@ -113,7 +113,7 @@ input{width:100%;min-height:48px;border-radius:12px;border:1px solid var(--line)
   </div>
 
   <div class="ecran" id="memoire" data-ecran hidden>
-    <h2>Le cerveau</h2>
+    <h2>Le trou noir</h2>
     <p class="mut">Faites-le tourner. Touchez un point pour lire ses liens.</p>
     <canvas id="cerveau" aria-hidden="true"></canvas>
     <p class="card" id="note" aria-live="polite" hidden></p>
@@ -132,7 +132,7 @@ input{width:100%;min-height:48px;border-radius:12px;border:1px solid var(--line)
 <nav hidden id="barre">
   <button type="button" data-vers="accueil"><span>🦇</span>Bruce</button>
   <button type="button" data-vers="journee"><span>🗓</span>Journée</button>
-  <button type="button" data-vers="memoire"><span>🧠</span>Cerveau</button>
+  <button type="button" data-vers="memoire"><span>🕳️</span>Mémoire</button>
   <button type="button" data-vers="messages"><span>✉️</span>Messages</button>
 </nav>
 
@@ -144,8 +144,7 @@ if (frag.get("k")) localStorage.setItem("bruce_cle", frag.get("k").trim());
 const meteoTel = {"X-Temp": encodeURIComponent(frag.get("t") || ""), "X-Ciel": encodeURIComponent(frag.get("c") || "")};
 history.replaceState(null, "", location.pathname);
 let phrase = "";
-let graphe = null, choisie = -1;
-const TEINTES = ["#4ea8f2", "#f2c14e", "#5ad17a", "#f26d6d", "#b48cf2", "#4ee0d0"];
+let graphe = null;
 
 function ajouter(parent, balise, texte) {
   const el = document.createElement(balise);
@@ -272,7 +271,7 @@ async function charger() {
     afficherAgenda(j.agenda);
     afficherMeteo(j.meteo, j.telephone);
     $("meteoCourte").textContent = `${$("temp").textContent} · ${$("ciel").textContent}`;
-    graphe = j.cerveau || null; choisie = -1; $("note").hidden = true;
+    graphe = j.cerveau || null; $("note").hidden = true;
     $("alertes").hidden = !j.alertes.length;
     $("alertes").textContent = "";
     j.alertes.forEach(a => ajouter($("alertes"), "p", "⚠️ " + a));
@@ -306,99 +305,130 @@ $("voirMails").onclick = async () => {
   }
 };
 
-// Brain: points on two folded hemispheres plus cerebellum, linked to their neighbours, rotated in 3D
-function cerveau(cv) {
+// Black hole map: folders orbit as clusters of stars around an accretion disk. Shared with the Obsidian plugin.
+function trouNoir(cv, lire, choisir) {
   const g = cv.getContext && cv.getContext("2d");
-  if (!g) return;
-  const pts = [];
-  const nuage = (n, cx, cy, cz, rx, ry, rz) => {
-    for (let i = 0; i < n; i++) {
-      const y = 1 - 2 * (i + .5) / n, r = Math.sqrt(1 - y * y), a = i * 2.39996;   // even spread on a sphere
-      const x = Math.cos(a) * r, z = Math.sin(a) * r, pli = 1 + .09 * Math.sin(9 * x + 4 * y) * Math.sin(8 * z + 5 * y);
-      pts.push([cx + x * rx * pli, cy + y * ry * pli * (y > 0 ? .75 : 1), cz + z * rz * pli]);   // y > 0 is the flatter underside
-    }
-  };
-  nuage(190, -.37, -.08, 0, .38, .62, .95);
-  nuage(190, .37, -.08, 0, .38, .62, .95);
-  nuage(60, 0, .45, -.58, .46, .24, .32);
-  for (let i = 0; i < 12; i++) pts.push([0, .45 + i * .045, -.2 - i * .012]);   // brain stem
-  const liens = [];
-  pts.forEach((a, i) => pts.map((b, j) => [Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]), j])
-    .sort((u, v) => u[0] - v[0]).slice(1, 4).forEach(([, j]) => liens.push([i, j])));
-
-  let angle = 1.2, doigt = null, visible = true;
+  if (!g) return () => {};
+  const alea = i => { const x = Math.sin(i * 91.7 + 13.1) * 43758.5453; return x - Math.floor(x); };   // stable pseudo-random
+  const fond = Array.from({length: 700}, (_, i) => [alea(i) * 6.283, .22 + alea(i + 900) ** .8 * 1.1, alea(i + 1800)]);
+  const disque = Array.from({length: 520}, (_, i) => [alea(i + 3000) * 6.283, 1.15 + alea(i + 4000) ** 2 * 2.6, alea(i + 5000)]);
   const calme = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+  let angle = 0, doigt = null, depart = 0, visible = true, choisie = -1, vu = null, places = [], image = 0;
+
   function dessiner(t) {
-    const w = cv.clientWidth, d = window.devicePixelRatio || 1;
-    if (!w) return;
-    if (cv.width !== Math.round(w * d)) cv.width = cv.height = Math.round(w * d);
-    g.setTransform(d, 0, 0, d, 0, 0); g.clearRect(0, 0, w, w);
-    const c = Math.cos(angle), s = Math.sin(angle);
-    const vus = pts.map(([x, y, z]) => {
-      const px = x * c + z * s, pz = z * c - x * s, k = 3.2 / (3.2 - pz);
-      return [w / 2 + px * k * w * .39, w * .47 + y * k * w * .39, (pz + 1) / 2];
-    });
-    g.lineWidth = .7;
-    for (const [i, j] of liens) {
-      g.strokeStyle = `rgba(125,155,255,${.05 + .3 * vus[i][2]})`;
-      g.beginPath(); g.moveTo(vus[i][0], vus[i][1]); g.lineTo(vus[j][0], vus[j][1]); g.stroke();
+    const w = cv.clientWidth, h = cv.clientHeight, d = window.devicePixelRatio || 1;
+    if (!w || !h) return;
+    if (cv.width !== Math.round(w * d) || cv.height !== Math.round(h * d)) { cv.width = Math.round(w * d); cv.height = Math.round(h * d); }
+    g.setTransform(d, 0, 0, d, 0, 0);
+    g.globalCompositeOperation = "source-over";
+    g.fillStyle = "#000"; g.fillRect(0, 0, w, h);
+    const cx = w / 2, cy = h / 2, u = Math.min(w, h * .8) / 2, R = u * .17, temps = calme ? 0 : t / 1000;
+    const point = (x, y, r, couleur) => { g.fillStyle = couleur; g.beginPath(); g.arc(x, y, r, 0, 7); g.fill(); };
+    const orbite = (a, r) => [cx + Math.cos(a) * r * u, cy + Math.sin(a) * r * u * (h > w ? 1 : .62)];
+
+    for (const [a, r, e] of fond) {
+      const [x, y] = orbite(a + angle + temps * .012 / r, r);
+      point(x, y, .4 + e * .9, `rgba(160,180,255,${.12 + e * .45})`);
     }
-    vus.forEach(([x, y, p], i) => {
-      const eclat = Math.max(0, Math.sin(t / 600 + i * 1.7)) ** 24;   // random-looking synapse flashes
-      g.fillStyle = eclat > .3 ? "#fff" : `rgba(125,155,255,${.25 + .7 * p})`;
-      g.beginPath(); g.arc(x, y, Math.max(.6, 1 + p + 2.4 * eclat), 0, 7); g.fill();
-    });
-    dessinerNotes(vus, w);
-  }
-  // Your notes sit on the brain surface; a folder keeps neighbouring spots so branches form patches
-  const surface = pts.slice(0, 380).map((p, i) => i).sort((a, b) => pts[a][2] - pts[b][2]);
-  let places = [];
-  function dessinerNotes(vus, w) {
-    if (!graphe) return;
-    const n = graphe.notes.length, dossiers = [...new Set(graphe.notes.map(x => x[1]).filter(Boolean))];
-    places = graphe.notes.map((x, i) => vus[surface[Math.floor((i + .5) * surface.length / n)]]);
-    const proches = new Set([choisie]);
-    g.lineWidth = 1.2;
-    for (const [i, j] of graphe.liens) {
-      const actif = i === choisie || j === choisie;
-      if (actif) proches.add(i).add(j);
-      g.strokeStyle = actif ? "#fff" : "rgba(255,255,255,.18)";
-      g.beginPath(); g.moveTo(places[i][0], places[i][1]); g.lineTo(places[j][0], places[j][1]); g.stroke();
+
+    const graphe = lire();
+    if (graphe !== vu) { vu = graphe; choisie = -1; choisir(-1); }
+    places = [];
+    if (graphe) {
+      const dossiers = [...new Set(graphe.notes.map(n => n[1].split("/")[0]))].filter(Boolean);
+      const rang = {};
+      places = graphe.notes.map(([, chemin], i) => {
+        const k = dossiers.indexOf(chemin.split("/")[0]), n = rang[k] = (rang[k] || 0) + 1;
+        if (k < 0) return orbite(angle + n * 2.4 + temps * .05, .36);   // notes at the vault root hug the hole
+        const base = k / dossiers.length * 6.283 - 1.2 + angle + temps * .02;
+        return orbite(base + (alea(i) - .5) * .8, .5 + alea(i + 50) * .38);
+      });
+      const proches = new Set([choisie]);
+      g.lineWidth = .8;
+      for (const [i, j] of graphe.liens) {
+        const actif = i === choisie || j === choisie;
+        if (actif) proches.add(i).add(j);
+        g.strokeStyle = actif ? "rgba(255,255,255,.9)" : "rgba(125,155,255,.16)";
+        g.beginPath(); g.moveTo(...places[i]); g.lineTo(...places[j]); g.stroke();
+      }
+      places.forEach(([x, y], i) => {
+        point(x, y, i === choisie ? 11 : 6, "rgba(125,155,255,.22)");
+        point(x, y, i === choisie ? 4 : 2.2, "#eef2ff");
+      });
+      g.textAlign = "center";
+      dossiers.forEach((nom, k) => {
+        const [x, y] = orbite(k / dossiers.length * 6.283 - 1.2 + angle + temps * .02, .96);
+        const px = Math.max(34, Math.min(w - 34, x));
+        g.font = "600 12px -apple-system, sans-serif"; g.fillStyle = "#fff"; g.fillText(nom, px, y);
+        g.font = "10px -apple-system, sans-serif"; g.fillStyle = "#8b93b5"; g.fillText(`${rang[k]} note${rang[k] > 1 ? "s" : ""}`, px, y + 13);
+      });
+      g.font = "11px -apple-system, sans-serif"; g.fillStyle = "#fff";
+      for (const i of proches) if (i >= 0 && places[i]) g.fillText(graphe.notes[i][0], places[i][0], places[i][1] - 10);
     }
-    g.font = "12px -apple-system, sans-serif"; g.textAlign = "center";
-    graphe.notes.forEach(([titre, dossier], i) => {
-      const [x, y, p] = places[i];
-      g.fillStyle = dossier ? TEINTES[dossiers.indexOf(dossier) % TEINTES.length] : "#fff";
-      g.beginPath(); g.arc(x, y, (i === choisie ? 7 : 3.5) + 1.5 * p, 0, 7); g.fill();
-      if (proches.has(i) || (titre === dossier && p > .45)) { g.fillStyle = "#fff"; g.fillText(titre, x, y - 10); }
-    });
+
+    // The hole itself, drawn last so it hides what passes behind
+    g.save();
+    g.translate(cx, cy); g.rotate(-.06);
+    const halo = g.createRadialGradient(0, 0, R, 0, 0, R * 3.4);
+    halo.addColorStop(0, "rgba(70,90,255,.45)"); halo.addColorStop(1, "rgba(25,25,112,0)");
+    g.fillStyle = halo; g.beginPath(); g.arc(0, 0, R * 3.4, 0, 7); g.fill();
+    const matiere = devant => {
+      for (const [a, r, e] of disque) {
+        const b = a + temps * 1.1 / r ** 1.5, s = Math.sin(b);
+        if ((s > 0) !== devant) continue;
+        point(Math.cos(b) * r * R, s * r * R * .17, .5 + e, `rgba(${200 - r * 30 | 0},${220 - r * 25 | 0},255,${Math.max(.15, 1 - r / 4.2)})`);
+      }
+    };
+    const bande = () => {
+      const l = g.createLinearGradient(-R * 3.8, 0, R * 3.8, 0);
+      l.addColorStop(0, "rgba(125,155,255,0)"); l.addColorStop(.3, "rgba(140,170,255,.7)"); l.addColorStop(.5, "#fff");
+      l.addColorStop(.7, "rgba(140,170,255,.7)"); l.addColorStop(1, "rgba(125,155,255,0)");
+      return l;
+    };
+    g.globalCompositeOperation = "lighter";
+    matiere(false);
+    g.globalCompositeOperation = "source-over";
+    point(0, 0, R, "#000");
+    g.globalCompositeOperation = "lighter";
+    g.shadowColor = "#7d9bff"; g.shadowBlur = 22;
+    g.strokeStyle = "#e3e9ff"; g.lineWidth = 2.5; g.beginPath(); g.arc(0, 0, R * 1.06, 0, 7); g.stroke();
+    g.strokeStyle = "rgba(140,170,255,.55)"; g.lineWidth = R * .2; g.beginPath(); g.arc(0, 0, R * 1.3, 3.35, 6.07); g.stroke();   // light bent over the top
+    g.fillStyle = bande(); g.beginPath(); g.ellipse(0, R * .12, R * 3.8, R * .11, 0, 0, 7); g.fill();
+    g.shadowBlur = 0;
+    matiere(true);
+    g.restore();
   }
+
   function toucher(x, y) {
-    if (!graphe) return;
     let mieux = -1, dist = 26;
     places.forEach(([px, py], i) => { const d = Math.hypot(px - x, py - y); if (d < dist) { dist = d; mieux = i; } });
     choisie = mieux;
-    $("note").hidden = mieux < 0;
-    if (mieux < 0) return;
-    const voisines = graphe.liens.filter(l => l.includes(mieux)).map(([i, j]) => graphe.notes[i === mieux ? j : i][0]);
-    $("note").textContent = graphe.notes[mieux][0] + (voisines.length ? " → " + voisines.join(", ") : "");
+    choisir(mieux);
   }
-  let depart = 0;
   function boucle(t) {
-    if (visible) { if (doigt === null && choisie < 0) angle += .004; dessiner(t); }
-    requestAnimationFrame(boucle);
+    if (visible) dessiner(choisie < 0 && doigt === null ? t : image);
+    if (choisie < 0 && doigt === null) image = t;
+    suite = requestAnimationFrame(boucle);
   }
+  let suite = 0;
   cv.addEventListener("pointerdown", e => { depart = doigt = e.clientX; cv.setPointerCapture(e.pointerId); });
-  cv.addEventListener("pointermove", e => { if (doigt !== null) { angle += (e.clientX - doigt) * .01; doigt = e.clientX; if (calme) dessiner(0); } });
+  cv.addEventListener("pointermove", e => { if (doigt !== null) { angle += (e.clientX - doigt) * .006; doigt = e.clientX; if (calme) dessiner(0); } });
   cv.addEventListener("pointerup", e => {
     if (Math.abs(e.clientX - depart) < 6) { toucher(e.offsetX, e.offsetY); if (calme) dessiner(0); }
     doigt = null;
   });
   cv.addEventListener("pointercancel", () => doigt = null);
-  if ("IntersectionObserver" in window) new IntersectionObserver(es => { visible = es[0].isIntersecting; if (calme) dessiner(0); }).observe(cv);
-  calme ? dessiner(0) : requestAnimationFrame(boucle);
+  const veille = "IntersectionObserver" in window ? new IntersectionObserver(es => { visible = es[0].isIntersecting; if (calme) dessiner(0); }) : null;
+  veille?.observe(cv);
+  calme ? dessiner(0) : suite = requestAnimationFrame(boucle);
+  return () => { cancelAnimationFrame(suite); veille?.disconnect(); };
 }
-cerveau($("cerveau"));
+trouNoir($("cerveau"), () => graphe, i => {
+  $("note").hidden = i < 0;
+  if (i < 0) return;
+  const voisines = graphe.liens.filter(l => l.includes(i)).map(([a, b]) => graphe.notes[a === i ? b : a][0]);
+  $("note").textContent = graphe.notes[i][0] + (voisines.length ? " → " + voisines.join(", ") : "");
+});
 charger();
 </script>
 </body>
