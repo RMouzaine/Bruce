@@ -13,7 +13,8 @@ from pathlib import Path
 
 def graphe(coffre):
     coffre = Path(coffre).expanduser()
-    fichiers = sorted((p for p in coffre.rglob("*.md") if not any(x.startswith(".") for x in p.relative_to(coffre).parts)),
+    fichiers = sorted((p for p in coffre.rglob("*.md") if not any(x.startswith(".") for x in p.relative_to(coffre).parts)
+                       and p.relative_to(coffre).parts[0] not in ("raw", "outputs")),   # captures and daily plans would flood the brain
                       key=lambda p: (p.parent.relative_to(coffre).as_posix(), p.stem))
     index = {p.stem.lower(): i for i, p in enumerate(fichiers)}
     liens = set()
