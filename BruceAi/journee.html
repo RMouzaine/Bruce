@@ -11,65 +11,63 @@
 <title>Bruce</title>
 <link href="https://fonts.googleapis.com/css2?family=Anton&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#000;--card:rgba(25,25,112,.28);--line:#252a66;--txt:#eef0f3;--mut:#8b93b5;--accent:#7d9bff;--red:#ff6b6b}
+:root{--bg:#000;--nuit:#0b0d33;--line:#262c6b;--txt:#e9ecf8;--mut:#8289ad;--accent:#8fa8ff;--red:#ff6b6b}
 *{box-sizing:border-box;margin:0;padding:0;scrollbar-width:none;-webkit-tap-highlight-color:transparent}
 ::-webkit-scrollbar{display:none}
-/* App shell: the page never scrolls, only the active screen does */
 html,body{height:100%;overflow:hidden;overscroll-behavior:none}
-body{height:100dvh;background:radial-gradient(120% 55% at 50% -8%,rgba(25,25,112,.75),transparent 65%) var(--bg);color:var(--txt);font:16px/1.45 -apple-system,BlinkMacSystemFont,sans-serif;display:flex;flex-direction:column;max-width:520px;margin:auto}
-header{display:flex;justify-content:space-between;align-items:center;padding:calc(12px + env(safe-area-inset-top)) 20px 8px}
-.marque{font:400 20px Anton,Impact,sans-serif;letter-spacing:.35em;color:var(--accent)}
+body{height:100dvh;background:var(--bg);color:var(--txt);font:16px/1.45 -apple-system,BlinkMacSystemFont,sans-serif;display:flex;flex-direction:column;max-width:520px;margin:auto}
+header{position:absolute;z-index:2;left:0;right:0;max-width:520px;margin:auto;display:flex;justify-content:space-between;align-items:center;padding:calc(14px + env(safe-area-inset-top)) 22px 14px;pointer-events:none;background:linear-gradient(rgba(0,0,0,.85),transparent)}
+.marque{font:400 17px Anton,Impact,sans-serif;letter-spacing:.55em}
 .mut{color:var(--mut);font-size:13px}
-main{flex:1;min-height:0}
-.ecran{height:100%;overflow-y:auto;padding:8px 18px 20px;animation:entre .35s both}
-@keyframes entre{from{opacity:0;transform:translateY(12px)}}
-h2{font:400 28px/1.1 Anton,Impact,sans-serif;text-transform:uppercase;margin:6px 0 14px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 16px;margin-bottom:10px}
-#accueil{display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px}
-#noyau{position:relative;flex:none;width:min(46vw,24vh,210px);aspect-ratio:1;border:0;background:none;cursor:pointer;margin-top:4px}
-#noyau i{position:absolute;inset:0;border-radius:50%;border:1px solid rgba(125,155,255,.35);border-top-color:var(--accent);animation:tourne 9s linear infinite}
-#noyau i:nth-child(2){inset:12%;border-style:dashed;animation-duration:14s;animation-direction:reverse}
-#noyau i:nth-child(3){inset:27%;border:0;background:radial-gradient(circle,#e3e9ff,var(--accent) 38%,rgba(125,155,255,.1) 70%,transparent);animation:souffle 3.6s ease-in-out infinite}
-#noyau.parle i:nth-child(3){animation:voix .42s ease-in-out infinite alternate}
-#noyau.parle i{border-top-color:#fff}
-@keyframes tourne{to{transform:rotate(360deg)}}
-@keyframes souffle{50%{transform:scale(1.12);opacity:.75}}
-@keyframes voix{from{transform:scale(.85)}to{transform:scale(1.35)}}
-#salut{font:400 30px/1.15 Anton,Impact,sans-serif;text-transform:uppercase}
-#reponse{min-height:3em;max-width:34ch;color:#c9ced6;white-space:pre-line}
-#prochain{width:100%;text-align:left;border-color:rgba(125,155,255,.55);margin:0}
+main{flex:1;min-height:0;overflow-y:auto;scroll-behavior:smooth}
+/* The night over the city: first screen is Bruce at your service */
+#accueil{min-height:100dvh;display:flex;flex-direction:column;align-items:center;text-align:center;position:relative;overflow:hidden;padding:calc(54px + env(safe-area-inset-top)) 22px calc(18px + env(safe-area-inset-bottom));background:radial-gradient(90% 45% at 50% 18%,#171a5c,transparent 70%),linear-gradient(#05061c,#000 80%)}
+#accueil>*{position:relative;z-index:1}
+#accueil::before{content:"";position:absolute;left:50%;top:24%;bottom:0;width:90%;transform:translateX(-50%);background:linear-gradient(rgba(190,205,255,.2),rgba(143,168,255,.02));clip-path:polygon(8% 0,92% 0,54% 100%,46% 100%);filter:blur(7px)}
+#noyau{flex:none;width:min(74vw,32vh,300px);border:0;background:none;cursor:pointer;margin-top:3vh;filter:drop-shadow(0 0 30px rgba(143,168,255,.55));animation:veille 4s ease-in-out infinite}
+#noyau svg{display:block;width:100%}
+#noyau.parle{animation:voix .42s ease-in-out infinite alternate}
+@keyframes veille{50%{filter:drop-shadow(0 0 52px rgba(143,168,255,.8))}}
+@keyframes voix{from{transform:scale(.96);filter:drop-shadow(0 0 20px #8fa8ff)}to{transform:scale(1.07);filter:drop-shadow(0 0 70px #dfe6ff)}}
+#salut{font:400 34px/1.1 Anton,Impact,sans-serif;text-transform:uppercase;letter-spacing:.04em;margin-top:3vh}
+#reponse{min-height:3em;max-width:32ch;color:#bfc5e0;white-space:pre-line;margin-top:6px}
+#bas{width:100%;margin-top:auto;display:flex;flex-direction:column;gap:10px}
+#ville{position:absolute!important;z-index:0!important;left:0;bottom:0;width:100%;height:34%;fill:#070820}
+.card{background:rgba(11,13,51,.55);border:1px solid var(--line);border-radius:4px;padding:13px 16px;margin-bottom:10px;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+#bas .card{margin:0;text-align:left}
+#prochain{border-left:3px solid var(--accent)}
 #prochain strong{display:block;font:400 21px/1.25 Anton,Impact,sans-serif}
-#alertes{width:100%;text-align:left;border-color:var(--red);color:var(--red);font-size:14px;margin:0}
-.ordres{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%;margin-top:auto}
+#alertes{border-color:var(--red);color:var(--red);font-size:14px}
+.ordres{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
 button{font:inherit;color:var(--txt);cursor:pointer}
-.ordres button,.action{min-height:52px;border:1px solid var(--line);border-radius:14px;background:var(--card);font-weight:600}
+.ordres button,.action{min-height:52px;border:1px solid var(--line);border-radius:4px;background:rgba(11,13,51,.8);font-size:11px;letter-spacing:.1em;text-transform:uppercase}
 button:active{transform:scale(.97)}
-.action{width:100%;margin-bottom:10px}
-.action.or{background:#191970;border-color:var(--accent);color:#fff}
+.action{width:100%;margin-bottom:10px;font-size:13px}
+.action.or{background:#191970;border-color:var(--accent)}
+.section{padding:26px 22px 8px}
+h2{font:400 15px Anton,Impact,sans-serif;text-transform:uppercase;letter-spacing:.4em;color:var(--accent);display:flex;align-items:center;gap:12px;margin-bottom:14px}
+h2::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--line),transparent)}
 .lien{display:block;width:100%;min-height:44px;border:0;background:none;color:var(--mut);font-size:13px}
 ol{list-style:none}
 summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:10px;align-items:center;min-height:32px}
 summary::-webkit-details-marker{display:none}
-summary time{color:var(--accent);font:400 20px Anton,Impact,sans-serif}
+summary time{color:var(--accent);font:400 19px Anton,Impact,sans-serif}
 details p{margin-top:8px;color:var(--mut);font-size:14px}
 li.passe{opacity:.4}
-.notes{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:18px}
-.notes span{border:1px solid var(--line);border-radius:99px;padding:5px 11px;font-size:12px;color:var(--mut)}
-#heures{display:flex;gap:8px;overflow-x:auto;margin:8px 0}
-#heures button{flex:0 0 56px;border:1px solid var(--line);border-radius:14px;background:var(--card);padding:8px 0;font-size:13px;color:var(--mut)}
+.notes{display:flex;flex-wrap:wrap;gap:6px}
+.notes span{border:1px solid var(--line);border-radius:3px;padding:5px 11px;font-size:12px;color:var(--mut)}
+#heures{display:flex;gap:7px;overflow-x:auto;margin:8px 0}
+#heures button{flex:0 0 56px;border:1px solid var(--line);border-radius:4px;background:var(--nuit);padding:8px 0;font-size:13px;color:var(--mut)}
 #heures button b{display:block;color:var(--txt);font-size:17px}
 #heures button[aria-pressed=true]{border-color:var(--accent)}
-#cerveau{display:block;width:100%;height:58vh;margin:auto;border-radius:18px;touch-action:pan-y;cursor:grab}
-blockquote{font:italic 17px/1.5 Georgia,serif;text-align:center;color:#aeb4bf;margin:20px 6px 8px}
-nav{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);background:rgba(5,5,24,.96);padding-bottom:env(safe-area-inset-bottom)}
-nav button{border:0;background:none;color:var(--mut);min-height:60px;font-size:11px;letter-spacing:.08em;text-transform:uppercase}
-nav button span{display:block;font-size:21px;letter-spacing:0;filter:grayscale(1);opacity:.6}
-nav button[aria-current=page]{color:var(--accent)}
-nav button[aria-current=page] span{filter:none;opacity:1}
-input{width:100%;min-height:48px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--txt);padding:0 12px;font-size:16px;margin:8px 0 12px}
-#login{margin:12vh 18px 0}
+#cerveau{display:block;width:100%;height:56vh;margin:8px auto;touch-action:pan-y;cursor:grab}
+blockquote{font:italic 17px/1.5 Georgia,serif;text-align:center;color:#a9afcc;margin:26px 22px 8px}
+footer{padding-bottom:calc(20px + env(safe-area-inset-bottom))}
+input{width:100%;min-height:48px;border-radius:4px;border:1px solid var(--line);background:var(--bg);color:var(--txt);padding:0 12px;font-size:16px;margin:8px 0 12px}
+#login{margin:16vh 18px 0}
+#etat{margin-top:calc(70px + env(safe-area-inset-top))}
 [hidden]{display:none!important}
-@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
@@ -87,54 +85,58 @@ input{width:100%;min-height:48px;border-radius:12px;border:1px solid var(--line)
     <button class="action or">Entrer</button>
   </form>
 
-  <div class="ecran" id="accueil" data-ecran hidden>
-    <button type="button" id="noyau" aria-label="Écouter le débriefing"><i></i><i></i><i></i></button>
+  <section id="accueil" data-ecran hidden>
+    <svg id="ville" viewBox="0 0 400 180" preserveAspectRatio="none" aria-hidden="true"><path d="M0 180v-70h34v70zM30 180v-118h26v118zM60 180v-92h40v92zM96 180v-150h22v150zM122 180v-60h44v60zM162 180v-104h30v104zM196 180v-44h52v44zM244 180v-96h28v96zM268 180v-134h40v134zM312 180v-82h24v82zM332 180v-160h34v160zM370 180v-76h30v76zM105 30h4v-22h2v22h4zM347 20h2V2h2v18z"/></svg>
+    <button type="button" id="noyau" aria-label="Écouter le débriefing">
+      <svg viewBox="0 0 200 124" aria-hidden="true"><ellipse cx="100" cy="62" rx="96" ry="58" fill="#dbe3ff"/><path fill="#05061c" d="M100 44L106 33L109 47C120 52 128 45 130 31C150 36 172 48 182 64C166 60 156 66 154 77C143 70 132 74 130 85C117 79 106 86 100 100C94 86 83 79 70 85C68 74 57 70 46 77C44 66 34 60 18 64C28 48 50 36 70 31C72 45 80 52 91 47L94 33Z"/></svg>
+    </button>
     <h1 id="salut"></h1>
     <p id="reponse" aria-live="polite"></p>
-    <div class="card" id="alertes" hidden></div>
-    <div class="card" id="prochain"><span class="mut" id="quand"></span><strong id="quoi"></strong></div>
-    <div class="ordres">
-      <button type="button" data-ordre="debrief">▶︎ Débriefing</button>
-      <button type="button" data-ordre="suite">⏱ La suite</button>
-      <button type="button" data-ordre="ciel">☁️ La météo</button>
-      <button type="button" data-ordre="mails">✉️ Mes mails</button>
+    <div id="bas">
+      <div class="card" id="alertes" hidden></div>
+      <div class="card" id="prochain"><span class="mut" id="quand"></span><strong id="quoi"></strong></div>
+      <div class="ordres">
+        <button type="button" data-ordre="debrief">Brief</button>
+        <button type="button" data-ordre="suite">La suite</button>
+        <button type="button" data-ordre="ciel">Météo</button>
+        <button type="button" data-ordre="mails">Mails</button>
+      </div>
     </div>
-  </div>
+  </section>
 
-  <div class="ecran" id="journee" data-ecran hidden>
+  <section class="section" id="journee" data-ecran hidden>
     <h2>La mission</h2>
     <ol id="agenda"></ol>
     <div class="notes" id="notes"></div>
+  </section>
+
+  <section class="section" id="meteo" data-ecran hidden>
     <h2>Le ciel</h2>
     <p class="mut" id="mesures"></p>
     <div id="heures"></div>
     <p class="card" id="detail" aria-live="polite"></p>
-    <blockquote id="citation"></blockquote>
-  </div>
+  </section>
 
-  <div class="ecran" id="memoire" data-ecran hidden>
-    <h2>Le trou noir</h2>
-    <p class="mut">Faites-le tourner. Touchez un point pour lire ses liens.</p>
+  <section class="section" id="memoire" data-ecran hidden>
+    <h2>La mémoire</h2>
+    <p class="mut">Faites tourner. Touchez une étoile pour lire ses liens.</p>
     <canvas id="cerveau" aria-hidden="true"></canvas>
     <p class="card" id="note" aria-live="polite" hidden></p>
-  </div>
+  </section>
 
-  <div class="ecran" id="messages" data-ecran hidden>
+  <section class="section" id="messages" data-ecran hidden>
     <h2>Les messages</h2>
     <p class="mut" style="margin-bottom:12px">Rien n'est lu tant que vous ne le demandez pas.</p>
-    <button type="button" class="action or" id="voirMails">✉️ Analyser mes e-mails</button>
+    <button type="button" class="action or" id="voirMails">Analyser mes e-mails</button>
     <div class="card" id="mails" hidden></div>
+  </section>
+
+  <footer class="section" data-ecran hidden>
+    <blockquote id="citation"></blockquote>
     <button type="button" class="action" id="actualiser">Actualiser Bruce</button>
     <button type="button" class="lien" id="oublier">Oublier la clé sur cet appareil</button>
-  </div>
+  </footer>
 </main>
-
-<nav hidden id="barre">
-  <button type="button" data-vers="accueil"><span>🦇</span>Bruce</button>
-  <button type="button" data-vers="journee"><span>🗓</span>Journée</button>
-  <button type="button" data-vers="memoire"><span>🕳️</span>Mémoire</button>
-  <button type="button" data-vers="messages"><span>✉️</span>Messages</button>
-</nav>
 
 <script>
 const $ = id => document.getElementById(id);
@@ -153,16 +155,13 @@ function ajouter(parent, balise, texte) {
   return el;
 }
 const nb = x => x.toLocaleString("fr-FR", {maximumFractionDigits: 1});
-const ECRANS = [...document.querySelectorAll("[data-ecran]")], ONGLETS = [...document.querySelectorAll("[data-vers]")];
+const ECRANS = [...document.querySelectorAll("[data-ecran]")];
 let donnees = null;
 
-function aller(nom) {
-  ECRANS.forEach(e => e.hidden = e.id !== nom);
-  ONGLETS.forEach(b => b.setAttribute("aria-current", b.dataset.vers === nom ? "page" : "false"));
-}
+const aller = nom => $(nom).scrollIntoView?.();
 function montrer(oui) {
-  $("barre").hidden = !oui;
-  if (oui) aller("accueil"); else ECRANS.forEach(e => e.hidden = true);
+  ECRANS.forEach(e => e.hidden = !oui);
+  if (oui) aller("accueil");
 }
 const hm = m => `${Math.floor(m / 60)}h${String(m % 60).padStart(2, "0")}`;
 
@@ -257,7 +256,6 @@ function ordonner(nom) {
 }
 document.querySelectorAll("[data-ordre]").forEach(b => b.onclick = () => ordonner(b.dataset.ordre));
 $("noyau").onclick = () => ordonner("debrief");
-ONGLETS.forEach(b => b.onclick = () => aller(b.dataset.vers));
 
 async function charger() {
   if (!localStorage.getItem("bruce_cle")) return demanderCle("Entrez votre clé pour continuer.");
