@@ -59,6 +59,9 @@ details p{margin-top:8px;color:var(--mut);font-size:14px}
 blockquote{font:italic 20px/1.5 Georgia,serif;text-align:center;padding:56px 8px 36px;color:#c9ced6}
 button{font:inherit;font-weight:600;font-size:16px;min-height:50px;width:100%;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--txt);cursor:pointer;margin-bottom:10px}
 button.or{background:var(--gold);border-color:var(--gold);color:#111}
+#cerveau{display:block;width:100%;aspect-ratio:1;touch-action:pan-y;cursor:grab}
+.zones{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.zones button{margin:0;font-size:14px}
 .lien{border:0;background:none;color:var(--mut);font-weight:400;font-size:13px}
 input{width:100%;min-height:48px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--txt);padding:0 12px;font-size:16px;margin:8px 0 12px}
 footer{padding-bottom:calc(32px + env(safe-area-inset-bottom))}
@@ -91,6 +94,17 @@ footer{padding-bottom:calc(32px + env(safe-area-inset-bottom))}
 </header>
 
 <main class="w vue" hidden>
+  <section>
+    <h2>Le cerveau</h2>
+    <p class="mut">Faites-le tourner du doigt. Touchez une zone pour y aller.</p>
+    <canvas id="cerveau" aria-hidden="true"></canvas>
+    <div class="zones">
+      <button type="button" data-vers="agenda">🗓 Mission</button>
+      <button type="button" data-vers="heures">☁️ Ciel</button>
+      <button type="button" data-vers="voirMails">✉️ Messages</button>
+      <button type="button" data-vers="citation">💬 Citation</button>
+    </div>
+  </section>
   <section>
     <h2>La mission</h2>
     <p class="mut">Votre programme, heure par heure. Touchez un bloc pour le détail.</p>
@@ -253,6 +267,63 @@ $("voirMails").onclick = async () => {
     dire("Je n'ai pas pu analyser votre messagerie, Sir.");
   }
 };
+// Brain: points on two folded hemispheres plus cerebellum, linked to their neighbours, rotated in 3D
+function cerveau(cv) {
+  const g = cv.getContext && cv.getContext("2d");
+  if (!g) return;
+  const pts = [];
+  const nuage = (n, cx, cy, cz, rx, ry, rz) => {
+    for (let i = 0; i < n; i++) {
+      const y = 1 - 2 * (i + .5) / n, r = Math.sqrt(1 - y * y), a = i * 2.39996;   // even spread on a sphere
+      const x = Math.cos(a) * r, z = Math.sin(a) * r, pli = 1 + .09 * Math.sin(9 * x + 4 * y) * Math.sin(8 * z + 5 * y);
+      pts.push([cx + x * rx * pli, cy + y * ry * pli * (y > 0 ? .75 : 1), cz + z * rz * pli]);   // y > 0 is the flatter underside
+    }
+  };
+  nuage(190, -.37, -.08, 0, .38, .62, .95);
+  nuage(190, .37, -.08, 0, .38, .62, .95);
+  nuage(60, 0, .45, -.58, .46, .24, .32);
+  for (let i = 0; i < 12; i++) pts.push([0, .45 + i * .045, -.2 - i * .012]);   // brain stem
+  const liens = [];
+  pts.forEach((a, i) => pts.map((b, j) => [Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]), j])
+    .sort((u, v) => u[0] - v[0]).slice(1, 4).forEach(([, j]) => liens.push([i, j])));
+
+  let angle = 1.2, doigt = null, visible = true;
+  const calme = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+  function dessiner(t) {
+    const w = cv.clientWidth, d = window.devicePixelRatio || 1;
+    if (!w) return;
+    if (cv.width !== Math.round(w * d)) cv.width = cv.height = Math.round(w * d);
+    g.setTransform(d, 0, 0, d, 0, 0); g.clearRect(0, 0, w, w);
+    const c = Math.cos(angle), s = Math.sin(angle);
+    const vus = pts.map(([x, y, z]) => {
+      const px = x * c + z * s, pz = z * c - x * s, k = 3.2 / (3.2 - pz);
+      return [w / 2 + px * k * w * .39, w * .47 + y * k * w * .39, (pz + 1) / 2];
+    });
+    g.lineWidth = .7;
+    for (const [i, j] of liens) {
+      g.strokeStyle = `rgba(242,193,78,${.05 + .3 * vus[i][2]})`;
+      g.beginPath(); g.moveTo(vus[i][0], vus[i][1]); g.lineTo(vus[j][0], vus[j][1]); g.stroke();
+    }
+    vus.forEach(([x, y, p], i) => {
+      const eclat = Math.max(0, Math.sin(t / 600 + i * 1.7)) ** 24;   // random-looking synapse flashes
+      g.fillStyle = eclat > .3 ? "#fff" : `rgba(242,193,78,${.25 + .7 * p})`;
+      g.beginPath(); g.arc(x, y, Math.max(.6, 1 + p + 2.4 * eclat), 0, 7); g.fill();
+    });
+  }
+  function boucle(t) {
+    if (visible) { if (doigt === null) angle += .004; dessiner(t); }
+    requestAnimationFrame(boucle);
+  }
+  cv.addEventListener("pointerdown", e => { doigt = e.clientX; cv.setPointerCapture(e.pointerId); });
+  cv.addEventListener("pointermove", e => { if (doigt !== null) { angle += (e.clientX - doigt) * .01; doigt = e.clientX; if (calme) dessiner(0); } });
+  cv.addEventListener("pointerup", () => doigt = null);
+  cv.addEventListener("pointercancel", () => doigt = null);
+  if ("IntersectionObserver" in window) new IntersectionObserver(es => { visible = es[0].isIntersecting; if (calme) dessiner(0); }).observe(cv);
+  calme ? dessiner(0) : requestAnimationFrame(boucle);
+}
+cerveau($("cerveau"));
+document.querySelectorAll("[data-vers]").forEach(b => b.onclick = () => $(b.dataset.vers).scrollIntoView({block: "center"}));
+
 charger();
 </script>
 </body>
