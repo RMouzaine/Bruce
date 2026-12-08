@@ -14,6 +14,9 @@
 :root{--bg:#050608;--card:rgba(18,20,26,.82);--line:#242832;--txt:#eef0f3;--mut:#858d9a;--gold:#f2c14e;--red:#ff6b6b}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
+/* app feel: no scrollbars, scrolling still works */
+*{scrollbar-width:none}
+::-webkit-scrollbar{display:none}
 body{background:var(--bg);color:var(--txt);font:16px/1.5 -apple-system,BlinkMacSystemFont,sans-serif;overflow-x:clip}
 /* Searchlight and drifting fog, behind everything */
 body::before,body::after{content:"";position:fixed;pointer-events:none;z-index:-1;border-radius:50%}
