@@ -8,6 +8,7 @@ and secure SQLite database audit logging.
 import os
 import sys
 import csv
+import json
 import re
 import random
 import socket
@@ -580,6 +581,20 @@ def contact_form():
 # ------------------------------------------------------------------------------
 # Protected Core Routes (Requiring Authentication & Rate Limiting)
 # ------------------------------------------------------------------------------
+def lire_cerveau():
+    """
+    Obsidian graph (titles and links only) from BRUCE_GRAPH, built by exporter_cerveau.py.
+    None when unset or malformed.
+    """
+    try:
+        g = json.loads(os.environ.get("BRUCE_GRAPH", ""))
+        notes = [[str(t)[:60], str(d)[:40]] for t, d in g["notes"][:300]]
+        liens = [[i, j] for i, j in g["liens"] if all(type(x) is int and 0 <= x < len(notes) for x in (i, j))]
+        return {"notes": notes, "liens": liens}
+    except (ValueError, KeyError, TypeError):
+        return None
+
+
 def construire_matin(mesure=None) -> dict:
     """
     Builds today's briefing, shared by the notification route and the day view.
@@ -720,7 +735,7 @@ def route_journee():
     """
     mesure = meteo_telephone(request.headers)
     return jsonify({**construire_matin(mesure), "meteo": meteo_detaillee(),
-                    "telephone": mesure[0] if mesure else None})
+                    "telephone": mesure[0] if mesure else None, "cerveau": lire_cerveau()})
 
 
 @app.route('/journee', methods=['GET'])

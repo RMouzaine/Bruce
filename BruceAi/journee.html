@@ -98,6 +98,7 @@ footer{padding-bottom:calc(32px + env(safe-area-inset-bottom))}
     <h2>Le cerveau</h2>
     <p class="mut">Faites-le tourner du doigt. Touchez une zone pour y aller.</p>
     <canvas id="cerveau" aria-hidden="true"></canvas>
+    <p class="card" id="note" aria-live="polite" hidden></p>
     <div class="zones">
       <button type="button" data-vers="agenda">🗓 Mission</button>
       <button type="button" data-vers="heures">☁️ Ciel</button>
@@ -138,6 +139,8 @@ if (frag.get("k")) localStorage.setItem("bruce_cle", frag.get("k").trim());
 const meteoTel = {"X-Temp": encodeURIComponent(frag.get("t") || ""), "X-Ciel": encodeURIComponent(frag.get("c") || "")};
 history.replaceState(null, "", location.pathname);
 let phrase = "";
+let graphe = null, choisie = -1;
+const TEINTES = ["#4ea8f2", "#f2c14e", "#5ad17a", "#f26d6d", "#b48cf2", "#4ee0d0"];
 
 $("date").textContent = new Date().toLocaleDateString("fr-FR", {weekday:"long", day:"numeric", month:"long"});
 
@@ -229,6 +232,7 @@ async function charger() {
     if (!j) return;
     phrase = j.phrase_vocale;
     afficherAgenda(j.agenda);
+    graphe = j.cerveau || null; choisie = -1; $("note").hidden = true;
     afficherMeteo(j.meteo, j.telephone);
     $("alertes").hidden = !j.alertes.length;
     $("alertes").textContent = "";
@@ -309,14 +313,52 @@ function cerveau(cv) {
       g.fillStyle = eclat > .3 ? "#fff" : `rgba(242,193,78,${.25 + .7 * p})`;
       g.beginPath(); g.arc(x, y, Math.max(.6, 1 + p + 2.4 * eclat), 0, 7); g.fill();
     });
+    dessinerNotes(vus, w);
   }
+  // Your notes sit on the brain surface; a folder keeps neighbouring spots so branches form patches
+  const surface = pts.slice(0, 380).map((p, i) => i).sort((a, b) => pts[a][2] - pts[b][2]);
+  let places = [];
+  function dessinerNotes(vus, w) {
+    if (!graphe) return;
+    const n = graphe.notes.length, dossiers = [...new Set(graphe.notes.map(x => x[1]).filter(Boolean))];
+    places = graphe.notes.map((x, i) => vus[surface[Math.floor((i + .5) * surface.length / n)]]);
+    const proches = new Set([choisie]);
+    g.lineWidth = 1.2;
+    for (const [i, j] of graphe.liens) {
+      const actif = i === choisie || j === choisie;
+      if (actif) proches.add(i).add(j);
+      g.strokeStyle = actif ? "#fff" : "rgba(255,255,255,.18)";
+      g.beginPath(); g.moveTo(places[i][0], places[i][1]); g.lineTo(places[j][0], places[j][1]); g.stroke();
+    }
+    g.font = "12px -apple-system, sans-serif"; g.textAlign = "center";
+    graphe.notes.forEach(([titre, dossier], i) => {
+      const [x, y, p] = places[i];
+      g.fillStyle = dossier ? TEINTES[dossiers.indexOf(dossier) % TEINTES.length] : "#fff";
+      g.beginPath(); g.arc(x, y, (i === choisie ? 7 : 3.5) + 1.5 * p, 0, 7); g.fill();
+      if (proches.has(i) || (titre === dossier && p > .45)) { g.fillStyle = "#fff"; g.fillText(titre, x, y - 10); }
+    });
+  }
+  function toucher(x, y) {
+    if (!graphe) return;
+    let mieux = -1, dist = 26;
+    places.forEach(([px, py], i) => { const d = Math.hypot(px - x, py - y); if (d < dist) { dist = d; mieux = i; } });
+    choisie = mieux;
+    $("note").hidden = mieux < 0;
+    if (mieux < 0) return;
+    const voisines = graphe.liens.filter(l => l.includes(mieux)).map(([i, j]) => graphe.notes[i === mieux ? j : i][0]);
+    $("note").textContent = graphe.notes[mieux][0] + (voisines.length ? " → " + voisines.join(", ") : "");
+  }
+  let depart = 0;
   function boucle(t) {
-    if (visible) { if (doigt === null) angle += .004; dessiner(t); }
+    if (visible) { if (doigt === null && choisie < 0) angle += .004; dessiner(t); }
     requestAnimationFrame(boucle);
   }
-  cv.addEventListener("pointerdown", e => { doigt = e.clientX; cv.setPointerCapture(e.pointerId); });
+  cv.addEventListener("pointerdown", e => { depart = doigt = e.clientX; cv.setPointerCapture(e.pointerId); });
   cv.addEventListener("pointermove", e => { if (doigt !== null) { angle += (e.clientX - doigt) * .01; doigt = e.clientX; if (calme) dessiner(0); } });
-  cv.addEventListener("pointerup", () => doigt = null);
+  cv.addEventListener("pointerup", e => {
+    if (Math.abs(e.clientX - depart) < 6) { toucher(e.offsetX, e.offsetY); if (calme) dessiner(0); }
+    doigt = null;
+  });
   cv.addEventListener("pointercancel", () => doigt = null);
   if ("IntersectionObserver" in window) new IntersectionObserver(es => { visible = es[0].isIntersecting; if (calme) dessiner(0); }).observe(cv);
   calme ? dessiner(0) : requestAnimationFrame(boucle);
