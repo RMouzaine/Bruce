@@ -16,10 +16,10 @@
 ::-webkit-scrollbar{display:none}
 html,body{height:100%;overflow:hidden;overscroll-behavior:none}
 body{height:100dvh;background:var(--bg);color:var(--txt);font:16px/1.45 -apple-system,BlinkMacSystemFont,sans-serif;display:flex;flex-direction:column;max-width:520px;margin:auto}
-header{position:absolute;z-index:2;left:0;right:0;max-width:520px;margin:auto;display:flex;justify-content:space-between;align-items:center;padding:calc(14px + env(safe-area-inset-top)) 22px 14px;pointer-events:none;background:linear-gradient(rgba(0,0,0,.85),transparent)}
+header{position:absolute;z-index:2;left:0;right:0;max-width:520px;margin:auto;display:flex;justify-content:space-between;align-items:center;padding:calc(14px + env(safe-area-inset-top)) 22px 14px;pointer-events:none}
 .marque{font:400 17px Anton,Impact,sans-serif;letter-spacing:.55em}
 .mut{color:var(--mut);font-size:13px}
-main{flex:1;min-height:0;overflow-y:auto;scroll-behavior:smooth}
+main{position:relative;flex:1;min-height:0;overflow-y:auto;scroll-behavior:smooth}
 /* The night over the city: first screen is Bruce at your service */
 #accueil{min-height:100dvh;display:flex;flex-direction:column;align-items:center;text-align:center;position:relative;overflow:hidden;padding:calc(54px + env(safe-area-inset-top)) 22px calc(18px + env(safe-area-inset-bottom));background:radial-gradient(90% 45% at 50% 18%,#171a5c,transparent 70%),linear-gradient(#05061c,#000 80%)}
 #accueil>*{position:relative;z-index:1}
@@ -71,13 +71,12 @@ input{width:100%;min-height:48px;border-radius:4px;border:1px solid var(--line);
 </style>
 </head>
 <body>
+<main>
 <header>
   <div class="marque">BRUCE</div>
   <div class="mut" id="meteoCourte"></div>
   <div hidden><span id="temp"></span><span id="ciel"></span></div>
 </header>
-
-<main>
   <p id="etat" class="mut" role="status" style="text-align:center;padding:8px 18px">Connexion…</p>
   <form id="login" class="card" hidden>
     <label for="cle">Clé d'accès</label>
