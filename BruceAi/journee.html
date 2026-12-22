@@ -6,74 +6,89 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Bruce">
-<meta name="theme-color" content="#000000">
+<meta name="theme-color" content="#465a8f">
 <meta name="robots" content="noindex">
 <title>Bruce</title>
-<link href="https://fonts.googleapis.com/css2?family=Anton&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#000;--nuit:#0b0d33;--line:#262c6b;--txt:#e9ecf8;--mut:#8289ad;--accent:#8fa8ff;--red:#ff6b6b}
+/* Deep Blue: the anodised aluminium of the iPhone 17 Pro. The first screen is the back of the phone. */
+@property --a{syntax:"<angle>";inherits:true;initial-value:0deg}
+:root{--nuit:#07090f;--alu:#2b3a61;--alu-haut:#465a8f;--alu-bas:#151e38;--arete:#8098cf;--line:rgba(163,176,214,.18);--txt:#eef1fa;--mut:#a3adc9;--glace:#d5def7;--red:#ff8d80}
 *{box-sizing:border-box;margin:0;padding:0;scrollbar-width:none;-webkit-tap-highlight-color:transparent}
 ::-webkit-scrollbar{display:none}
 html,body{height:100%;overflow:hidden;overscroll-behavior:none}
-body{height:100dvh;background:var(--bg);color:var(--txt);font:16px/1.45 -apple-system,BlinkMacSystemFont,sans-serif;display:flex;flex-direction:column;max-width:520px;margin:auto}
-header{position:absolute;z-index:2;left:0;right:0;max-width:520px;margin:auto;display:flex;justify-content:space-between;align-items:center;padding:calc(14px + env(safe-area-inset-top)) 22px 14px;pointer-events:none}
-.marque{font:400 17px Anton,Impact,sans-serif;letter-spacing:.55em}
-.mut{color:var(--mut);font-size:13px}
+body{height:100dvh;background:var(--nuit);color:var(--txt);font:16px/1.45 -apple-system,BlinkMacSystemFont,sans-serif;display:flex;flex-direction:column;max-width:520px;margin:auto}
 main{position:relative;flex:1;min-height:0;overflow-y:auto;scroll-behavior:smooth}
-/* The night over the city: first screen is Bruce at your service */
-#accueil{min-height:100dvh;display:flex;flex-direction:column;align-items:center;text-align:center;position:relative;overflow:hidden;padding:calc(54px + env(safe-area-inset-top)) 22px calc(18px + env(safe-area-inset-bottom));background:radial-gradient(90% 45% at 50% 18%,#171a5c,transparent 70%),linear-gradient(#05061c,#000 80%)}
-#accueil>*{position:relative;z-index:1}
-#accueil::before{content:"";position:absolute;left:50%;top:24%;bottom:0;width:90%;transform:translateX(-50%);background:linear-gradient(rgba(190,205,255,.2),rgba(143,168,255,.02));clip-path:polygon(8% 0,92% 0,54% 100%,46% 100%);filter:blur(7px)}
-#noyau{flex:none;width:min(74vw,32vh,300px);border:0;background:none;cursor:pointer;margin-top:3vh;filter:drop-shadow(0 0 30px rgba(143,168,255,.55));animation:veille 4s ease-in-out infinite}
-#noyau svg{display:block;width:100%}
-#noyau.parle{animation:voix .42s ease-in-out infinite alternate}
-@keyframes veille{50%{filter:drop-shadow(0 0 52px rgba(143,168,255,.8))}}
-@keyframes voix{from{transform:scale(.96);filter:drop-shadow(0 0 20px #8fa8ff)}to{transform:scale(1.07);filter:drop-shadow(0 0 70px #dfe6ff)}}
-#salut{font:400 34px/1.1 Anton,Impact,sans-serif;text-transform:uppercase;letter-spacing:.04em;margin-top:3vh}
-#reponse{min-height:3em;max-width:32ch;color:#bfc5e0;white-space:pre-line;margin-top:6px}
-#bas{width:100%;margin-top:auto;display:flex;flex-direction:column;gap:10px}
-#ville{position:absolute!important;z-index:0!important;left:0;bottom:0;width:100%;height:34%;fill:#070820}
-.card{background:rgba(11,13,51,.55);border:1px solid var(--line);border-radius:4px;padding:13px 16px;margin-bottom:10px;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
-#bas .card{margin:0;text-align:left}
-#prochain{border-left:3px solid var(--accent)}
-#prochain strong{display:block;font:400 21px/1.25 Anton,Impact,sans-serif}
-#alertes{border-color:var(--red);color:var(--red);font-size:14px}
-.ordres{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
+header{position:absolute;z-index:2;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:calc(12px + env(safe-area-inset-top)) 28px 0;pointer-events:none}
+.marque{font-size:17px;font-weight:650}
+.mut{color:var(--mut);font-size:14px}
+#accueil{min-height:100dvh;display:flex;flex-direction:column;padding-bottom:calc(18px + env(safe-area-inset-bottom));background:linear-gradient(168deg,#22305a,#111830 62%,var(--nuit))}
+#plateau{padding:calc(48px + env(safe-area-inset-top)) 0 22px;border-radius:0 0 58px 58px;background:linear-gradient(160deg,var(--alu-haut),var(--alu) 42%,var(--alu-bas));box-shadow:inset 0 -1px 0 var(--arete),inset 0 -10px 18px -10px rgba(190,203,240,.28),0 22px 40px -12px rgba(0,0,0,.75)}
+/* One angle drives the hand and the light on the metal */
+#cadran{--a:0deg;position:relative;width:min(86vw,43dvh,400px);aspect-ratio:1;margin:auto;border-radius:50%;container-type:inline-size;touch-action:none;cursor:grab;transition:--a 1.1s cubic-bezier(.2,.8,.2,1);background:conic-gradient(from var(--a),#f1f5ff,#7089c4 9%,#22305a 24%,#4d639b 38%,#131b33 52%,#5b72ad 68%,#22305a 80%,#86a0dc 93%,#f1f5ff);box-shadow:0 14px 30px rgba(0,0,0,.6),0 0 0 1px rgba(0,0,0,.5)}
+#cadran.tourne{transition:none;cursor:grabbing}
+#cadran::before{content:"";position:absolute;inset:3.2%;border-radius:50%;background:radial-gradient(60% 42% at 34% 20%,rgba(128,150,220,.36),transparent 70%),radial-gradient(50% 34% at 68% 86%,rgba(84,104,170,.3),transparent 70%),#05070c;box-shadow:inset 0 0 0 1px #000,inset 0 6px 22px #000}
+#cadran svg{position:absolute;inset:0;width:100%;height:100%;fill:none}
+#cadran text{fill:var(--mut);font-size:14px;font-weight:600;text-anchor:middle;dominant-baseline:central}
+#arcs circle{stroke:#7f9be8;stroke-width:20}
+#arcs .passe{stroke:#33426e}
+#arcs .actif{stroke:#fff}
+#aiguille{transform-origin:200px 200px;transform:rotate(var(--a))}
+#lecture{position:absolute;inset:25%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;pointer-events:none}
+#quand,#quoi{font-size:max(13px,4cqw);line-height:1.25;color:var(--mut)}
+#quoi{color:var(--txt);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+#compte{font-size:15cqw;line-height:1.12;font-weight:600;letter-spacing:-.04em;font-variant-numeric:tabular-nums;white-space:nowrap}
+#noyau{position:absolute;inset:23%;border:0;border-radius:50%;background:none}
+#noyau.parle{animation:voix .9s ease-out infinite}
+@keyframes voix{from{box-shadow:0 0 0 0 rgba(213,222,247,.75),inset 0 0 30px rgba(150,170,230,.5)}to{box-shadow:0 0 0 34px rgba(213,222,247,0),inset 0 0 60px rgba(150,170,230,.1)}}
+#dialogue{padding:22px 24px 16px}
+#salut{font-size:32px;line-height:1.15;font-weight:700;letter-spacing:-.025em}
+#reponse{min-height:2.9em;max-width:36ch;color:#c3cbe2;white-space:pre-line;margin-top:6px}
+#bas{margin-top:auto;padding:0 16px;display:flex;flex-direction:column;gap:12px}
+.card{background:rgba(70,90,143,.24);border-radius:22px;padding:15px 18px;margin-bottom:10px}
+#bas .card{margin:0}
+#alertes{color:var(--red);background:rgba(255,120,105,.12);font-size:15px}
 button{font:inherit;color:var(--txt);cursor:pointer}
-.ordres button,.action{min-height:52px;border:1px solid var(--line);border-radius:4px;background:rgba(11,13,51,.8);font-size:11px;letter-spacing:.1em;text-transform:uppercase}
-button:active{transform:scale(.97)}
-.action{width:100%;margin-bottom:10px;font-size:13px}
-.action.or{background:#191970;border-color:var(--accent)}
-.section{padding:26px 22px 8px}
-h2{font:400 15px Anton,Impact,sans-serif;text-transform:uppercase;letter-spacing:.4em;color:var(--accent);display:flex;align-items:center;gap:12px;margin-bottom:14px}
-h2::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--line),transparent)}
-.lien{display:block;width:100%;min-height:44px;border:0;background:none;color:var(--mut);font-size:13px}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--glace);outline-offset:3px}
+.ordres{display:grid;grid-template-columns:repeat(4,1fr);border-radius:30px;padding:4px;background:linear-gradient(#41548a,#1f2b4d);box-shadow:inset 0 1px 0 rgba(200,212,245,.4),0 10px 24px rgba(0,0,0,.45)}
+.ordres button{min-height:52px;border:0;border-radius:26px;background:none;font-size:15px;font-weight:600}
+.ordres button:active{background:rgba(0,0,0,.35)}
+.action{width:100%;min-height:54px;margin-bottom:10px;border:0;border-radius:27px;background:var(--alu);font-weight:600}
+.action.plein{background:linear-gradient(#e6ecfb,#aeb9d8);color:#141826}
+.action:active{transform:scale(.98)}
+.section{padding:44px 24px 8px}
+h2{font-size:28px;line-height:1.2;font-weight:700;letter-spacing:-.02em;margin-bottom:12px}
+.lien{display:block;width:100%;min-height:44px;border:0;background:none;color:var(--mut);font-size:14px}
 ol{list-style:none}
-summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:10px;align-items:center;min-height:32px}
+#agenda li{border-bottom:1px solid var(--line)}
+#agenda li:last-child{border:0}
+summary{list-style:none;cursor:pointer;display:flex;gap:16px;align-items:baseline;padding:15px 0}
 summary::-webkit-details-marker{display:none}
-summary time{color:var(--accent);font:400 19px Anton,Impact,sans-serif}
-details p{margin-top:8px;color:var(--mut);font-size:14px}
-li.passe{opacity:.4}
-.notes{display:flex;flex-wrap:wrap;gap:6px}
-.notes span{border:1px solid var(--line);border-radius:3px;padding:5px 11px;font-size:12px;color:var(--mut)}
-#heures{display:flex;gap:7px;overflow-x:auto;margin:8px 0}
-#heures button{flex:0 0 56px;border:1px solid var(--line);border-radius:4px;background:var(--nuit);padding:8px 0;font-size:13px;color:var(--mut)}
-#heures button b{display:block;color:var(--txt);font-size:17px}
-#heures button[aria-pressed=true]{border-color:var(--accent)}
-#cerveau{display:block;width:100%;height:56vh;margin:8px auto;touch-action:pan-y;cursor:grab}
-blockquote{font:italic 17px/1.5 Georgia,serif;text-align:center;color:#a9afcc;margin:26px 22px 8px}
-footer{padding-bottom:calc(20px + env(safe-area-inset-bottom))}
-input{width:100%;min-height:48px;border-radius:4px;border:1px solid var(--line);background:var(--bg);color:var(--txt);padding:0 12px;font-size:16px;margin:8px 0 12px}
-#login{margin:16vh 18px 0}
+summary time{flex:0 0 70px;font-size:24px;font-weight:600;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+details p{margin:-6px 0 15px;color:var(--mut);font-size:15px}
+li.passe summary{color:var(--mut)}
+.notes{margin-top:10px;color:var(--mut);font-size:15px}
+.notes span{display:block}
+#heures{display:flex;align-items:flex-end;gap:6px;overflow-x:auto;margin:18px -24px 14px;padding:0 24px}
+#heures button{flex:0 0 48px;border:0;background:none;font-size:13px;color:var(--mut)}
+#heures b{display:block;color:var(--txt);font-size:16px;font-weight:600}
+#heures i{display:block;border-radius:14px;margin:5px 0;background:linear-gradient(var(--alu-haut),var(--alu-bas))}
+#heures .pluie i{background:linear-gradient(#7f9be8,#2c3f7d)}
+#heures button[aria-pressed=true] i{background:linear-gradient(#f1f5ff,#8f9cc2)}
+#heures button[aria-pressed=true]{color:var(--txt)}
+#cerveau{display:block;width:100%;height:56vh;margin:14px 0;border-radius:36px;touch-action:pan-y;cursor:grab}
+blockquote{font-size:20px;line-height:1.4;font-weight:500;color:#c3cbe2;margin-bottom:28px}
+footer{padding-bottom:calc(20px + env(safe-area-inset-bottom))!important}
+input{width:100%;min-height:50px;border-radius:16px;border:1px solid var(--arete);background:var(--nuit);color:var(--txt);padding:0 14px;font-size:16px;margin:8px 0 12px}
+#login{margin:12vh 18px 0;padding:22px;border-radius:30px;background:linear-gradient(160deg,var(--alu-haut),var(--alu-bas))}
 #etat{margin-top:calc(70px + env(safe-area-inset-top))}
 [hidden]{display:none!important}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}#noyau.parle{box-shadow:0 0 0 4px var(--glace)}}
 </style>
 </head>
 <body>
 <main>
 <header>
-  <div class="marque">BRUCE</div>
+  <div class="marque">Bruce</div>
   <div class="mut" id="meteoCourte"></div>
   <div hidden><span id="temp"></span><span id="ciel"></span></div>
 </header>
@@ -81,19 +96,33 @@ input{width:100%;min-height:48px;border-radius:4px;border:1px solid var(--line);
   <form id="login" class="card" hidden>
     <label for="cle">Clé d'accès</label>
     <input id="cle" type="password" autocomplete="current-password" required>
-    <button class="action or">Entrer</button>
+    <button class="action plein">Entrer</button>
   </form>
 
   <section id="accueil" data-ecran hidden>
-    <svg id="ville" viewBox="0 0 400 180" preserveAspectRatio="none" aria-hidden="true"><path d="M0 180v-70h34v70zM30 180v-118h26v118zM60 180v-92h40v92zM96 180v-150h22v150zM122 180v-60h44v60zM162 180v-104h30v104zM196 180v-44h52v44zM244 180v-96h28v96zM268 180v-134h40v134zM312 180v-82h24v82zM332 180v-160h34v160zM370 180v-76h30v76zM105 30h4v-22h2v22h4zM347 20h2V2h2v18z"/></svg>
-    <button type="button" id="noyau" aria-label="Écouter le débriefing">
-      <svg viewBox="0 0 200 124" aria-hidden="true"><ellipse cx="100" cy="62" rx="96" ry="58" fill="#dbe3ff"/><path fill="#05061c" d="M100 44L106 33L109 47C120 52 128 45 130 31C150 36 172 48 182 64C166 60 156 66 154 77C143 70 132 74 130 85C117 79 106 86 100 100C94 86 83 79 70 85C68 74 57 70 46 77C44 66 34 60 18 64C28 48 50 36 70 31C72 45 80 52 91 47L94 33Z"/></svg>
-    </button>
-    <h1 id="salut"></h1>
-    <p id="reponse" aria-live="polite"></p>
+    <div id="plateau">
+      <div id="cadran">
+        <!-- 24 h dial, noon on top. pathLength makes one unit equal one minute. -->
+        <svg viewBox="0 0 400 400" aria-hidden="true">
+          <g transform="rotate(90 200 200)">
+            <circle cx="200" cy="200" r="176" pathLength="1440" stroke="#5d6888" stroke-width="7" stroke-dasharray="1.6 13.4" stroke-dashoffset=".8"/>
+            <circle cx="200" cy="200" r="173" pathLength="1440" stroke="#d5def7" stroke-width="13" stroke-dasharray="2.4 57.6" stroke-dashoffset="1.2"/>
+            <circle cx="200" cy="200" r="150" stroke="#141927" stroke-width="20"/>
+            <g id="arcs"></g>
+          </g>
+          <text x="200" y="78">12</text><text x="321" y="200">18</text><text x="200" y="322">0</text><text x="79" y="200">6</text>
+          <g id="aiguille"><path d="M200 334V384" stroke="#05070c" stroke-width="11" stroke-linecap="round"/><path d="M200 334V384" stroke="#fff" stroke-width="5" stroke-linecap="round"/></g>
+        </svg>
+        <div id="lecture"><span id="quand"></span><strong id="compte"></strong><span id="quoi"></span></div>
+        <button type="button" id="noyau" aria-label="Écouter le débriefing"></button>
+      </div>
+    </div>
+    <div id="dialogue">
+      <h1 id="salut"></h1>
+      <p id="reponse" aria-live="polite"></p>
+    </div>
     <div id="bas">
       <div class="card" id="alertes" hidden></div>
-      <div class="card" id="prochain"><span class="mut" id="quand"></span><strong id="quoi"></strong></div>
       <div class="ordres">
         <button type="button" data-ordre="debrief">Brief</button>
         <button type="button" data-ordre="suite">La suite</button>
@@ -104,13 +133,13 @@ input{width:100%;min-height:48px;border-radius:4px;border:1px solid var(--line);
   </section>
 
   <section class="section" id="journee" data-ecran hidden>
-    <h2>La mission</h2>
+    <h2>La journée</h2>
     <ol id="agenda"></ol>
     <div class="notes" id="notes"></div>
   </section>
 
   <section class="section" id="meteo" data-ecran hidden>
-    <h2>Le ciel</h2>
+    <h2>La météo</h2>
     <p class="mut" id="mesures"></p>
     <div id="heures"></div>
     <p class="card" id="detail" aria-live="polite"></p>
@@ -126,7 +155,7 @@ input{width:100%;min-height:48px;border-radius:4px;border:1px solid var(--line);
   <section class="section" id="messages" data-ecran hidden>
     <h2>Les messages</h2>
     <p class="mut" style="margin-bottom:12px">Rien n'est lu tant que vous ne le demandez pas.</p>
-    <button type="button" class="action or" id="voirMails">Analyser mes e-mails</button>
+    <button type="button" class="action plein" id="voirMails">Analyser mes e-mails</button>
     <div class="card" id="mails" hidden></div>
   </section>
 
@@ -162,6 +191,7 @@ function montrer(oui) {
   ECRANS.forEach(e => e.hidden = !oui);
   if (oui) aller("accueil");
 }
+const minute = () => { const d = new Date(); return d.getHours() * 60 + d.getMinutes(); };
 const hm = m => `${Math.floor(m / 60)}h${String(m % 60).padStart(2, "0")}`;
 
 function demanderCle(message) { montrer(false); $("etat").hidden = false; $("login").hidden = false; $("etat").textContent = message; }
@@ -173,53 +203,95 @@ async function appeler(route) {
   return r.json();
 }
 
-const ciel = s => s.includes("thunder") ? ["⛈️","Orage"] : /snow|sleet/.test(s) ? ["🌨️","Neige"] : s.includes("rain") ? ["🌧️","Pluie"]
-  : s.includes("fog") ? ["🌫️","Brouillard"] : s.includes("partlycloudy") ? ["⛅","Éclaircies"] : s.includes("cloudy") ? ["☁️","Nuageux"]
-  : /clearsky|fair/.test(s) ? [s.includes("night") ? "🌙" : "☀️","Dégagé"] : ["🌡️","Variable"];
+const ciel = s => s.includes("thunder") ? "Orage" : /snow|sleet/.test(s) ? "Neige" : s.includes("rain") ? "Pluie"
+  : s.includes("fog") ? "Brouillard" : s.includes("partlycloudy") ? "Éclaircies" : s.includes("cloudy") ? "Nuageux"
+  : /clearsky|fair/.test(s) ? "Dégagé" : "Variable";
 
 function afficherMeteo(m, tel) {
   $("heures").textContent = "";
   const h = m?.heures?.[0];
   const t = tel ?? h?.temp;
   $("temp").textContent = t == null ? "—" : nb(t) + "°";
-  $("ciel").textContent = tel != null ? (frag.get("c") || "Apple Météo") : h ? ciel(h.symbole)[1] : "";
+  $("ciel").textContent = tel != null ? (frag.get("c") || "Apple Météo") : h ? ciel(h.symbole) : "";
   if (!h) { $("mesures").textContent = "Prévisions indisponibles."; $("detail").textContent = "—"; return; }
   const pluie = m.heures.find(x => x.pluie_mm > 0);
-  $("mesures").textContent = (pluie ? `☔ Pluie vers ${pluie.heure}` : "Pas de pluie sur 12 h") + ` · vent ${h.vent_kmh} km/h · prévisions MET Norway`;
+  $("mesures").textContent = (pluie ? `Pluie vers ${pluie.heure}` : "Pas de pluie sur 12 h") + ` · vent ${h.vent_kmh} km/h · prévisions MET Norway`;
   const choisir = (x, b) => {
     for (const autre of $("heures").children) autre.setAttribute("aria-pressed", String(autre === b));
-    $("detail").textContent = `${x.heure} · ${ciel(x.symbole)[1]}, ${nb(x.temp)}° · pluie ${nb(x.pluie_mm)} mm · vent ${x.vent_kmh} km/h · humidité ${x.humidite} %`;
+    $("detail").textContent = `${x.heure} · ${ciel(x.symbole)}, ${nb(x.temp)}° · pluie ${nb(x.pluie_mm)} mm · vent ${x.vent_kmh} km/h · humidité ${x.humidite} %`;
   };
+  const temps = m.heures.map(x => x.temp), min = Math.min(...temps), ecart = Math.max(...temps) - min || 1;
   m.heures.forEach((x, i) => {
-    const b = ajouter($("heures"), "button", x.heure);
+    const b = ajouter($("heures"), "button", "");
     b.type = "button";
-    ajouter(b, "b", ciel(x.symbole)[0]);
-    ajouter(b, "b", nb(x.temp) + "°");
+    if (x.pluie_mm > 0) b.className = "pluie";
+    ajouter(b, "b", Math.round(x.temp) + "°");
+    ajouter(b, "i", "").style.height = 28 + (x.temp - min) / ecart * 72 + "px";
+    ajouter(b, "span", x.heure);
     b.onclick = () => choisir(x, b);
     if (!i) choisir(x, b);
   });
 }
 
 function afficherAgenda(agenda) {
-  const d = new Date(), maintenant = d.getHours() * 60 + d.getMinutes();
+  const maintenant = minute();
   $("agenda").textContent = "";
   for (const e of agenda) {
     const li = ajouter($("agenda"), "li", "");
     if (e.fin < maintenant) li.className = "passe";
     const bloc = ajouter(li, "details", "");
-    bloc.className = "card";
     const titre = ajouter(bloc, "summary", "");
-    ajouter(titre, "span", `${e.icone} ${e.titre}`);
     ajouter(titre, "time", hm(e.debut));
+    ajouter(titre, "span", e.titre);
     const duree = e.fin - e.debut;
     ajouter(bloc, "p", `De ${hm(e.debut)} à ${hm(e.fin)} · durée ${duree >= 60 ? hm(duree) : duree + " min"}${e.fin < maintenant ? " · terminé" : ""}`);
   }
   if (!agenda.length) ajouter($("agenda"), "li", "Aucun engagement horaire aujourd'hui.");
-  const suivant = agenda.find(e => e.fin >= maintenant);
-  const dans = suivant ? suivant.debut - maintenant : 0;
-  $("quand").textContent = !suivant ? "Plus rien au programme" : dans <= 0 ? "En cours" : `Prochain · dans ${dans >= 60 ? hm(dans) : dans + " min"}`;
-  $("quoi").textContent = suivant ? `${suivant.icone} ${suivant.titre} · ${hm(suivant.debut)}` : "La soirée est à vous, Sir.";
 }
+
+// Dial: m is the minute under the finger, or null to show the present
+function cadran(m = null) {
+  const agenda = donnees.agenda, t = m ?? minute();
+  const e = agenda.find(x => x.debut <= t && x.fin > t), suivant = agenda.find(x => x.debut > t);
+  $("cadran").style.setProperty("--a", t / 4 + "deg");
+  $("arcs").textContent = "";
+  for (const x of agenda) {
+    const arc = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+    for (const [k, v] of Object.entries({cx: 200, cy: 200, r: 150, pathLength: 1440, "stroke-dasharray": `${Math.max(0, x.fin - x.debut)} 1440`, "stroke-dashoffset": -x.debut,
+      class: x === e ? "actif" : x.fin <= t ? "passe" : ""})) arc.setAttribute(k, v);
+    $("arcs").appendChild(arc);
+  }
+  const duree = n => n >= 60 ? hm(n) : n + " min";
+  let lu;
+  if (m !== null) {
+    // Forecast starts now, so an hour already gone would match tomorrow's
+    const h = t >= Math.floor(minute() / 60) * 60 && donnees.meteo?.heures?.find(x => parseInt(x.heure) === Math.floor(t / 60));
+    lu = [h ? `${nb(h.temp)}° · ${ciel(h.symbole)}` : "", hm(t), e ? e.titre : "Libre"];
+  } else lu = e ? ["Encore", duree(e.fin - t), e.titre]
+    : suivant ? ["Prochain dans", duree(suivant.debut - t), `${suivant.titre} · ${hm(suivant.debut)}`]
+    : ["Programme terminé", hm(t), "La soirée est à vous, Sir."];
+  ["quand", "compte", "quoi"].forEach((id, i) => $(id).textContent = lu[i]);
+}
+let retour = 0;
+function tourner(ev) {
+  const b = $("cadran").getBoundingClientRect();
+  const tour = Math.atan2(ev.clientY - b.top - b.height / 2, ev.clientX - b.left - b.width / 2) / (2 * Math.PI) - .25;   // 0 = midnight, at the bottom
+  cadran(Math.floor((tour + 1) % 1 * 288) * 5);
+}
+$("cadran").addEventListener("pointerdown", ev => {
+  if (ev.target === $("noyau")) return;
+  clearTimeout(retour); retour = -1;
+  $("cadran").setPointerCapture(ev.pointerId);
+  $("cadran").classList.add("tourne");
+  tourner(ev);
+});
+$("cadran").addEventListener("pointermove", ev => { if ($("cadran").classList.contains("tourne")) tourner(ev); });
+for (const fin of ["pointerup", "pointercancel"]) $("cadran").addEventListener(fin, () => {
+  if (!$("cadran").classList.contains("tourne")) return;
+  $("cadran").classList.remove("tourne");
+  retour = setTimeout(() => { retour = 0; if (donnees) cadran(); }, 2500);
+});
+setInterval(() => { if (donnees && !retour) cadran(); }, 20000);
 
 function dire(texte) {
   if (!window.speechSynthesis) return;
@@ -236,7 +308,7 @@ const repondre = texte => { $("reponse").textContent = texte; dire(texte); };
 const ORDRES = {
   debrief: () => { $("reponse").textContent = "Voici votre débriefing, Sir."; dire(donnees.phrase_vocale); },
   suite: () => {
-    const d = new Date(), m = d.getHours() * 60 + d.getMinutes(), e = donnees.agenda.find(x => x.fin >= m);
+    const m = minute(), e = donnees.agenda.find(x => x.fin >= m);
     repondre(!e ? "Plus rien au programme. La soirée est à vous, Sir."
       : e.debut <= m ? `En ce moment : ${e.titre}, jusqu'à ${hm(e.fin)}, Sir.` : `Ensuite : ${e.titre}, à ${hm(e.debut)}, Sir.`);
   },
@@ -271,15 +343,16 @@ async function charger() {
     graphe = j.cerveau || null; $("note").hidden = true;
     $("alertes").hidden = !j.alertes.length;
     $("alertes").textContent = "";
-    j.alertes.forEach(a => ajouter($("alertes"), "p", "⚠️ " + a));
+    j.alertes.forEach(a => ajouter($("alertes"), "p", a));
     $("notes").textContent = "";
     j.notes.forEach(n => ajouter($("notes"), "span", n));
     $("citation").textContent = "« " + j.citation + " »";
     const h = new Date().getHours();
     $("salut").textContent = (h >= 18 || h < 5 ? "Bonsoir" : "Bonjour") + ", Sir.";
-    $("reponse").textContent = "À votre service. Que souhaitez-vous savoir ?";
+    $("reponse").textContent = "Touchez le centre pour le brief. Tournez la bague pour parcourir la journée.";
     $("etat").hidden = true;
     montrer(true);
+    requestAnimationFrame(() => requestAnimationFrame(() => cadran()));   // hand sweeps from midnight to now
   } catch (e) {
     $("etat").textContent = "Impossible de charger : " + e.message + " Rouvrez l'application pour réessayer.";
   }
@@ -318,14 +391,14 @@ function trouNoir(cv, lire, choisir) {
     if (cv.width !== Math.round(w * d) || cv.height !== Math.round(h * d)) { cv.width = Math.round(w * d); cv.height = Math.round(h * d); }
     g.setTransform(d, 0, 0, d, 0, 0);
     g.globalCompositeOperation = "source-over";
-    g.fillStyle = "#000"; g.fillRect(0, 0, w, h);
+    g.fillStyle = "#0d101a"; g.fillRect(0, 0, w, h);
     const cx = w / 2, cy = h / 2, u = Math.min(w, h * .8) / 2, R = u * .17, temps = calme ? 0 : t / 1000;
     const point = (x, y, r, couleur) => { g.fillStyle = couleur; g.beginPath(); g.arc(x, y, r, 0, 7); g.fill(); };
     const orbite = (a, r) => [cx + Math.cos(a) * r * u, cy + Math.sin(a) * r * u * (h > w ? 1 : .62)];
 
     for (const [a, r, e] of fond) {
       const [x, y] = orbite(a + angle + temps * .012 / r, r);
-      point(x, y, .4 + e * .9, `rgba(160,180,255,${.12 + e * .45})`);
+      point(x, y, .4 + e * .9, `rgba(170,182,214,${.12 + e * .45})`);
     }
 
     const graphe = lire();
@@ -345,11 +418,11 @@ function trouNoir(cv, lire, choisir) {
       for (const [i, j] of graphe.liens) {
         const actif = i === choisie || j === choisie;
         if (actif) proches.add(i).add(j);
-        g.strokeStyle = actif ? "rgba(255,255,255,.9)" : "rgba(125,155,255,.16)";
+        g.strokeStyle = actif ? "rgba(255,255,255,.9)" : "rgba(150,166,214,.16)";
         g.beginPath(); g.moveTo(...places[i]); g.lineTo(...places[j]); g.stroke();
       }
       places.forEach(([x, y], i) => {
-        point(x, y, i === choisie ? 11 : 6, "rgba(125,155,255,.22)");
+        point(x, y, i === choisie ? 11 : 6, "rgba(150,166,214,.22)");
         point(x, y, i === choisie ? 4 : 2.2, "#eef2ff");
       });
       g.textAlign = "center";
@@ -357,7 +430,7 @@ function trouNoir(cv, lire, choisir) {
         const [x, y] = orbite(k / dossiers.length * 6.283 - 1.2 + angle + temps * .02, .96);
         const px = Math.max(34, Math.min(w - 34, x));
         g.font = "600 12px -apple-system, sans-serif"; g.fillStyle = "#fff"; g.fillText(nom, px, y);
-        g.font = "10px -apple-system, sans-serif"; g.fillStyle = "#8b93b5"; g.fillText(`${rang[k]} note${rang[k] > 1 ? "s" : ""}`, px, y + 13);
+        g.font = "10px -apple-system, sans-serif"; g.fillStyle = "#a3adc9"; g.fillText(`${rang[k]} note${rang[k] > 1 ? "s" : ""}`, px, y + 13);
       });
       g.font = "11px -apple-system, sans-serif"; g.fillStyle = "#fff";
       for (const i of proches) if (i >= 0 && places[i]) g.fillText(graphe.notes[i][0], places[i][0], places[i][1] - 10);
@@ -367,19 +440,19 @@ function trouNoir(cv, lire, choisir) {
     g.save();
     g.translate(cx, cy); g.rotate(-.06);
     const halo = g.createRadialGradient(0, 0, R, 0, 0, R * 3.4);
-    halo.addColorStop(0, "rgba(70,90,255,.45)"); halo.addColorStop(1, "rgba(25,25,112,0)");
+    halo.addColorStop(0, "rgba(74,86,128,.45)"); halo.addColorStop(1, "rgba(50,55,74,0)");
     g.fillStyle = halo; g.beginPath(); g.arc(0, 0, R * 3.4, 0, 7); g.fill();
     const matiere = devant => {
       for (const [a, r, e] of disque) {
         const b = a + temps * 1.1 / r ** 1.5, s = Math.sin(b);
         if ((s > 0) !== devant) continue;
-        point(Math.cos(b) * r * R, s * r * R * .17, .5 + e, `rgba(${200 - r * 30 | 0},${220 - r * 25 | 0},255,${Math.max(.15, 1 - r / 4.2)})`);
+        point(Math.cos(b) * r * R, s * r * R * .17, .5 + e, `rgba(${205 - r * 28 | 0},${214 - r * 26 | 0},240,${Math.max(.15, 1 - r / 4.2)})`);
       }
     };
     const bande = () => {
       const l = g.createLinearGradient(-R * 3.8, 0, R * 3.8, 0);
-      l.addColorStop(0, "rgba(125,155,255,0)"); l.addColorStop(.3, "rgba(140,170,255,.7)"); l.addColorStop(.5, "#fff");
-      l.addColorStop(.7, "rgba(140,170,255,.7)"); l.addColorStop(1, "rgba(125,155,255,0)");
+      l.addColorStop(0, "rgba(150,166,214,0)"); l.addColorStop(.3, "rgba(165,180,222,.7)"); l.addColorStop(.5, "#fff");
+      l.addColorStop(.7, "rgba(165,180,222,.7)"); l.addColorStop(1, "rgba(150,166,214,0)");
       return l;
     };
     g.globalCompositeOperation = "lighter";
@@ -387,9 +460,9 @@ function trouNoir(cv, lire, choisir) {
     g.globalCompositeOperation = "source-over";
     point(0, 0, R, "#000");
     g.globalCompositeOperation = "lighter";
-    g.shadowColor = "#7d9bff"; g.shadowBlur = 22;
+    g.shadowColor = "#8e9cc8"; g.shadowBlur = 22;
     g.strokeStyle = "#e3e9ff"; g.lineWidth = 2.5; g.beginPath(); g.arc(0, 0, R * 1.06, 0, 7); g.stroke();
-    g.strokeStyle = "rgba(140,170,255,.55)"; g.lineWidth = R * .2; g.beginPath(); g.arc(0, 0, R * 1.3, 3.35, 6.07); g.stroke();   // light bent over the top
+    g.strokeStyle = "rgba(165,180,222,.55)"; g.lineWidth = R * .2; g.beginPath(); g.arc(0, 0, R * 1.3, 3.35, 6.07); g.stroke();   // light bent over the top
     g.fillStyle = bande(); g.beginPath(); g.ellipse(0, R * .12, R * 3.8, R * .11, 0, 0, 7); g.fill();
     g.shadowBlur = 0;
     matiere(true);
