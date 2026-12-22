@@ -191,7 +191,7 @@ function afficherMeteo(m, tel) {
   $("meteoCourte").textContent = t == null ? "" : `${nb(t)}° · ${tel != null ? (frag.get("c") || "Apple Météo") : ciel(h.symbole)}`;
   if (!h) { $("mesures").textContent = "Prévisions indisponibles."; $("detail").textContent = "—"; return; }
   const pluie = m.heures.find(x => x.pluie_mm > 0);
-  $("mesures").textContent = (pluie ? `Pluie vers ${pluie.heure}` : "Pas de pluie sur 12 h") + ` · vent ${h.vent_kmh} km/h · prévisions MET Norway`;
+  $("mesures").textContent = m.ville + " · " + (pluie ? `Pluie vers ${pluie.heure}` : "Pas de pluie sur 12 h") + ` · vent ${h.vent_kmh} km/h · prévisions MET Norway`;
   const choisir = (x, b) => {
     for (const autre of $("heures").children) autre.setAttribute("aria-pressed", String(autre === b));
     $("detail").textContent = `${x.heure} · ${ciel(x.symbole)}, ${nb(x.temp)}° · pluie ${nb(x.pluie_mm)} mm · vent ${x.vent_kmh} km/h · humidité ${x.humidite} %`;

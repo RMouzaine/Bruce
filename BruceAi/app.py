@@ -384,7 +384,7 @@ def obtenir_derniers_mails() -> dict:
         mots_promo = [
             'apple', 'under armour', 'zalando', 'pub', 'newsletter', 'promo', 'promotion',
             'solde', 'offre spéciale', 'réduction', 'no-reply', 'noreply', 'ne-pas-repondre',
-            'marketing', 'unsubscribe', 'désinscription', 'spam', 'notification'
+            'marketing', 'discord', 'unsubscribe', 'désinscription', 'spam', 'notification'
         ]
         mots_pro = [
             'linkedin', 'candidature', 'entretien', 'indeed', 'recrutement', 'offre',

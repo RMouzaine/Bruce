@@ -15,6 +15,7 @@ BOITE = [
     brut("Maman <m@x.fr>", "Re: Fwd: Dimanche"),
     brut("Boutique <b@x.fr>", "Nouveautés".encode("ascii", "ignore").decode(), "List-Unsubscribe: <u>\r\n"),
     brut("Zalando <z@x.fr>", "Promo"),
+    brut("Discord <d@x.fr>", "Nitro pour vous"),
     brut("RH <rh@x.fr>", Header("Votre candidature a été retenue, voici la suite du long processus", "utf-8").encode()),
     brut("seul@x.fr", ""),
 ]
@@ -31,7 +32,7 @@ class FauxImap:
 
 with patch("imaplib.IMAP4_SSL", FauxImap):
     r = app.obtenir_derniers_mails()
-assert r["ignores"] == 2 and r["erreur"] is None, r
+assert r["ignores"] == 3 and r["erreur"] is None, r
 assert r["mails"] == [
     {"de": "RH", "objet": "Votre candidature a été retenue, voici la suite du long processus", "pro": True},
     {"de": "seul@x.fr", "objet": "Sans objet", "pro": False},
