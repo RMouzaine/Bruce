@@ -23,7 +23,8 @@ import imaplib
 import html
 from urllib.parse import unquote
 import email
-from email.header import decode_header
+from email.header import decode_header, make_header
+from email.utils import parseaddr
 
 # Optional dotenv loading for local development
 try:
@@ -344,16 +345,27 @@ def obtenir_horaires_drive() -> str:
         return "Données de planning non synchronisées."
 
 
-def obtenir_derniers_mails() -> str:
+def decoder_entete(valeur: str, max_length: int) -> str:
+    try:
+        texte = str(make_header(decode_header(valeur)))
+    except Exception:
+        return "Texte non décodable"
+    return texte_vocal(" ".join(texte.split()), max_length)
+
+
+def obtenir_derniers_mails() -> dict:
     """
     Connects to Gmail via IMAP over TLS with socket timeouts, strict subject sanitization,
     and protected credential handling.
+    Returns the unread mails worth reading (work first, newest first), how many were
+    filtered out, and a message when the mailbox could not be read.
     """
+    resultat = {"mails": [], "ignores": 0, "erreur": None}
     utilisateur = os.environ.get("GMAIL_USER")
     mot_de_passe = os.environ.get("GMAIL_PASS")
     
     if not utilisateur or not mot_de_passe or mot_de_passe.startswith("your_"):
-        return "Les identifiants sécurisés de messagerie ne sont pas configurés sur le serveur."
+        return {**resultat, "erreur": "Les identifiants de messagerie ne sont pas configurés sur le serveur."}
         
     # Enforce socket timeout to avoid hanging IMAP sessions
     socket.setdefaulttimeout(8.0)
@@ -365,16 +377,9 @@ def obtenir_derniers_mails() -> str:
         
         status, messages = mail.search(None, '(UNSEEN)')
         if status != "OK":
-            return "Impossible d'accéder à la boîte de réception."
+            return {**resultat, "erreur": "Impossible d'accéder à la boîte de réception."}
             
-        id_list = messages[0].split()
-        if not id_list:
-            return "Votre boîte de réception est à jour. Aucun message prioritaire en attente."
-            
-        derniers_ids = id_list[-10:]
-        mails_pro = []
-        mails_perso = []
-        nb_ignores = 0
+        derniers_ids = messages[0].split()[-10:]
         
         mots_promo = [
             'apple', 'under armour', 'zalando', 'pub', 'newsletter', 'promo', 'promotion',
@@ -386,76 +391,32 @@ def obtenir_derniers_mails() -> str:
             'stage', 'alternance', 'sopra', 'steria', 'orayzis', 'cyber', 'informatique'
         ]
         
-        for i in derniers_ids:
-            res, msg_data = mail.fetch(i, "(RFC822)")
+        for i in reversed(derniers_ids):
+            res, msg_data = mail.fetch(i, "(BODY.PEEK[HEADER])")
             for response_part in msg_data:
-                if isinstance(response_part, tuple):
-                    msg = email.message_from_bytes(response_part[1])
-                    
-                    sujet_complet = msg.get("Subject", "")
-                    sujet = "Sans objet"
-                    if sujet_complet:
-                        try:
-                            sujet_decode, encoding = decode_header(sujet_complet)[0]
-                            if isinstance(sujet_decode, bytes):
-                                sujet = sujet_decode.decode(encoding if encoding else "utf-8", errors="ignore")
-                            else:
-                                sujet = str(sujet_decode)
-                        except Exception:
-                            sujet = "Objet non décodable"
-                            
-                    expediteur_complet = msg.get("From", "")
-                    exp_nom = "Expéditeur inconnu"
-                    if expediteur_complet:
-                        try:
-                            exp_decode, enc_exp = decode_header(expediteur_complet)[0]
-                            if isinstance(exp_decode, bytes):
-                                expediteur = exp_decode.decode(enc_exp if enc_exp else "utf-8", errors="ignore")
-                            else:
-                                expediteur = str(exp_decode)
-                            exp_nom = expediteur.split('<')[0].strip()
-                        except Exception:
-                            exp_nom = "Expéditeur non décodable"
-                        
-                    # Strict sanitization against injection
-                    sujet_clean = texte_vocal(sujet, 80)
-                    exp_clean = texte_vocal(exp_nom, 50)
-                    
-                    sujet_lower = sujet_clean.lower()
-                    exp_lower = exp_clean.lower()
-                    
-                    est_promo = any(mot in sujet_lower or mot in exp_lower for mot in mots_promo)
-                    est_pro = any(mot in sujet_lower or mot in exp_lower for mot in mots_pro)
-                    
-                    if est_promo:
-                        nb_ignores += 1
-                    elif est_pro:
-                        mails_pro.append(f"De {exp_clean} concernant : {sujet_clean}. ")
-                    else:
-                        mails_perso.append(f"De {exp_clean} concernant : {sujet_clean}. ")
+                if not isinstance(response_part, tuple):
+                    continue
+                msg = email.message_from_bytes(response_part[1])
+                sujet = decoder_entete(str(msg.get("Subject", "")), 90)
+                sujet = re.sub(r"^((re|fwd?|tr)\s*:\s*)+", "", sujet, flags=re.I) or "Sans objet"
+                nom, adresse = parseaddr(str(msg.get("From", "")))
+                expediteur = decoder_entete(nom or adresse, 50) or "Expéditeur inconnu"
+                
+                texte = f"{sujet} {expediteur}".lower()
+                est_pro = any(mot in texte for mot in mots_pro)
+                # Bulk senders must declare List-Unsubscribe: catches what the keywords miss
+                if any(mot in texte for mot in mots_promo) or (msg.get("List-Unsubscribe") and not est_pro):
+                    resultat["ignores"] += 1
+                else:
+                    resultat["mails"].append({"de": expediteur, "objet": sujet, "pro": est_pro})
         
         mail.logout()
-        
-        discours = ""
-        if nb_ignores > 0:
-            discours += f"J'ai pris la liberté de filtrer {nb_ignores} courriels automatisés. "
-            
-        if mails_pro:
-            discours += "Sur le plan professionnel, vous avez reçu : "
-            discours += " ".join(mails_pro) + " "
-            
-        if mails_perso:
-            discours += "Pour vos autres correspondances : "
-            discours += " ".join(mails_perso) + " "
-            
-        if not mails_pro and not mails_perso and nb_ignores > 0:
-            discours += "Aucun message prioritaire ne requiert votre attention immédiate."
-            
-        return discours
+        resultat["mails"].sort(key=lambda m: not m["pro"])
+        return resultat
         
     except Exception as e:
         logger.error(f"Erreur d'accès IMAP: {e}")
-        return "Une anomalie de connexion au serveur de messagerie est survenue."
+        return {**resultat, "erreur": "Une anomalie de connexion au serveur de messagerie est survenue."}
 
 # ------------------------------------------------------------------------------
 # Security Middleware (Headers & CORS)
@@ -754,28 +715,25 @@ def route_emails():
     """
     Email audit route protected by API Key authentication and rate limiting.
     """
-    titres_jarvis = ["Sir"]
-    titre_choisi = random.choice(titres_jarvis)
+    boite = obtenir_derniers_mails()
+    mails, ignores = boite["mails"], boite["ignores"]
     
-    intros_mails = [
-        f"Voici le débriefing des communications, {titre_choisi}. ",
-        f"J'ai passé votre boîte de réception au crible, {titre_choisi}. "
-    ]
-    
-    conclusions_mails = [
-        f" Fin de transmission, {titre_choisi}.",
-        f" Je reste dans l'ombre et je veille, {titre_choisi}."
-    ]
-    
-    intro = random.choice(intros_mails)
-    conclusion = random.choice(conclusions_mails)
-    contenu_mails = obtenir_derniers_mails()
-    
-    phrase_vocale = f"{intro} {contenu_mails} {conclusion}"
+    if boite["erreur"]:
+        phrase_vocale = boite["erreur"]
+    elif not mails:
+        phrase_vocale = "Rien d'important dans vos mails, Sir."
+    else:
+        # Only three are read aloud; the page lists the rest on demand
+        phrase_vocale = f"{len(mails)} mail{'s' if len(mails) > 1 else ''} à voir, Sir. " + " ".join(f"{m['de']} : {m['objet']}." for m in mails[:3])
+        reste = len(mails) - 3
+        if reste > 0:
+            phrase_vocale += f" Et {reste} autre{'s' if reste > 1 else ''}."
     
     return jsonify({
         "status": "success",
-        "phrase_vocale": phrase_vocale
+        "phrase_vocale": phrase_vocale,
+        "mails": mails,
+        "ignores": ignores
     })
 
 # ------------------------------------------------------------------------------
