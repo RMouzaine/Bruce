@@ -6,161 +6,130 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Bruce">
-<meta name="theme-color" content="#465a8f">
+<meta name="theme-color" content="#03050a">
 <meta name="robots" content="noindex">
 <title>Bruce</title>
 <style>
-/* Deep Blue: the anodised aluminium of the iPhone 17 Pro. The first screen is the back of the phone. */
-@property --a{syntax:"<angle>";inherits:true;initial-value:0deg}
-:root{--nuit:#07090f;--alu:#2b3a61;--alu-haut:#465a8f;--alu-bas:#151e38;--arete:#8098cf;--line:rgba(163,176,214,.18);--txt:#eef1fa;--mut:#a3adc9;--glace:#d5def7;--red:#ff8d80}
+/* Almost no light: the deep blue of the iPhone 17 Pro only shows on the folds of the brain */
+:root{--nuit:#03050a;--alu:#2b3a61;--bleu:#7f9be8;--line:rgba(127,155,232,.28);--txt:#eef2ff;--mut:#a3b0d3;--red:#ff9486}
 *{box-sizing:border-box;margin:0;padding:0;scrollbar-width:none;-webkit-tap-highlight-color:transparent}
 ::-webkit-scrollbar{display:none}
-html,body{height:100%;overflow:hidden;overscroll-behavior:none}
-body{height:100dvh;background:var(--nuit);color:var(--txt);font:16px/1.45 -apple-system,BlinkMacSystemFont,sans-serif;display:flex;flex-direction:column;max-width:520px;margin:auto}
-main{position:relative;flex:1;min-height:0;overflow-y:auto;scroll-behavior:smooth}
-header{position:absolute;z-index:2;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:calc(12px + env(safe-area-inset-top)) 28px 0;pointer-events:none}
-.marque{font-size:17px;font-weight:650}
-.mut{color:var(--mut);font-size:14px}
-#accueil{min-height:100dvh;display:flex;flex-direction:column;padding-bottom:calc(18px + env(safe-area-inset-bottom));background:linear-gradient(168deg,#22305a,#111830 62%,var(--nuit))}
-#plateau{padding:calc(48px + env(safe-area-inset-top)) 0 22px;border-radius:0 0 58px 58px;background:linear-gradient(160deg,var(--alu-haut),var(--alu) 42%,var(--alu-bas));box-shadow:inset 0 -1px 0 var(--arete),inset 0 -10px 18px -10px rgba(190,203,240,.28),0 22px 40px -12px rgba(0,0,0,.75)}
-/* One angle drives the hand and the light on the metal */
-#cadran{--a:0deg;position:relative;width:min(86vw,43dvh,400px);aspect-ratio:1;margin:auto;border-radius:50%;container-type:inline-size;touch-action:none;cursor:grab;transition:--a 1.1s cubic-bezier(.2,.8,.2,1);background:conic-gradient(from var(--a),#f1f5ff,#7089c4 9%,#22305a 24%,#4d639b 38%,#131b33 52%,#5b72ad 68%,#22305a 80%,#86a0dc 93%,#f1f5ff);box-shadow:0 14px 30px rgba(0,0,0,.6),0 0 0 1px rgba(0,0,0,.5)}
-#cadran.tourne{transition:none;cursor:grabbing}
-#cadran::before{content:"";position:absolute;inset:3.2%;border-radius:50%;background:radial-gradient(60% 42% at 34% 20%,rgba(128,150,220,.36),transparent 70%),radial-gradient(50% 34% at 68% 86%,rgba(84,104,170,.3),transparent 70%),#05070c;box-shadow:inset 0 0 0 1px #000,inset 0 6px 22px #000}
-#cadran svg{position:absolute;inset:0;width:100%;height:100%;fill:none}
-#cadran text{fill:var(--mut);font-size:14px;font-weight:600;text-anchor:middle;dominant-baseline:central}
-#arcs circle{stroke:#7f9be8;stroke-width:20}
-#arcs .passe{stroke:#33426e}
-#arcs .actif{stroke:#fff}
-#aiguille{transform-origin:200px 200px;transform:rotate(var(--a))}
-#lecture{position:absolute;inset:25%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;pointer-events:none}
-#quand,#quoi{font-size:max(13px,4cqw);line-height:1.25;color:var(--mut)}
-#quoi{color:var(--txt);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-#compte{font-size:15cqw;line-height:1.12;font-weight:600;letter-spacing:-.04em;font-variant-numeric:tabular-nums;white-space:nowrap}
-#noyau{position:absolute;inset:23%;border:0;border-radius:50%;background:none}
-#noyau.parle{animation:voix .9s ease-out infinite}
-@keyframes voix{from{box-shadow:0 0 0 0 rgba(213,222,247,.75),inset 0 0 30px rgba(150,170,230,.5)}to{box-shadow:0 0 0 34px rgba(213,222,247,0),inset 0 0 60px rgba(150,170,230,.1)}}
-#dialogue{padding:22px 24px 16px}
-#salut{font-size:32px;line-height:1.15;font-weight:700;letter-spacing:-.025em}
-#reponse{min-height:2.9em;max-width:36ch;color:#c3cbe2;white-space:pre-line;margin-top:6px}
-#bas{margin-top:auto;padding:0 16px;display:flex;flex-direction:column;gap:12px}
-.card{background:rgba(70,90,143,.24);border-radius:22px;padding:15px 18px;margin-bottom:10px}
-#bas .card{margin:0}
-#alertes{color:var(--red);background:rgba(255,120,105,.12);font-size:15px}
-button{font:inherit;color:var(--txt);cursor:pointer}
-button:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--glace);outline-offset:3px}
-.ordres{display:grid;grid-template-columns:repeat(4,1fr);border-radius:30px;padding:4px;background:linear-gradient(#41548a,#1f2b4d);box-shadow:inset 0 1px 0 rgba(200,212,245,.4),0 10px 24px rgba(0,0,0,.45)}
-.ordres button{min-height:52px;border:0;border-radius:26px;background:none;font-size:15px;font-weight:600}
-.ordres button:active{background:rgba(0,0,0,.35)}
-.action{width:100%;min-height:54px;margin-bottom:10px;border:0;border-radius:27px;background:var(--alu);font-weight:600}
-.action.plein{background:linear-gradient(#e6ecfb,#aeb9d8);color:#141826}
-.action:active{transform:scale(.98)}
-.section{padding:44px 24px 8px}
-h2{font-size:28px;line-height:1.2;font-weight:700;letter-spacing:-.02em;margin-bottom:12px}
-.lien{display:block;width:100%;min-height:44px;border:0;background:none;color:var(--mut);font-size:14px}
+html,body{height:100%;overflow:hidden;overscroll-behavior:none;background:var(--nuit)}
+body{color:var(--txt);font:17px/1.45 -apple-system,BlinkMacSystemFont,sans-serif}
+#scene,#trace{position:fixed;inset:0;width:100%;height:100%}
+main{position:relative;height:100dvh;max-width:520px;margin:auto;overflow-y:auto;scroll-behavior:smooth}
+.mut{color:var(--mut);font-size:15px}
+button{font:inherit;color:var(--txt);cursor:pointer;border:0;background:none}
+button:focus-visible,input:focus-visible{outline:2px solid var(--bleu);outline-offset:3px;border-radius:12px}
+/* --v goes from 0 to 1 as the element rises: things come out of the fog */
+.voile{--v:0;opacity:var(--v);filter:blur(calc((1 - var(--v))*16px));transform:translateY(calc((1 - var(--v))*70px)) scale(calc(.86 + var(--v)*.14));transform-origin:0 50%}
+
+#accueil{height:100dvh;min-height:560px;display:flex;flex-direction:column;padding:calc(12px + env(safe-area-inset-top)) 24px calc(12px + env(safe-area-inset-bottom))}
+header{display:flex;justify-content:space-between;align-items:baseline}
+#salut{font-size:17px;font-weight:600}
+#noyau{flex:1;min-height:0;width:100%;touch-action:pan-y}
+#quand{color:var(--mut);font-size:15px}
+#compte{display:block;font-size:min(25vw,15dvh,124px);line-height:1;font-weight:200;letter-spacing:-.055em;margin-left:-.04em;font-variant-numeric:tabular-nums;white-space:nowrap}
+#quoi{display:block;font-size:20px;font-weight:600;line-height:1.3;margin-top:4px}
+#reponse{min-height:2.9em;color:var(--mut);font-size:16px;white-space:pre-line;margin-top:12px}
+#alertes{color:var(--red);font-size:14px;margin-top:10px}
+.ordres{display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between;margin-top:12px;border-top:1px solid var(--line)}
+.ordres button{min-height:52px;min-width:44px;font-weight:600;font-size:16px}
+.ordres button:active{color:var(--bleu)}
+
+.section{padding:14dvh 24px 0}
+h2{font-size:44px;line-height:1.1;font-weight:200;letter-spacing:-.04em;margin-bottom:14px}
 ol{list-style:none}
-#agenda li{border-bottom:1px solid var(--line)}
-#agenda li:last-child{border:0}
-summary{list-style:none;cursor:pointer;display:flex;gap:16px;align-items:baseline;padding:15px 0}
-summary::-webkit-details-marker{display:none}
-summary time{flex:0 0 70px;font-size:24px;font-weight:600;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
-details p{margin:-6px 0 15px;color:var(--mut);font-size:15px}
-li.passe summary{color:var(--mut)}
-.notes{margin-top:10px;color:var(--mut);font-size:15px}
-.notes span{display:block}
-#heures{display:flex;align-items:flex-end;gap:6px;overflow-x:auto;margin:18px -24px 14px;padding:0 24px}
-#heures button{flex:0 0 48px;border:0;background:none;font-size:13px;color:var(--mut)}
-#heures b{display:block;color:var(--txt);font-size:16px;font-weight:600}
-#heures i{display:block;border-radius:14px;margin:5px 0;background:linear-gradient(var(--alu-haut),var(--alu-bas))}
-#heures .pluie i{background:linear-gradient(#7f9be8,#2c3f7d)}
-#heures button[aria-pressed=true] i{background:linear-gradient(#f1f5ff,#8f9cc2)}
-#heures button[aria-pressed=true]{color:var(--txt)}
-#cerveau{display:block;width:100%;height:56vh;margin:14px 0;border-radius:36px;touch-action:pan-y;cursor:grab}
-blockquote{font-size:20px;line-height:1.4;font-weight:500;color:#c3cbe2;margin-bottom:28px}
+/* The day is a nerve: one node per event */
+#agenda li{position:relative;min-height:36dvh;padding-left:30px;display:flex;flex-direction:column;justify-content:center}
+#agenda li::before{content:"";position:absolute;left:4px;top:0;bottom:0;width:1px;background:linear-gradient(transparent,var(--bleu) 50%,transparent)}
+#agenda li::after{content:"";position:absolute;left:0;top:calc(50% - 4px);width:9px;height:9px;border-radius:50%;background:#fff;box-shadow:0 0 calc(var(--v)*26px) calc(var(--v)*5px) var(--bleu)}
+#agenda time{font-size:min(23vw,112px);line-height:1;font-weight:200;letter-spacing:-.055em;font-variant-numeric:tabular-nums}
+#agenda b{font-size:22px;line-height:1.25;font-weight:600;margin-top:6px}
+#agenda .passe{color:var(--mut)}
+#agenda .passe::after{background:var(--alu);box-shadow:none}
+#notes{padding:4dvh 0 0 30px;color:var(--mut)}
+#notes span{display:block}
+
+#heures{display:flex;align-items:flex-end;gap:2px;overflow-x:auto;margin:10px -24px 18px;padding:24px 24px 0;transform:none}
+#heures button{flex:0 0 52px;font-size:13px;color:var(--mut)}
+#heures b{display:block;color:var(--txt);font-size:17px;font-weight:600;margin-bottom:12px}
+#heures i{display:block;position:relative;width:1px;height:calc(var(--h)*var(--v)*1px);margin:0 auto 8px;background:linear-gradient(var(--bleu),transparent)}
+#heures i::before{content:"";position:absolute;left:-4px;top:-4px;width:9px;height:9px;border-radius:50%;background:var(--bleu);box-shadow:0 0 14px 2px rgba(127,155,232,.6)}
+#heures .pluie i{width:3px;background:repeating-linear-gradient(var(--bleu) 0 5px,transparent 5px 10px)}
+#heures .pluie i::before{left:-3px}
+#heures [aria-pressed=true]{color:var(--txt)}
+#heures [aria-pressed=true] i::before{background:#fff;box-shadow:0 0 22px 7px var(--bleu)}
+
+#cerveau{height:60dvh;margin:0 -24px;touch-action:pan-y;cursor:grab}
+#note{min-height:3em}
+#mails{margin-top:16px;white-space:pre-line}
+.action{width:100%;min-height:56px;border-radius:28px;border:1px solid var(--bleu);background:rgba(43,58,97,.45);font-weight:600;margin-top:16px}
+.action:active{background:var(--alu)}
+.lien{display:block;width:100%;min-height:48px;color:var(--mut);font-size:15px}
+blockquote{font-size:30px;line-height:1.25;font-weight:200;letter-spacing:-.025em;margin-bottom:28px}
 footer{padding-bottom:calc(20px + env(safe-area-inset-bottom))!important}
-input{width:100%;min-height:50px;border-radius:16px;border:1px solid var(--arete);background:var(--nuit);color:var(--txt);padding:0 14px;font-size:16px;margin:8px 0 12px}
-#login{margin:12vh 18px 0;padding:22px;border-radius:30px;background:linear-gradient(160deg,var(--alu-haut),var(--alu-bas))}
-#etat{margin-top:calc(70px + env(safe-area-inset-top))}
+#etat{margin-top:44dvh;padding:0 24px;text-align:center}
+#login{padding:18px 24px}
+input{width:100%;min-height:52px;border-radius:16px;border:1px solid var(--bleu);background:rgba(3,5,10,.8);color:var(--txt);padding:0 16px;font-size:17px;margin-top:8px}
 [hidden]{display:none!important}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}#noyau.parle{box-shadow:0 0 0 4px var(--glace)}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
-<main>
-<header>
-  <div class="marque">Bruce</div>
-  <div class="mut" id="meteoCourte"></div>
-  <div hidden><span id="temp"></span><span id="ciel"></span></div>
-</header>
-  <p id="etat" class="mut" role="status" style="text-align:center;padding:8px 18px">Connexion…</p>
-  <form id="login" class="card" hidden>
+<canvas id="scene" aria-hidden="true"></canvas>
+<canvas id="trace" aria-hidden="true"></canvas>
+<main id="page">
+  <p id="etat" class="mut" role="status">Connexion…</p>
+  <form id="login" hidden>
     <label for="cle">Clé d'accès</label>
     <input id="cle" type="password" autocomplete="current-password" required>
-    <button class="action plein">Entrer</button>
+    <button class="action">Entrer</button>
   </form>
 
   <section id="accueil" data-ecran hidden>
-    <div id="plateau">
-      <div id="cadran">
-        <!-- 24 h dial, noon on top. pathLength makes one unit equal one minute. -->
-        <svg viewBox="0 0 400 400" aria-hidden="true">
-          <g transform="rotate(90 200 200)">
-            <circle cx="200" cy="200" r="176" pathLength="1440" stroke="#5d6888" stroke-width="7" stroke-dasharray="1.6 13.4" stroke-dashoffset=".8"/>
-            <circle cx="200" cy="200" r="173" pathLength="1440" stroke="#d5def7" stroke-width="13" stroke-dasharray="2.4 57.6" stroke-dashoffset="1.2"/>
-            <circle cx="200" cy="200" r="150" stroke="#141927" stroke-width="20"/>
-            <g id="arcs"></g>
-          </g>
-          <text x="200" y="78">12</text><text x="321" y="200">18</text><text x="200" y="322">0</text><text x="79" y="200">6</text>
-          <g id="aiguille"><path d="M200 334V384" stroke="#05070c" stroke-width="11" stroke-linecap="round"/><path d="M200 334V384" stroke="#fff" stroke-width="5" stroke-linecap="round"/></g>
-        </svg>
-        <div id="lecture"><span id="quand"></span><strong id="compte"></strong><span id="quoi"></span></div>
-        <button type="button" id="noyau" aria-label="Écouter le débriefing"></button>
-      </div>
-    </div>
-    <div id="dialogue">
-      <h1 id="salut"></h1>
-      <p id="reponse" aria-live="polite"></p>
-    </div>
-    <div id="bas">
-      <div class="card" id="alertes" hidden></div>
-      <div class="ordres">
-        <button type="button" data-ordre="debrief">Brief</button>
-        <button type="button" data-ordre="suite">La suite</button>
-        <button type="button" data-ordre="ciel">Météo</button>
-        <button type="button" data-ordre="mails">Mails</button>
-      </div>
+    <header><h1 id="salut"></h1><span class="mut" id="meteoCourte"></span></header>
+    <button type="button" id="noyau" aria-label="Écouter le débriefing"></button>
+    <p><span id="quand"></span><strong id="compte"></strong><span id="quoi"></span></p>
+    <p id="reponse" aria-live="polite"></p>
+    <div id="alertes" hidden></div>
+    <div class="ordres">
+      <button type="button" data-ordre="debrief">Brief</button>
+      <button type="button" data-ordre="suite">La suite</button>
+      <button type="button" data-ordre="ciel">Météo</button>
+      <button type="button" data-ordre="mails">Mails</button>
     </div>
   </section>
 
   <section class="section" id="journee" data-ecran hidden>
-    <h2>La journée</h2>
+    <h2 class="voile">La journée</h2>
     <ol id="agenda"></ol>
-    <div class="notes" id="notes"></div>
+    <div class="voile" id="notes"></div>
   </section>
 
   <section class="section" id="meteo" data-ecran hidden>
-    <h2>La météo</h2>
-    <p class="mut" id="mesures"></p>
-    <div id="heures"></div>
-    <p class="card" id="detail" aria-live="polite"></p>
+    <h2 class="voile">La météo</h2>
+    <p class="mut voile" id="mesures"></p>
+    <div class="voile" id="heures"></div>
+    <p class="voile" id="detail" aria-live="polite"></p>
   </section>
 
   <section class="section" id="memoire" data-ecran hidden>
-    <h2>La mémoire</h2>
-    <p class="mut">Faites tourner. Touchez une étoile pour lire ses liens.</p>
-    <canvas id="cerveau" aria-hidden="true"></canvas>
-    <p class="card" id="note" aria-live="polite" hidden></p>
+    <h2 class="voile">La mémoire</h2>
+    <p class="mut voile" id="aide"></p>
+    <div id="cerveau" aria-hidden="true"></div>
+    <p id="note" aria-live="polite"></p>
   </section>
 
   <section class="section" id="messages" data-ecran hidden>
-    <h2>Les messages</h2>
-    <p class="mut" style="margin-bottom:12px">Rien n'est lu tant que vous ne le demandez pas.</p>
-    <button type="button" class="action plein" id="voirMails">Analyser mes e-mails</button>
-    <div class="card" id="mails" hidden></div>
+    <h2 class="voile">Les messages</h2>
+    <p class="mut voile">Rien n'est lu tant que vous ne le demandez pas.</p>
+    <div class="voile"><button type="button" class="action" id="voirMails">Analyser mes e-mails</button></div>
+    <div id="mails" aria-live="polite" hidden></div>
   </section>
 
   <footer class="section" data-ecran hidden>
-    <blockquote id="citation"></blockquote>
+    <blockquote class="voile" id="citation"></blockquote>
     <button type="button" class="action" id="actualiser">Actualiser Bruce</button>
     <button type="button" class="lien" id="oublier">Oublier la clé sur cet appareil</button>
   </footer>
@@ -173,7 +142,6 @@ const frag = new URLSearchParams(location.hash.slice(1));
 if (frag.get("k")) localStorage.setItem("bruce_cle", frag.get("k").trim());
 const meteoTel = {"X-Temp": encodeURIComponent(frag.get("t") || ""), "X-Ciel": encodeURIComponent(frag.get("c") || "")};
 history.replaceState(null, "", location.pathname);
-let phrase = "";
 let graphe = null;
 
 function ajouter(parent, balise, texte) {
@@ -183,6 +151,7 @@ function ajouter(parent, balise, texte) {
   return el;
 }
 const nb = x => x.toLocaleString("fr-FR", {maximumFractionDigits: 1});
+const page = $("page");
 const ECRANS = [...document.querySelectorAll("[data-ecran]")];
 let donnees = null;
 
@@ -211,8 +180,7 @@ function afficherMeteo(m, tel) {
   $("heures").textContent = "";
   const h = m?.heures?.[0];
   const t = tel ?? h?.temp;
-  $("temp").textContent = t == null ? "—" : nb(t) + "°";
-  $("ciel").textContent = tel != null ? (frag.get("c") || "Apple Météo") : h ? ciel(h.symbole) : "";
+  $("meteoCourte").textContent = t == null ? "" : `${nb(t)}° · ${tel != null ? (frag.get("c") || "Apple Météo") : ciel(h.symbole)}`;
   if (!h) { $("mesures").textContent = "Prévisions indisponibles."; $("detail").textContent = "—"; return; }
   const pluie = m.heures.find(x => x.pluie_mm > 0);
   $("mesures").textContent = (pluie ? `Pluie vers ${pluie.heure}` : "Pas de pluie sur 12 h") + ` · vent ${h.vent_kmh} km/h · prévisions MET Norway`;
@@ -226,72 +194,33 @@ function afficherMeteo(m, tel) {
     b.type = "button";
     if (x.pluie_mm > 0) b.className = "pluie";
     ajouter(b, "b", Math.round(x.temp) + "°");
-    ajouter(b, "i", "").style.height = 28 + (x.temp - min) / ecart * 72 + "px";
+    ajouter(b, "i", "").style.setProperty("--h", 30 + (x.temp - min) / ecart * 130);
     ajouter(b, "span", x.heure);
     b.onclick = () => choisir(x, b);
     if (!i) choisir(x, b);
   });
 }
 
+const duree = n => n >= 60 ? hm(n) : n + " min";
 function afficherAgenda(agenda) {
   const maintenant = minute();
   $("agenda").textContent = "";
   for (const e of agenda) {
-    const li = ajouter($("agenda"), "li", "");
-    if (e.fin < maintenant) li.className = "passe";
-    const bloc = ajouter(li, "details", "");
-    const titre = ajouter(bloc, "summary", "");
-    ajouter(titre, "time", hm(e.debut));
-    ajouter(titre, "span", e.titre);
-    const duree = e.fin - e.debut;
-    ajouter(bloc, "p", `De ${hm(e.debut)} à ${hm(e.fin)} · durée ${duree >= 60 ? hm(duree) : duree + " min"}${e.fin < maintenant ? " · terminé" : ""}`);
+    const li = ajouter($("agenda"), "li", ""), passe = e.fin <= maintenant;
+    li.className = passe ? "voile passe" : "voile";
+    ajouter(li, "time", hm(e.debut)).dataset.code = hm(e.debut);   // digits decode while they emerge
+    ajouter(li, "b", e.titre);
+    ajouter(li, "span", `Jusqu'à ${hm(e.fin)}, ${duree(e.fin - e.debut)}${passe ? ", terminé" : e.debut <= maintenant ? ", en cours" : ""}`).className = "mut";
   }
-  if (!agenda.length) ajouter($("agenda"), "li", "Aucun engagement horaire aujourd'hui.");
+  if (!agenda.length) ajouter($("agenda"), "li", "Aucun engagement horaire aujourd'hui.").className = "voile";
 }
-
-// Dial: m is the minute under the finger, or null to show the present
-function cadran(m = null) {
-  const agenda = donnees.agenda, t = m ?? minute();
-  const e = agenda.find(x => x.debut <= t && x.fin > t), suivant = agenda.find(x => x.debut > t);
-  $("cadran").style.setProperty("--a", t / 4 + "deg");
-  $("arcs").textContent = "";
-  for (const x of agenda) {
-    const arc = document.createElementNS("http://www.w3.org/2000/svg", "circle");
-    for (const [k, v] of Object.entries({cx: 200, cy: 200, r: 150, pathLength: 1440, "stroke-dasharray": `${Math.max(0, x.fin - x.debut)} 1440`, "stroke-dashoffset": -x.debut,
-      class: x === e ? "actif" : x.fin <= t ? "passe" : ""})) arc.setAttribute(k, v);
-    $("arcs").appendChild(arc);
-  }
-  const duree = n => n >= 60 ? hm(n) : n + " min";
-  let lu;
-  if (m !== null) {
-    // Forecast starts now, so an hour already gone would match tomorrow's
-    const h = t >= Math.floor(minute() / 60) * 60 && donnees.meteo?.heures?.find(x => parseInt(x.heure) === Math.floor(t / 60));
-    lu = [h ? `${nb(h.temp)}° · ${ciel(h.symbole)}` : "", hm(t), e ? e.titre : "Libre"];
-  } else lu = e ? ["Encore", duree(e.fin - t), e.titre]
-    : suivant ? ["Prochain dans", duree(suivant.debut - t), `${suivant.titre} · ${hm(suivant.debut)}`]
-    : ["Programme terminé", hm(t), "La soirée est à vous, Sir."];
+function maintenant() {
+  const t = minute(), e = donnees.agenda.find(x => x.fin > t);
+  const lu = !e ? ["Programme terminé", hm(t), "La soirée est à vous, Sir."]
+    : e.debut <= t ? ["Encore", duree(e.fin - t), e.titre] : ["Prochain dans", duree(e.debut - t), `${e.titre} · ${hm(e.debut)}`];
   ["quand", "compte", "quoi"].forEach((id, i) => $(id).textContent = lu[i]);
 }
-let retour = 0;
-function tourner(ev) {
-  const b = $("cadran").getBoundingClientRect();
-  const tour = Math.atan2(ev.clientY - b.top - b.height / 2, ev.clientX - b.left - b.width / 2) / (2 * Math.PI) - .25;   // 0 = midnight, at the bottom
-  cadran(Math.floor((tour + 1) % 1 * 288) * 5);
-}
-$("cadran").addEventListener("pointerdown", ev => {
-  if (ev.target === $("noyau")) return;
-  clearTimeout(retour); retour = -1;
-  $("cadran").setPointerCapture(ev.pointerId);
-  $("cadran").classList.add("tourne");
-  tourner(ev);
-});
-$("cadran").addEventListener("pointermove", ev => { if ($("cadran").classList.contains("tourne")) tourner(ev); });
-for (const fin of ["pointerup", "pointercancel"]) $("cadran").addEventListener(fin, () => {
-  if (!$("cadran").classList.contains("tourne")) return;
-  $("cadran").classList.remove("tourne");
-  retour = setTimeout(() => { retour = 0; if (donnees) cadran(); }, 2500);
-});
-setInterval(() => { if (donnees && !retour) cadran(); }, 20000);
+setInterval(() => { if (donnees) maintenant(); }, 20000);
 
 function dire(texte) {
   if (!window.speechSynthesis) return;
@@ -338,9 +267,10 @@ async function charger() {
     if (!j) return;
     donnees = j;
     afficherAgenda(j.agenda);
+    maintenant();
     afficherMeteo(j.meteo, j.telephone);
-    $("meteoCourte").textContent = `${$("temp").textContent} · ${$("ciel").textContent}`;
-    graphe = j.cerveau || null; $("note").hidden = true;
+    graphe = j.cerveau || null;
+    $("aide").textContent = graphe ? "Faites tourner. Touchez un neurone pour suivre ses liens." : "Aucune note reliée pour l'instant.";
     $("alertes").hidden = !j.alertes.length;
     $("alertes").textContent = "";
     j.alertes.forEach(a => ajouter($("alertes"), "p", a));
@@ -349,10 +279,10 @@ async function charger() {
     $("citation").textContent = "« " + j.citation + " »";
     const h = new Date().getHours();
     $("salut").textContent = (h >= 18 || h < 5 ? "Bonsoir" : "Bonjour") + ", Sir.";
-    $("reponse").textContent = "Touchez le centre pour le brief. Tournez la bague pour parcourir la journée.";
+    $("reponse").textContent = "Touchez le cerveau pour le brief, faites-le tourner, défilez pour y entrer.";
     $("etat").hidden = true;
     montrer(true);
-    requestAnimationFrame(() => requestAnimationFrame(() => cadran()));   // hand sweeps from midnight to now
+    reveiller();
   } catch (e) {
     $("etat").textContent = "Impossible de charger : " + e.message + " Rouvrez l'application pour réessayer.";
   }
@@ -375,131 +305,248 @@ $("voirMails").onclick = async () => {
   }
 };
 
-// Black hole map: folders orbit as clusters of stars around an accretion disk. Shared with the Obsidian plugin.
-function trouNoir(cv, lire, choisir) {
-  const g = cv.getContext && cv.getContext("2d");
-  if (!g) return () => {};
-  const alea = i => { const x = Math.sin(i * 91.7 + 13.1) * 43758.5453; return x - Math.floor(x); };   // stable pseudo-random
-  const fond = Array.from({length: 700}, (_, i) => [alea(i) * 6.283, .22 + alea(i + 900) ** .8 * 1.1, alea(i + 1800)]);
-  const disque = Array.from({length: 520}, (_, i) => [alea(i + 3000) * 6.283, 1.15 + alea(i + 4000) ** 2 * 2.6, alea(i + 5000)]);
-  const calme = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
-  let angle = 0, doigt = null, depart = 0, visible = true, choisie = -1, vu = null, places = [], image = 0;
+/* Brain shape adapted from Cerebra for Obsidian, https://github.com/jakecamaj/cerebra
+   MIT License, Copyright (c) 2026 jakecamaj. Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions: The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+   THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE. */
+function formeCerveau() {
+  const {abs, sin, cos, exp, hypot, floor, PI} = Math, TAU = 2 * PI;
+  const hasard = graine => () => { graine = (graine + 0x6D2B79F5) >>> 0; let t = graine; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+  const mix = (a, b, t) => a + (b - a) * t;
+  const bruit = graine => {   // smooth 3D value noise
+    const r = hasard(graine), v = Float32Array.from({length: 256}, r), p = Uint8Array.from({length: 256}, (_, i) => i);
+    for (let i = 255; i > 0; i--) { const j = floor(r() * (i + 1)); [p[i], p[j]] = [p[j], p[i]]; }
+    const h = (x, y, z) => v[p[(p[(p[x & 255] + y) & 255] + z) & 255]], f = t => t * t * (3 - 2 * t);
+    return (x, y, z) => {
+      const X = floor(x), Y = floor(y), Z = floor(z), a = f(x - X), b = f(y - Y), c = f(z - Z);
+      const plan = k => mix(mix(h(X, Y, k), h(X + 1, Y, k), a), mix(h(X, Y + 1, k), h(X + 1, Y + 1, k), a), b);
+      return mix(plan(Z), plan(Z + 1), c);
+    };
+  };
+  const courbe = (pts, ferme) => {   // Catmull-Rom
+    const n = pts.length, q = i => pts[ferme ? (i + n) % n : Math.max(0, Math.min(n - 1, i))], out = [];
+    for (let i = 0; i < (ferme ? n : n - 1); i++) for (let j = 0; j < 5; j++) {
+      const t = j / 5, [a, b, c, d] = [q(i - 1), q(i), q(i + 1), q(i + 2)];
+      out.push([0, 1].map(k => .5 * (2 * b[k] + (c[k] - a[k]) * t + (2 * a[k] - 5 * b[k] + 4 * c[k] - d[k]) * t * t + (3 * b[k] - a[k] - 3 * c[k] + d[k]) * t ** 3)));
+    }
+    if (!ferme) out.push(pts[n - 1]);
+    return out;
+  };
+  // Side view, forehead at -x, y down
+  const C = [10, -40], LARGEUR = 330;
+  const profil = courbe([[-470,-20],[-458,-120],[-404,-214],[-312,-286],[-190,-332],[-50,-350],[90,-344],[220,-314],[330,-260],[415,-182],[462,-88],[472,8],[448,78],[392,112],[306,126],[222,140],[150,158],[60,176],[-40,176],[-128,158],[-192,122],[-214,74],[-252,84],[-332,96],[-420,70]], true);
+  const scissures = [[[-216,74],[-150,44],[-60,14],[40,-8],[120,-38],[176,-86]], [[56,-346],[38,-282],[22,-214],[30,-150],[4,-92],[-20,-34]], [[350,-254],[334,-190],[350,-126]]].map(l => courbe(l));
+  const sillons = [[[-176,96],[-84,66],[20,50],[112,28],[186,-6],[246,-24]], [[-6,-348],[-18,-272],[-34,-196],[-38,-124],[-64,-46]], [[112,-338],[98,-262],[82,-192],[90,-130],[66,-66]], [[-74,-258],[-150,-268],[-236,-238],[-322,-186],[-388,-120]], [[-76,-148],[-160,-156],[-250,-126],[-338,-84],[-404,-36]], [[118,-204],[196,-214],[272,-176],[340,-134],[384,-98]]].map(l => courbe(l));
+  const distance = (x, y, lignes) => {
+    let m = Infinity;
+    for (const l of lignes) for (let i = 1; i < l.length; i++) {
+      const [ax, ay] = l[i - 1], ex = l[i][0] - ax, ey = l[i][1] - ay, t = Math.max(0, Math.min(1, ((x - ax) * ex + (y - ay) * ey) / (ex * ex + ey * ey || 1)));
+      m = Math.min(m, hypot(x - ax - ex * t, y - ay - ey * t));
+    }
+    return m;
+  };
+  const rayons = Float32Array.from({length: 720}, (_, i) => {   // outline radius for each half degree
+    const dx = cos(i / 720 * TAU), dy = sin(i / 720 * TAU);
+    let r = 0;
+    profil.forEach(([bx, by], j) => {
+      const [ax, ay] = profil[(j || profil.length) - 1], ex = bx - ax, ey = by - ay, den = dx * ey - dy * ex, wx = ax - C[0], wy = ay - C[1];
+      const t = (wx * ey - wy * ex) / den, s = (wx * dy - wy * dx) / den;
+      if (t > 0 && s >= 0 && s <= 1) r = Math.max(r, t);
+    });
+    return r;
+  });
+  const rayon = (ux, uy) => rayons[floor((Math.atan2(uy, ux) / TAU + 1) % 1 * 720) % 720];
+
+  // Out: x sideways, y up, z towards the forehead, about 1 unit from centre to forehead
+  const E = 470, donnees = [], r = hasard(90210), n1 = bruit(77), n2 = bruit(1234);
+  const poser = (x, y, z, ux, uy, uz, b) => donnees.push(z / E, (C[1] - y) / E, (C[0] - x) / E, uz, -uy, -ux, b);
+  const direction = () => { const uz = r() * 2 - 1, a = r() * TAU, k = Math.sqrt(1 - uz * uz); return [k * cos(a), k * sin(a), uz]; };
+  for (let fait = 0, essais = 0; fait < 42000 && essais < 900000; essais++) {
+    const [ux, uy, uz] = direction(), R = rayon(ux, uy), az = abs(uz);
+    if (r() > R / 480 * .85 + .15) continue;
+    const creux = az < .16 && uy < .35 ? 1 - .22 * (1 - az / .16) ** 2 : 1;   // gap between the hemispheres
+    let x = C[0] + ux * R * creux, y = C[1] + uy * R * creux, z = uz * LARGEUR * creux + (uz < 0 ? -7 : 7);
+    const g = (1 - abs(n1(x / 40, y / 40, z / 40) * 2 - 1)) * .78 + (1 - abs(n2(x / 19, y / 19, z / 19) * 2 - 1)) * .22;
+    if (r() > .08 + .92 * g ** 6) continue;   // the points gather on the crests of the folds
+    let k = 1 + .035 * (g - .55), b = .22 + .78 * g ** 3;
+    if (az > .28) {
+      const d = distance(x, y, scissures);
+      if (d < 11) { b *= .12 + .6 * d / 11; k *= .975; } else { const e = distance(x, y, sillons); if (e < 7) b *= .35 + .65 * e / 7; }
+    }
+    poser(C[0] + (x - C[0]) * k, C[1] + (y - C[1]) * k, z * k, ux, uy, uz, b);
+    fait++;
+  }
+  for (let i = 0; i < 9000; i++) {   // cerebellum and its thin leaves
+    const [ux, uy, uz] = direction(), s = abs(uz) < .14 ? .86 + abs(uz) : 1, x = ux * 122 * s, y = uy * 70 * s + (uy < -.55 ? (uy + .55) * 12 : 0), z = uz * 178 * s;
+    const f = (.5 + .5 * sin(y * .42 + x * .05 + sin(z * .03) * 1.5)) ** 3;
+    if (r() < .2 + .8 * f) poser(335 + x, 186 + y, z, ux, uy, uz, .14 + .7 * f);
+  }
+  for (let i = 0; i < 3600; i++) {   // brain stem
+    const t = r(), a = r() * TAU, e = mix(40, 22, t) + 16 * exp(-(((t - .3) / .14) ** 2)) * (cos(a) < 0 ? 1 : .25), nx = -.979, ny = .203;
+    poser(150 + 39 * t + nx * cos(a) * e, 112 + 188 * t + ny * cos(a) * e, sin(a) * e * 1.1, nx * cos(a), ny * cos(a), sin(a), .22 + .35 * (.5 + .5 * sin(t * 70)) * (t < .5 ? 1 : .4));
+  }
+  const surface = (dx, dy, dz) => { const n = hypot(dx, dy, dz), R = rayon(-dz, -dy) / E; return [dx / n * LARGEUR / E, dy / n * R, dz / n * R]; };
+  return {points: new Float32Array(donnees), surface};
+}
+
+// One brain behind the whole page: scrolling dives into it, the memory section pulls back out and lights the notes.
+// Nothing moves by itself: a frame is drawn only after a scroll, a drag or new data.
+function cerveau(cv, trace, lire, choisir) {
+  const gl = cv.getContext("webgl", {alpha: false, antialias: false}), g = trace.getContext("2d");
+  const calme = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const borne = x => Math.max(0, Math.min(1, x)), doux = x => x * x * (3 - 2 * x), {sin, cos, abs, hypot} = Math;
+  const {points, surface} = formeCerveau();
+  // One lobe per folder, all on the side facing the reader; from the seventh on, the other hemisphere
+  const LOBES = [[-.5, .5, .72], [-.6, .75, -.2], [-.95, -.15, .3], [-.5, .3, -.85], [-.8, .35, .3], [-.75, -.2, -.5]];
+  let prog, u, lacet = 0, elan = 0, choisie = -1, vu = null, places = [], S = 0, M = 0, image = 0, attente = 0;
+
+  function preparer() {
+    if (!gl) return;
+    prog = gl.createProgram();
+    for (const [type, code] of [[gl.VERTEX_SHADER, `
+      attribute vec3 p, n; attribute float b;
+      uniform vec4 rot; uniform vec4 vue; uniform vec4 reg; varying float v;
+      vec3 tourner(vec3 q) { float x = q.x * rot.x + q.z * rot.y, z = q.z * rot.x - q.x * rot.y; return vec3(x, q.y * rot.z - z * rot.w, q.y * rot.w + z * rot.z); }
+      void main() {
+        vec3 q = tourner(p), m = normalize(tourner(n)); float k = 3.4 / (3.4 - q.z);
+        gl_Position = vec4((vue.x + q.x * k * vue.z) / reg.x * 2. - 1., 1. - (vue.y - q.y * k * vue.z) / reg.y * 2., 0, 1);
+        gl_PointSize = reg.z * k;
+        float lampe = max(0., dot(m, normalize(vec3(-.55, .6, .6)))), bord = 1. - min(1., abs(m.z) * 1.5);
+        v = b * (.36 + 1.0 * lampe * lampe + .5 * bord) * mix(.1, 1., smoothstep(-.25, .2, m.z)) * reg.w;
+      }`], [gl.FRAGMENT_SHADER, `
+      precision mediump float; varying float v;
+      void main() {
+        float r = 1. - smoothstep(.1, .5, length(gl_PointCoord - .5));
+        gl_FragColor = vec4(mix(vec3(.2, .3, .62), vec3(.85, .92, 1.), smoothstep(.25, .95, v)) * v * r, 1);
+      }`]]) { const s = gl.createShader(type); gl.shaderSource(s, code); gl.compileShader(s); gl.attachShader(prog, s); }
+    gl.linkProgram(prog); gl.useProgram(prog);
+    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, points, gl.STATIC_DRAW);
+    [["p", 3, 0], ["n", 3, 12], ["b", 1, 24]].forEach(([nom, taille, debut]) => { const a = gl.getAttribLocation(prog, nom); gl.enableVertexAttribArray(a); gl.vertexAttribPointer(a, taille, gl.FLOAT, false, 28, debut); });
+    u = Object.fromEntries(["rot", "vue", "reg"].map(nom => [nom, gl.getUniformLocation(prog, nom)]));
+    gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE); gl.clearColor(.012, .02, .04, 1);
+  }
+
+  function voiles(scroll, H) {
+    const reste = page.scrollHeight - H - scroll;
+    for (const el of document.querySelectorAll(".voile")) {
+      const haut = el.offsetTop - scroll;
+      // The end of the page cannot climb as high, so it unveils over the distance it has
+      const v = calme ? 1 : borne((H - haut) / Math.max(1, Math.min(H * .34, H - haut + reste)));
+      if (el.v === v) continue;
+      el.v = v;
+      el.style.setProperty("--v", doux(v).toFixed(3));
+      const code = el.querySelector("[data-code]");
+      if (code) code.textContent = [...code.dataset.code].map((c, i, t) => /\d/.test(c) && i >= t.length * v / .75 ? Math.random() * 10 | 0 : c).join("");
+    }
+  }
 
   function dessiner(t) {
-    const w = cv.clientWidth, h = cv.clientHeight, d = window.devicePixelRatio || 1;
-    if (!w || !h) return;
-    if (cv.width !== Math.round(w * d) || cv.height !== Math.round(h * d)) { cv.width = Math.round(w * d); cv.height = Math.round(h * d); }
-    g.setTransform(d, 0, 0, d, 0, 0);
-    g.globalCompositeOperation = "source-over";
-    g.fillStyle = "#0d101a"; g.fillRect(0, 0, w, h);
-    const cx = w / 2, cy = h / 2, u = Math.min(w, h * .8) / 2, R = u * .17, temps = calme ? 0 : t / 1000;
-    const point = (x, y, r, couleur) => { g.fillStyle = couleur; g.beginPath(); g.arc(x, y, r, 0, 7); g.fill(); };
-    const orbite = (a, r) => [cx + Math.cos(a) * r * u, cy + Math.sin(a) * r * u * (h > w ? 1 : .62)];
+    attente = 0;
+    const W = innerWidth, H = trace.clientHeight, d = Math.min(2, devicePixelRatio || 1), scroll = page.scrollTop;
+    if (!W || !H) return;
+    for (const c of [cv, trace]) if (c.width !== Math.round(W * d) || c.height !== Math.round(H * d)) { c.width = Math.round(W * d); c.height = Math.round(H * d); }
+    voiles(scroll, H);
+    const accueil = $("noyau").getBoundingClientRect(), carte = $("cerveau").getBoundingClientRect(), L = Math.min(W, 520);
+    const viseeS = calme ? 0 : borne(scroll / (H * .9)), viseeM = carte.height ? borne(1.3 - abs(carte.top + carte.height / 2 - H / 2) / (H * .36)) : 0;
+    const dt = Math.max(0, Math.min(50, t - image)), pas = calme ? 1 : 1 - Math.exp(-dt / 130);   // same glide at any frame rate
+    image = t; S += (viseeS - S) * pas; M += (viseeM - M) * pas;
+    if (!doigt) { lacet += elan * dt; elan *= Math.exp(-dt / 350); }   // a flick keeps turning for a moment, then stops
+    if (abs(elan) < .00004 || calme) elan = 0;
+    const s = doux(S) * (1 - doux(M)), m = doux(M);
+    const debutY = accueil.height ? accueil.top + scroll + accueil.height / 2 : H * .25;
+    const debutR = accueil.height ? Math.min(L * .44, accueil.height * .56) : H * .16;
+    const cx = W / 2, cy = debutY + (carte.top + carte.height / 2 - debutY) * (carte.height ? m : 0);
+    const R = (debutR + (Math.min(L * .44, carte.height * .46) - debutR) * m) * (1 + 2.3 * s);
+    const angle = 1.15 + lacet + s * 1.5, tangage = .1 + s * .5, ca = cos(angle), sa = sin(angle), cb = cos(tangage), sb = sin(tangage);
+    const projeter = (x, y, z) => { const a = x * ca + z * sa, c = z * ca - x * sa, p = y * sb + c * cb, k = 3.4 / (3.4 - p); return [cx + a * k * R, cy - (y * cb - c * sb) * k * R, p, k]; };
 
-    for (const [a, r, e] of fond) {
-      const [x, y] = orbite(a + angle + temps * .012 / r, r);
-      point(x, y, .4 + e * .9, `rgba(170,182,214,${.12 + e * .45})`);
+    if (gl && !gl.isContextLost()) {
+      gl.viewport(0, 0, cv.width, cv.height); gl.clear(gl.COLOR_BUFFER_BIT);
+      gl.uniform4f(u.rot, ca, sa, cb, sb); gl.uniform4f(u.vue, cx, cy, R, 0);
+      gl.uniform4f(u.reg, W, H, (1.15 + R / 330) * d, ($("noyau").classList.contains("parle") ? 1.5 : 1) * (1 - .45 * s - .35 * m));
+      gl.drawArrays(gl.POINTS, 0, points.length / 7);
     }
+    g.setTransform(d, 0, 0, d, 0, 0); g.clearRect(0, 0, W, H);
+    memoire(m * m, projeter, W);
+    if (elan || abs(viseeS - S) > .001 || abs(viseeM - M) > .001) reveiller();
+  }
+  const reveiller = () => { attente ||= requestAnimationFrame(t => { if (t - image > 100) image = t - 16; dessiner(t); }); };
 
+  function memoire(m, projeter, W) {
     const graphe = lire();
     if (graphe !== vu) { vu = graphe; choisie = -1; choisir(-1); }
     places = [];
-    if (graphe) {
-      const dossiers = [...new Set(graphe.notes.map(n => n[1].split("/")[0]))].filter(Boolean);
-      const rang = {};
-      places = graphe.notes.map(([, chemin], i) => {
-        const k = dossiers.indexOf(chemin.split("/")[0]), n = rang[k] = (rang[k] || 0) + 1;
-        if (k < 0) return orbite(angle + n * 2.4 + temps * .05, .36);   // notes at the vault root hug the hole
-        const base = k / dossiers.length * 6.283 - 1.2 + angle + temps * .02;
-        return orbite(base + (alea(i) - .5) * .8, .5 + alea(i + 50) * .38);
-      });
-      const proches = new Set([choisie]);
-      g.lineWidth = .8;
-      for (const [i, j] of graphe.liens) {
-        const actif = i === choisie || j === choisie;
-        if (actif) proches.add(i).add(j);
-        g.strokeStyle = actif ? "rgba(255,255,255,.9)" : "rgba(150,166,214,.16)";
-        g.beginPath(); g.moveTo(...places[i]); g.lineTo(...places[j]); g.stroke();
-      }
-      places.forEach(([x, y], i) => {
-        point(x, y, i === choisie ? 11 : 6, "rgba(150,166,214,.22)");
-        point(x, y, i === choisie ? 4 : 2.2, "#eef2ff");
-      });
-      g.textAlign = "center";
-      dossiers.forEach((nom, k) => {
-        const [x, y] = orbite(k / dossiers.length * 6.283 - 1.2 + angle + temps * .02, .96);
-        const px = Math.max(34, Math.min(w - 34, x));
-        g.font = "600 12px -apple-system, sans-serif"; g.fillStyle = "#fff"; g.fillText(nom, px, y);
-        g.font = "10px -apple-system, sans-serif"; g.fillStyle = "#a3adc9"; g.fillText(`${rang[k]} note${rang[k] > 1 ? "s" : ""}`, px, y + 13);
-      });
-      g.font = "11px -apple-system, sans-serif"; g.fillStyle = "#fff";
-      for (const i of proches) if (i >= 0 && places[i]) g.fillText(graphe.notes[i][0], places[i][0], places[i][1] - 10);
+    if (!graphe || m < .02) return;
+    const dossiers = [...new Set(graphe.notes.map(n => n[1].split("/")[0]))].filter(Boolean), compte = {};
+    const lobe = k => { const [x, y, z] = LOBES[k % 6]; return [k % 12 < 6 ? x : -x, y, z]; };
+    const poser = (x, y, z, f) => projeter(...surface(x, y, z).map(v => v * f));
+    places = graphe.notes.map(([, chemin], i) => {
+      const k = dossiers.indexOf(chemin.split("/")[0]);
+      if (k < 0) return projeter(0, 0, 0);   // notes at the vault root glow at the core
+      const n = compte[k] = (compte[k] || 0) + 1, [x, y, z] = lobe(k), a = n * 2.4, e = .12 + .07 * Math.sqrt(n);
+      return poser(x, y + sin(a) * e, z + cos(a) * e, n % 2 ? .92 : .74);
+    });
+    const vif = i => m * (places[i][2] < -.2 ? .6 : 1), proches = new Set([choisie]);
+    const rond = (x, y, r, c) => { g.fillStyle = c; g.beginPath(); g.arc(x, y, r, 0, 7); g.fill(); };
+    for (const [i, j] of graphe.liens) {
+      const actif = i === choisie || j === choisie, [x1, y1] = places[i], [x2, y2] = places[j];
+      if (actif) proches.add(i).add(j);
+      g.globalAlpha = Math.min(vif(i), vif(j)) * (choisie >= 0 && !actif ? .25 : 1);
+      g.strokeStyle = actif ? "#fff" : "rgba(127,155,232,.45)"; g.lineWidth = actif ? 1.4 : .8;
+      g.beginPath(); g.moveTo(x1, y1); g.quadraticCurveTo((x1 + x2) / 2 + (y2 - y1) * .18, (y1 + y2) / 2 - (x2 - x1) * .18, x2, y2); g.stroke();
     }
-
-    // The hole itself, drawn last so it hides what passes behind
-    g.save();
-    g.translate(cx, cy); g.rotate(-.06);
-    const halo = g.createRadialGradient(0, 0, R, 0, 0, R * 3.4);
-    halo.addColorStop(0, "rgba(74,86,128,.45)"); halo.addColorStop(1, "rgba(50,55,74,0)");
-    g.fillStyle = halo; g.beginPath(); g.arc(0, 0, R * 3.4, 0, 7); g.fill();
-    const matiere = devant => {
-      for (const [a, r, e] of disque) {
-        const b = a + temps * 1.1 / r ** 1.5, s = Math.sin(b);
-        if ((s > 0) !== devant) continue;
-        point(Math.cos(b) * r * R, s * r * R * .17, .5 + e, `rgba(${205 - r * 28 | 0},${214 - r * 26 | 0},240,${Math.max(.15, 1 - r / 4.2)})`);
-      }
-    };
-    const bande = () => {
-      const l = g.createLinearGradient(-R * 3.8, 0, R * 3.8, 0);
-      l.addColorStop(0, "rgba(150,166,214,0)"); l.addColorStop(.3, "rgba(165,180,222,.7)"); l.addColorStop(.5, "#fff");
-      l.addColorStop(.7, "rgba(165,180,222,.7)"); l.addColorStop(1, "rgba(150,166,214,0)");
-      return l;
-    };
-    g.globalCompositeOperation = "lighter";
-    matiere(false);
-    g.globalCompositeOperation = "source-over";
-    point(0, 0, R, "#000");
-    g.globalCompositeOperation = "lighter";
-    g.shadowColor = "#8e9cc8"; g.shadowBlur = 22;
-    g.strokeStyle = "#e3e9ff"; g.lineWidth = 2.5; g.beginPath(); g.arc(0, 0, R * 1.06, 0, 7); g.stroke();
-    g.strokeStyle = "rgba(165,180,222,.55)"; g.lineWidth = R * .2; g.beginPath(); g.arc(0, 0, R * 1.3, 3.35, 6.07); g.stroke();   // light bent over the top
-    g.fillStyle = bande(); g.beginPath(); g.ellipse(0, R * .12, R * 3.8, R * .11, 0, 0, 7); g.fill();
-    g.shadowBlur = 0;
-    matiere(true);
-    g.restore();
+    places.forEach(([x, y, , k], i) => {
+      const r = (i === choisie ? 5.5 : dossiers.includes(graphe.notes[i][1].split("/")[0]) ? 3 : 5) * k, halo = g.createRadialGradient(x, y, 0, x, y, r * 4.5);
+      halo.addColorStop(0, "rgba(150,178,255,.75)"); halo.addColorStop(1, "rgba(96,132,232,0)");
+      g.globalAlpha = vif(i) * (choisie >= 0 && !proches.has(i) ? .4 : 1);
+      rond(x, y, r * 4.5, halo); rond(x, y, r, "#f4f7ff");
+    });
+    g.textAlign = "center"; g.shadowColor = "#03050a"; g.shadowBlur = 8;
+    const ecrire = (texte, x, y, police, couleur) => { g.font = police + " -apple-system, sans-serif"; g.fillStyle = couleur; const l = g.measureText(texte).width / 2 + 10; g.fillText(texte, Math.max(l, Math.min(W - l, x)), y); };
+    if (choisie < 0) dossiers.forEach((nom, k) => {
+      const [x, y, z] = poser(...lobe(k), 1.28);
+      g.globalAlpha = m * (z < -.2 ? .55 : 1);
+      ecrire(nom, x, y, "600 15px", "#fff"); ecrire(compte[k] + (compte[k] > 1 ? " notes" : " note"), x, y + 16, "12px", "#a9b7dd");
+    });
+    else for (const i of proches) if (places[i]) { g.globalAlpha = m; ecrire(graphe.notes[i][0], places[i][0], places[i][1] - (i === choisie ? 20 : 13), i === choisie ? "600 15px" : "13px", "#fff"); }
+    g.shadowBlur = 0; g.globalAlpha = 1;
   }
 
-  function toucher(x, y) {
-    let mieux = -1, dist = 26;
-    places.forEach(([px, py], i) => { const d = Math.hypot(px - x, py - y); if (d < dist) { dist = d; mieux = i; } });
-    choisie = mieux;
-    choisir(mieux);
+  // The finger turns the brain, on the first screen as in the memory
+  let doigt = null, glisse = false;
+  for (const zone of [$("noyau"), $("cerveau")]) {
+    zone.addEventListener("pointerdown", e => { doigt = {x: e.clientX, t: e.timeStamp, depart: e.clientX}; glisse = false; elan = 0; zone.setPointerCapture(e.pointerId); });
+    zone.addEventListener("pointermove", e => {
+      if (!doigt) return;
+      if (abs(e.clientX - doigt.depart) > 6) glisse = true;
+      const da = (e.clientX - doigt.x) * .009;
+      lacet += da; elan = da / Math.max(8, e.timeStamp - doigt.t); doigt.x = e.clientX; doigt.t = e.timeStamp;
+      reveiller();
+    });
+    for (const fin of ["pointerup", "pointercancel"]) zone.addEventListener(fin, e => { if (doigt && e.timeStamp - doigt.t > 80) elan = 0; doigt = null; reveiller(); });
+    zone.addEventListener("click", e => { if (glisse) { e.stopImmediatePropagation(); glisse = false; } }, true);
   }
-  function boucle(t) {
-    if (visible) dessiner(choisie < 0 && doigt === null ? t : image);
-    if (choisie < 0 && doigt === null) image = t;
-    suite = requestAnimationFrame(boucle);
-  }
-  let suite = 0;
-  cv.addEventListener("pointerdown", e => { depart = doigt = e.clientX; cv.setPointerCapture(e.pointerId); });
-  cv.addEventListener("pointermove", e => { if (doigt !== null) { angle += (e.clientX - doigt) * .006; doigt = e.clientX; if (calme) dessiner(0); } });
-  cv.addEventListener("pointerup", e => {
-    if (Math.abs(e.clientX - depart) < 6) { toucher(e.offsetX, e.offsetY); if (calme) dessiner(0); }
-    doigt = null;
+  $("cerveau").addEventListener("click", e => {
+    let dist = 30; choisie = -1;
+    places.forEach(([x, y], i) => { const n = hypot(x - e.clientX, y - e.clientY); if (n < dist) { dist = n; choisie = i; } });
+    choisir(choisie); reveiller();
   });
-  cv.addEventListener("pointercancel", () => doigt = null);
-  const veille = "IntersectionObserver" in window ? new IntersectionObserver(es => { visible = es[0].isIntersecting; if (calme) dessiner(0); }) : null;
-  veille?.observe(cv);
-  calme ? dessiner(0) : suite = requestAnimationFrame(boucle);
-  return () => { cancelAnimationFrame(suite); veille?.disconnect(); };
+  preparer();
+  cv.addEventListener("webglcontextlost", e => e.preventDefault());   // iOS drops it in the background
+  cv.addEventListener("webglcontextrestored", () => { preparer(); reveiller(); });
+  document.addEventListener("visibilitychange", reveiller);
+  addEventListener("resize", reveiller);
+  page.addEventListener("scroll", reveiller, {passive: true});
+  new ResizeObserver(reveiller).observe($("noyau"));
+  new MutationObserver(reveiller).observe($("noyau"), {attributeFilter: ["class"]});   // brighter while Bruce speaks
+  reveiller();
+  return reveiller;
 }
-trouNoir($("cerveau"), () => graphe, i => {
-  $("note").hidden = i < 0;
-  if (i < 0) return;
+charger();   // first, so the network works while the brain is computed
+const reveiller = cerveau($("scene"), $("trace"), () => graphe, i => {
+  if (i < 0) return $("note").textContent = "";
   const voisines = graphe.liens.filter(l => l.includes(i)).map(([a, b]) => graphe.notes[a === i ? b : a][0]);
-  $("note").textContent = graphe.notes[i][0] + (voisines.length ? " → " + voisines.join(", ") : "");
+  $("note").textContent = graphe.notes[i][0] + (voisines.length ? " est relié à " + voisines.join(", ") + "." : " n'a pas encore de lien.");
 });
-charger();
 </script>
 </body>
 </html>
